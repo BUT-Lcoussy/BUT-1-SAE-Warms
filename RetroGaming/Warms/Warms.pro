@@ -9,11 +9,19 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    game.cpp \
+    gravitysystem.cpp \
     main.cpp \
-    gui.cpp
+    gui.cpp \
+    player.cpp \
+    terrain.cpp
 
 HEADERS += \
-    gui.h
+    game.h \
+    gravitysystem.h \
+    gui.h \
+    player.h \
+    terrain.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
