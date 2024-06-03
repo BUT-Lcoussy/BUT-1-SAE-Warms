@@ -1,11 +1,11 @@
-#include "gui.h"
-
 #include <QApplication>
+#include "gamewidget.h"
 
-int main(int argc, char *argv[])
-{
-    QApplication a(argc, argv);
-    GUI w;
-    w.show();
-    return a.exec();
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+
+    GameWidget gameWidget;
+    gameWidget.show();
+
+    return app.exec();
 }
