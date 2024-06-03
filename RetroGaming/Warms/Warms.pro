@@ -10,6 +10,7 @@ CONFIG += c++17
 
 SOURCES += \
     game.cpp \
+    gamewidget.cpp \
     gravitysystem.cpp \
     main.cpp \
     gui.cpp \
@@ -18,6 +19,7 @@ SOURCES += \
 
 HEADERS += \
     game.h \
+    gamewidget.h \
     gravitysystem.h \
     gui.h \
     player.h \
