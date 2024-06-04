@@ -11,7 +11,6 @@ CONFIG += c++17
 SOURCES += \
     game.cpp \
     gamewidget.cpp \
-    gravitysystem.cpp \
     main.cpp \
     gui.cpp \
     player.cpp \
@@ -20,7 +19,6 @@ SOURCES += \
 HEADERS += \
     game.h \
     gamewidget.h \
-    gravitysystem.h \
     gui.h \
     player.h \
     terrain.h
@@ -29,3 +27,6 @@ HEADERS += \
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+RESOURCES += \
+    Ressource.qrc
