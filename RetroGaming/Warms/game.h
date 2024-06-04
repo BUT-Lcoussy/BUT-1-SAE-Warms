@@ -1,18 +1,15 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include <QWidget>
-#include "gamewidget.h"
+#include <QObject>
 
-class Game : public QWidget {
+class Game : public QObject
+{
     Q_OBJECT
-
 public:
-    Game(QWidget *parent = nullptr);
-    ~Game();
+    explicit Game(QObject *parent = nullptr);
 
-private:
-    GameWidget *gameWidget;
+signals:
 };
 
 #endif // GAME_H

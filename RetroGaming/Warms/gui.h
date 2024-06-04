@@ -2,17 +2,27 @@
 #define GUI_H
 
 #include <QWidget>
-#include "game.h"
+#include <QWidget>
+#include <QScreen>
+#include <QApplication>
 
-class Gui : public QWidget {
+
+class GUI : public QWidget
+{
+private:
     Q_OBJECT
 
+
+
+
+
+
+
+
+
 public:
-    Gui(QWidget *parent = nullptr);
-    ~Gui();
-
-private:
-    Game *game;
+    GUI(QWidget *parent = nullptr);
+    void adjustWidgetSize();
+    ~GUI();
 };
-
 #endif // GUI_H
