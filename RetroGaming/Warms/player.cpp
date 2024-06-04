@@ -13,10 +13,6 @@ Player::Player(int startX, int startY, const QPixmap& image)
     }
 }
 
-
-
-
-
 void Player::moveLeft() {
     int newX = x - 5;
     if (!checkTerrainCollision(newX, y)) {

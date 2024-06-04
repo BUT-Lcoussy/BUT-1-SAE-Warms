@@ -3,6 +3,7 @@
 
 #include <QPixmap>
 #include <QPainter>
+#include <qcolor.h>
 
 class Terrain {
 public:
@@ -12,7 +13,6 @@ public:
     void draw(QPainter &painter);
     void drawForeground(QPainter &painter, const QPixmap &foregroundImage);
 
-    QImage getImage() const;
     int getWidth() const;
     int getHeight() const;
 
@@ -21,6 +21,7 @@ private:
     QPixmap terrainPixmap;
 
     static const int TILE_SIZE = 10;
+    QColor randomColor();
 };
 
 #endif // TERRAIN_H
