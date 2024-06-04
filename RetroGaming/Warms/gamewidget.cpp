@@ -29,11 +29,9 @@ GameWidget::GameWidget(QWidget *parent)
         qDebug() << "Failed to load background image";
     }
 
-
     setFixedSize(WIDTH, HEIGHT);
     setFocusPolicy(Qt::StrongFocus);
     setFocus();
-
 
     // Initialize the terrain
     terrain.initialize();
@@ -58,35 +56,25 @@ void GameWidget::paintEvent(QPaintEvent *event) {
 
     // Draw player
     player.draw(painter);
-
-
-
-
 }
 
 void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
-    case Qt::Key_Left: leftPressed = true; player.moveLeft(); qDebug() << "key left pressed"; break;
-    case Qt::Key_Right: rightPressed = true; player.moveRight(); break;
-    case Qt::Key_Up: upPressed = true; player.jump(); break;
-    case Qt::Key_Down: downPressed = true; break;
-    case Qt::Key_Space: spacePressed = true; break;
+    case Qt::Key_Q: leftPressed = true; break;
+    case Qt::Key_D: rightPressed = true; break;
+    case Qt::Key_Space: spacePressed = true; player.jump(); break;
+    //case Qt::Key_Space: spacePressed = true; break;
     }
 }
-
-
 
 void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     switch (event->key()) {
-    case Qt::Key_Left: leftPressed = false; break;
-    case Qt::Key_Right: rightPressed = false; break;
-    case Qt::Key_Up: upPressed = false; break;
-    case Qt::Key_Down: downPressed = false; break;
+    case Qt::Key_Q: leftPressed = false; break;
+    case Qt::Key_D: rightPressed = false; break;
     case Qt::Key_Space: spacePressed = false; break;
+    //case Qt::Key_Space: spacePressed = false; break;
     }
 }
-
-
 
 void GameWidget::timerEvent(QTimerEvent *event) {
     updateGame();
@@ -94,8 +82,11 @@ void GameWidget::timerEvent(QTimerEvent *event) {
 }
 
 void GameWidget::updateGame() {
+    if (leftPressed) {
+        player.moveLeft();
+    }
+    if (rightPressed) {
+        player.moveRight();
+    }
     player.applyGravity(HEIGHT);
-
 }
-
-
