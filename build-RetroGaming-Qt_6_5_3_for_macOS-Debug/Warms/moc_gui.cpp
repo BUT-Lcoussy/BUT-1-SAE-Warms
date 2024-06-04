@@ -36,28 +36,28 @@ QT_WARNING_DISABLE_GCC("-Wuseless-cast")
 namespace {
 
 #ifdef QT_MOC_HAS_STRINGDATA
-struct qt_meta_stringdata_CLASSGUIENDCLASS_t {};
-static constexpr auto qt_meta_stringdata_CLASSGUIENDCLASS = QtMocHelpers::stringData(
-    "GUI"
+struct qt_meta_stringdata_CLASSGuiENDCLASS_t {};
+static constexpr auto qt_meta_stringdata_CLASSGuiENDCLASS = QtMocHelpers::stringData(
+    "Gui"
 );
 #else  // !QT_MOC_HAS_STRING_DATA
-struct qt_meta_stringdata_CLASSGUIENDCLASS_t {
+struct qt_meta_stringdata_CLASSGuiENDCLASS_t {
     uint offsetsAndSizes[2];
     char stringdata0[4];
 };
 #define QT_MOC_LITERAL(ofs, len) \
-    uint(sizeof(qt_meta_stringdata_CLASSGUIENDCLASS_t::offsetsAndSizes) + ofs), len 
-Q_CONSTINIT static const qt_meta_stringdata_CLASSGUIENDCLASS_t qt_meta_stringdata_CLASSGUIENDCLASS = {
+    uint(sizeof(qt_meta_stringdata_CLASSGuiENDCLASS_t::offsetsAndSizes) + ofs), len 
+Q_CONSTINIT static const qt_meta_stringdata_CLASSGuiENDCLASS_t qt_meta_stringdata_CLASSGuiENDCLASS = {
     {
-        QT_MOC_LITERAL(0, 3)   // "GUI"
+        QT_MOC_LITERAL(0, 3)   // "Gui"
     },
-    "GUI"
+    "Gui"
 };
 #undef QT_MOC_LITERAL
 #endif // !QT_MOC_HAS_STRING_DATA
 } // unnamed namespace
 
-Q_CONSTINIT static const uint qt_meta_data_CLASSGUIENDCLASS[] = {
+Q_CONSTINIT static const uint qt_meta_data_CLASSGuiENDCLASS[] = {
 
  // content:
       11,       // revision
@@ -73,20 +73,20 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSGUIENDCLASS[] = {
        0        // eod
 };
 
-Q_CONSTINIT const QMetaObject GUI::staticMetaObject = { {
+Q_CONSTINIT const QMetaObject Gui::staticMetaObject = { {
     QMetaObject::SuperData::link<QWidget::staticMetaObject>(),
-    qt_meta_stringdata_CLASSGUIENDCLASS.offsetsAndSizes,
-    qt_meta_data_CLASSGUIENDCLASS,
+    qt_meta_stringdata_CLASSGuiENDCLASS.offsetsAndSizes,
+    qt_meta_data_CLASSGuiENDCLASS,
     qt_static_metacall,
     nullptr,
-    qt_incomplete_metaTypeArray<qt_meta_stringdata_CLASSGUIENDCLASS_t,
+    qt_incomplete_metaTypeArray<qt_meta_stringdata_CLASSGuiENDCLASS_t,
         // Q_OBJECT / Q_GADGET
-        QtPrivate::TypeAndForceComplete<GUI, std::true_type>
+        QtPrivate::TypeAndForceComplete<Gui, std::true_type>
     >,
     nullptr
 } };
 
-void GUI::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
+void Gui::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
     (void)_o;
     (void)_id;
@@ -94,20 +94,20 @@ void GUI::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **
     (void)_a;
 }
 
-const QMetaObject *GUI::metaObject() const
+const QMetaObject *Gui::metaObject() const
 {
     return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
 }
 
-void *GUI::qt_metacast(const char *_clname)
+void *Gui::qt_metacast(const char *_clname)
 {
     if (!_clname) return nullptr;
-    if (!strcmp(_clname, qt_meta_stringdata_CLASSGUIENDCLASS.stringdata0))
+    if (!strcmp(_clname, qt_meta_stringdata_CLASSGuiENDCLASS.stringdata0))
         return static_cast<void*>(this);
     return QWidget::qt_metacast(_clname);
 }
 
-int GUI::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+int Gui::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
     _id = QWidget::qt_metacall(_c, _id, _a);
     return _id;
