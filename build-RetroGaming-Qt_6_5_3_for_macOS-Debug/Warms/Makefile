@@ -54,20 +54,22 @@ OBJECTS_DIR   = ./
 
 SOURCES       = ../../RetroGaming/Warms/game.cpp \
 		../../RetroGaming/Warms/gamewidget.cpp \
-		../../RetroGaming/Warms/gravitysystem.cpp \
 		../../RetroGaming/Warms/main.cpp \
 		../../RetroGaming/Warms/gui.cpp \
 		../../RetroGaming/Warms/player.cpp \
-		../../RetroGaming/Warms/terrain.cpp moc_game.cpp \
+		../../RetroGaming/Warms/terrain.cpp qrc_Ressource.cpp \
+		moc_game.cpp \
+		moc_gamewidget.cpp \
 		moc_gui.cpp
 OBJECTS       = game.o \
 		gamewidget.o \
-		gravitysystem.o \
 		main.o \
 		gui.o \
 		player.o \
 		terrain.o \
+		qrc_Ressource.o \
 		moc_game.o \
+		moc_gamewidget.o \
 		moc_gui.o
 DIST          = /Applications/Qt/6.5.3/macos/mkspecs/features/spec_pre.prf \
 		/Applications/Qt/6.5.3/macos/mkspecs/features/device_config.prf \
@@ -227,12 +229,10 @@ DIST          = /Applications/Qt/6.5.3/macos/mkspecs/features/spec_pre.prf \
 		/Applications/Qt/6.5.3/macos/mkspecs/features/lex.prf \
 		../../RetroGaming/Warms/Warms.pro ../../RetroGaming/Warms/game.h \
 		../../RetroGaming/Warms/gamewidget.h \
-		../../RetroGaming/Warms/gravitysystem.h \
 		../../RetroGaming/Warms/gui.h \
 		../../RetroGaming/Warms/player.h \
 		../../RetroGaming/Warms/terrain.h ../../RetroGaming/Warms/game.cpp \
 		../../RetroGaming/Warms/gamewidget.cpp \
-		../../RetroGaming/Warms/gravitysystem.cpp \
 		../../RetroGaming/Warms/main.cpp \
 		../../RetroGaming/Warms/gui.cpp \
 		../../RetroGaming/Warms/player.cpp \
@@ -418,6 +418,7 @@ Makefile: ../../RetroGaming/Warms/Warms.pro /Applications/Qt/6.5.3/macos/mkspecs
 		/Applications/Qt/6.5.3/macos/mkspecs/features/yacc.prf \
 		/Applications/Qt/6.5.3/macos/mkspecs/features/lex.prf \
 		../../RetroGaming/Warms/Warms.pro \
+		../../RetroGaming/Warms/Ressource.qrc \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Resources/QtWidgets.prl \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Resources/QtGui.prl \
 		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Resources/QtCore.prl
@@ -579,6 +580,7 @@ Makefile: ../../RetroGaming/Warms/Warms.pro /Applications/Qt/6.5.3/macos/mkspecs
 /Applications/Qt/6.5.3/macos/mkspecs/features/yacc.prf:
 /Applications/Qt/6.5.3/macos/mkspecs/features/lex.prf:
 ../../RetroGaming/Warms/Warms.pro:
+../../RetroGaming/Warms/Ressource.qrc:
 /Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Resources/QtWidgets.prl:
 /Applications/Qt/6.5.3/macos/lib/QtGui.framework/Resources/QtGui.prl:
 /Applications/Qt/6.5.3/macos/lib/QtCore.framework/Resources/QtCore.prl:
@@ -606,8 +608,9 @@ dist: distdir FORCE
 distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
-	$(COPY_FILE) --parents ../../RetroGaming/Warms/game.h ../../RetroGaming/Warms/gamewidget.h ../../RetroGaming/Warms/gravitysystem.h ../../RetroGaming/Warms/gui.h ../../RetroGaming/Warms/player.h ../../RetroGaming/Warms/terrain.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../../RetroGaming/Warms/game.cpp ../../RetroGaming/Warms/gamewidget.cpp ../../RetroGaming/Warms/gravitysystem.cpp ../../RetroGaming/Warms/main.cpp ../../RetroGaming/Warms/gui.cpp ../../RetroGaming/Warms/player.cpp ../../RetroGaming/Warms/terrain.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../../RetroGaming/Warms/Ressource.qrc $(DISTDIR)/
+	$(COPY_FILE) --parents ../../RetroGaming/Warms/game.h ../../RetroGaming/Warms/gamewidget.h ../../RetroGaming/Warms/gui.h ../../RetroGaming/Warms/player.h ../../RetroGaming/Warms/terrain.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../RetroGaming/Warms/game.cpp ../../RetroGaming/Warms/gamewidget.cpp ../../RetroGaming/Warms/main.cpp ../../RetroGaming/Warms/gui.cpp ../../RetroGaming/Warms/player.cpp ../../RetroGaming/Warms/terrain.cpp $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -633,20 +636,82 @@ check: first
 
 benchmark: first
 
-compiler_rcc_make_all:
+compiler_rcc_make_all: qrc_Ressource.cpp
 compiler_rcc_clean:
-compiler_moc_header_make_all: moc_game.cpp moc_gui.cpp
+	-$(DEL_FILE) qrc_Ressource.cpp
+qrc_Ressource.cpp: ../../RetroGaming/Warms/Ressource.qrc \
+		/Applications/Qt/6.5.3/macos/libexec/rcc \
+		../../RetroGaming/Warms/images/foreground.png \
+		../../RetroGaming/Warms/images/background.png \
+		../../RetroGaming/Warms/images/player.png
+	/Applications/Qt/6.5.3/macos/libexec/rcc -name Ressource --no-zstd ../../RetroGaming/Warms/Ressource.qrc -o qrc_Ressource.cpp
+
+compiler_moc_header_make_all: moc_game.cpp moc_gamewidget.cpp moc_gui.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_game.cpp moc_gui.cpp
+	-$(DEL_FILE) moc_game.cpp moc_gamewidget.cpp moc_gui.cpp
 moc_game.cpp: ../../RetroGaming/Warms/game.h \
-		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QObject \
-		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qobject.h \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		../../RetroGaming/Warms/gamewidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QVector \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qvector.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QElapsedTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qelapsedtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPixmap \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h \
+		../../RetroGaming/Warms/player.h \
+		../../RetroGaming/Warms/terrain.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
 		/Applications/Qt/6.5.3/macos/libexec/moc
 	/Applications/Qt/6.5.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Applications/Qt/6.5.3/macos/mkspecs/macx-clang -I/Users/kconstan/Desktop/warms/RetroGaming/Warms -I/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/15.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Applications/Qt/6.5.3/macos/lib ../../RetroGaming/Warms/game.h -o moc_game.cpp
+
+moc_gamewidget.cpp: ../../RetroGaming/Warms/gamewidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QVector \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qvector.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QElapsedTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qelapsedtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPixmap \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h \
+		../../RetroGaming/Warms/player.h \
+		../../RetroGaming/Warms/terrain.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/libexec/moc
+	/Applications/Qt/6.5.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Applications/Qt/6.5.3/macos/mkspecs/macx-clang -I/Users/kconstan/Desktop/warms/RetroGaming/Warms -I/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/15.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Applications/Qt/6.5.3/macos/lib ../../RetroGaming/Warms/gamewidget.h -o moc_gamewidget.cpp
 
 moc_gui.cpp: ../../RetroGaming/Warms/gui.h \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		../../RetroGaming/Warms/game.h \
+		../../RetroGaming/Warms/gamewidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QVector \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qvector.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QElapsedTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qelapsedtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPixmap \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h \
+		../../RetroGaming/Warms/player.h \
+		../../RetroGaming/Warms/terrain.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
 		/Applications/Qt/6.5.3/macos/libexec/moc
 	/Applications/Qt/6.5.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Applications/Qt/6.5.3/macos/mkspecs/macx-clang -I/Users/kconstan/Desktop/warms/RetroGaming/Warms -I/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/15.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Applications/Qt/6.5.3/macos/lib ../../RetroGaming/Warms/gui.h -o moc_gui.cpp
 
@@ -664,50 +729,138 @@ compiler_yacc_impl_make_all:
 compiler_yacc_impl_clean:
 compiler_lex_make_all:
 compiler_lex_clean:
-compiler_clean: compiler_moc_header_clean 
+compiler_clean: compiler_rcc_clean compiler_moc_header_clean 
 
 ####### Compile
 
 game.o: ../../RetroGaming/Warms/game.cpp ../../RetroGaming/Warms/game.h \
-		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QObject \
-		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qobject.h
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		../../RetroGaming/Warms/gamewidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QVector \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qvector.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QElapsedTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qelapsedtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPixmap \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h \
+		../../RetroGaming/Warms/player.h \
+		../../RetroGaming/Warms/terrain.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QVBoxLayout \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qboxlayout.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o game.o ../../RetroGaming/Warms/game.cpp
 
 gamewidget.o: ../../RetroGaming/Warms/gamewidget.cpp ../../RetroGaming/Warms/gamewidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QVector \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qvector.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QElapsedTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qelapsedtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPixmap \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h \
+		../../RetroGaming/Warms/player.h \
+		../../RetroGaming/Warms/terrain.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QRandomGenerator \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qrandom.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QDebug \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qdebug.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gamewidget.o ../../RetroGaming/Warms/gamewidget.cpp
+
+main.o: ../../RetroGaming/Warms/main.cpp /Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QApplication \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qapplication.h \
 		../../RetroGaming/Warms/gui.h \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		../../RetroGaming/Warms/game.h \
+		../../RetroGaming/Warms/gamewidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
 		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QTimer \
 		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QVector \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qvector.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QElapsedTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qelapsedtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPixmap \
-		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gamewidget.o ../../RetroGaming/Warms/gamewidget.cpp
-
-gravitysystem.o: ../../RetroGaming/Warms/gravitysystem.cpp ../../RetroGaming/Warms/gravitysystem.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gravitysystem.o ../../RetroGaming/Warms/gravitysystem.cpp
-
-main.o: ../../RetroGaming/Warms/main.cpp ../../RetroGaming/Warms/gui.h \
-		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
-		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
-		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QApplication \
-		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qapplication.h
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h \
+		../../RetroGaming/Warms/player.h \
+		../../RetroGaming/Warms/terrain.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../RetroGaming/Warms/main.cpp
 
 gui.o: ../../RetroGaming/Warms/gui.cpp ../../RetroGaming/Warms/gui.h \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
-		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QApplication \
-		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qapplication.h
+		../../RetroGaming/Warms/game.h \
+		../../RetroGaming/Warms/gamewidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QVector \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qvector.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QElapsedTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qelapsedtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QMouseEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPixmap \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h \
+		../../RetroGaming/Warms/player.h \
+		../../RetroGaming/Warms/terrain.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QVBoxLayout \
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qboxlayout.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gui.o ../../RetroGaming/Warms/gui.cpp
 
-player.o: ../../RetroGaming/Warms/player.cpp ../../RetroGaming/Warms/player.h
+player.o: ../../RetroGaming/Warms/player.cpp ../../RetroGaming/Warms/player.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPixmap \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QElapsedTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qelapsedtimer.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QVector \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qvector.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		../../RetroGaming/Warms/terrain.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QImage \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qimage.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o player.o ../../RetroGaming/Warms/player.cpp
 
-terrain.o: ../../RetroGaming/Warms/terrain.cpp ../../RetroGaming/Warms/terrain.h
+terrain.o: ../../RetroGaming/Warms/terrain.cpp ../../RetroGaming/Warms/terrain.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPixmap \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QRandomGenerator \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qrandom.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o terrain.o ../../RetroGaming/Warms/terrain.cpp
+
+qrc_Ressource.o: qrc_Ressource.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o qrc_Ressource.o qrc_Ressource.cpp
 
 moc_game.o: moc_game.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_game.o moc_game.cpp
+
+moc_gamewidget.o: moc_gamewidget.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_gamewidget.o moc_gamewidget.cpp
 
 moc_gui.o: moc_gui.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_gui.o moc_gui.cpp
