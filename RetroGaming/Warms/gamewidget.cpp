@@ -48,7 +48,7 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
 
     // Draw background image
-    painter.drawPixmap(0, 0, backgroundImage);
+    painter.drawPixmap(0, 0, width(), height(), backgroundImage);
 
     // Draw terrain
     terrain.draw(painter);
