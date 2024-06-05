@@ -10,7 +10,11 @@ void Terrain::initialize() {
     terrainPixmap.fill(Qt::transparent);
 
     QPainter terrainPainter(&terrainPixmap);
-    terrainPainter.fillRect(terrainPixmap.rect(), QColor(139, 69, 19));
+    for (int y = 0; y < height; y += TILE_SIZE) {
+        for (int x = 0; x < width; x += TILE_SIZE) {
+            terrainPainter.fillRect(x, y, TILE_SIZE, TILE_SIZE, randomColor());
+        }
+    }
 }
 
 void Terrain::clearAreaForPlayer(int playerX, int playerY) {
@@ -22,7 +26,8 @@ void Terrain::clearAreaForPlayer(int playerX, int playerY) {
 
     for (int y = startY - 1; y <= startY + 3; ++y) {
         for (int x = startX - 1; x <= startX + 2; ++x) {
-            if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE) {
+            if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE)
+            {
                 painter.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
             }
         }
@@ -45,6 +50,19 @@ void Terrain::drawForeground(QPainter &painter, const QPixmap &foregroundImage) 
         }
     }
 */
+}
+
+QColor Terrain::randomColor()  {
+    int baseRed = 139;
+    int baseGreen = 69;
+    int baseBlue = 19;
+    int variation = QRandomGenerator::global()->bounded(-17, 20);
+
+    int red = baseRed + variation;
+    int green = baseGreen + variation;
+    int blue = baseBlue + variation;
+
+    return QColor(red, green, blue);
 }
 
 

@@ -29,13 +29,11 @@ public:
     static const int WIDTH = 20;
     static const int HEIGHT = 30;
 
-
 private:
     int x, y;
     int verticalSpeed;
     bool onGround;
     QPixmap playerImage;
-
 
     static const int TILE_SIZE = 10;
     static const int GRAVITY = 1;
