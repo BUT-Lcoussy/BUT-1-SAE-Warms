@@ -35,6 +35,7 @@ void Menu::setupUI()
     connect(playButton, &QPushButton::clicked, this, &Menu::playClicked);
     connect(exitButton, &QPushButton::clicked, this, &Menu::exitClicked);
 
+
     // Set up the layout
     layout = new QVBoxLayout(this);
     layout->addWidget(titleLabel);
@@ -44,7 +45,7 @@ void Menu::setupUI()
     layout->setAlignment(Qt::AlignCenter);
 
     // Set background image
-    QPixmap background(":/images/images/fondmenu.jpg");
+    QPixmap background(":/images/images/fondmenu.png");
     QPalette palette;
     palette.setBrush(QPalette::Window, background.scaled(this->size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
     this->setPalette(palette);

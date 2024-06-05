@@ -24,9 +24,15 @@ protected:
     void keyReleaseEvent(QKeyEvent *event) override;
     void timerEvent(QTimerEvent *event) override;
 
+
+
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+
 private:
     void updateGame();
     void checkCollisions();
+    void mineTiles();
 
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
     bool onGround;
@@ -39,10 +45,15 @@ private:
     Player player;
     Terrain terrain;
 
+    QElapsedTimer mineCooldownTimer;
+
     static const int WIDTH = 1500;
     static const int HEIGHT = 800;
     static const int TILE_SIZE = 10;
     static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
+    int miningRadius = 20;
+    int maxDistance = 50;
 };
+
 
 #endif // GAMEWIDGET_H
