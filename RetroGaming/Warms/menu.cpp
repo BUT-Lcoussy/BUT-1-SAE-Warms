@@ -1,4 +1,6 @@
 #include "menu.h"
+#include <QPalette>
+#include <QPixmap>
 
 Menu::Menu(QWidget *parent) : QWidget(parent)
 {
@@ -41,9 +43,12 @@ void Menu::setupUI()
     layout->addWidget(exitButton);
     layout->setAlignment(Qt::AlignCenter);
 
-    // Set background color
-    setStyleSheet("background-color: lightblue;");
+    // Set background image
+    QPixmap background(":/images/images/fondmenu.jpg");
+    QPalette palette;
+    palette.setBrush(QPalette::Window, background.scaled(this->size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+    this->setPalette(palette);
 
     // Set the window size
-    setFixedSize(800, 600);
+    setFixedSize(800, 480);
 }
