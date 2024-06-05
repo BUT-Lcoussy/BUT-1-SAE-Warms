@@ -73,10 +73,9 @@ void Terrain::mineTiles(int centerX, int centerY, int radius) {
 
     for (int y = -radius; y <= radius; ++y) {
         for (int x = -radius; x <= radius; ++x) {
-            int distance = std::sqrt(x * x + y * y);
-            if (distance <= radius) {
-                int tileX = (centerX + x * TILE_SIZE) / TILE_SIZE;
-                int tileY = (centerY + y * TILE_SIZE) / TILE_SIZE;
+            if (x * x + y * y <= radius * radius) {
+                int tileX = (centerX / TILE_SIZE) + x;
+                int tileY = (centerY / TILE_SIZE) + y;
                 if (tileX >= 0 && tileX < width / TILE_SIZE && tileY >= 0 && tileY < height / TILE_SIZE) {
                     painter.fillRect(tileX * TILE_SIZE, tileY * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
                 }

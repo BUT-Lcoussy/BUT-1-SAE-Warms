@@ -1,5 +1,5 @@
 # Ignorer les répertoires de construction
-build/
+build*
 Build/
 *.pro.user
 *.pro.user.*

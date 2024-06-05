@@ -26,13 +26,13 @@ protected:
 
 
 
-    void mousePressEvent(QMouseEvent *event) override;  // Ajoutez cette ligne
-    void mouseMoveEvent(QMouseEvent *event) override;   // Ajoutez cette ligne
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
 
 private:
     void updateGame();
     void checkCollisions();
-    void mineTiles();  // Ajouter cette ligne
+    void mineTiles();
 
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
     bool onGround;
@@ -51,7 +51,8 @@ private:
     static const int HEIGHT = 800;
     static const int TILE_SIZE = 10;
     static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
-    static const int MINE_RADIUS = 50;    // Rayon de minage
+    int miningRadius = 20;
+    int maxDistance = 50;
 };
 
 

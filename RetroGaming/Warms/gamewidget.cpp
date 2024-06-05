@@ -63,11 +63,11 @@ void GameWidget::paintEvent(QPaintEvent *event) {
 
 void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
-    case Qt::Key_Left: leftPressed = true; player.moveLeft(); qDebug() << "key left pressed"; break;
-    case Qt::Key_Right: rightPressed = true; player.moveRight(); break;
-    case Qt::Key_Up: upPressed = true; player.jump(); break;
+    case Qt::Key_Q: leftPressed = true; player.moveLeft(); qDebug() << "key left pressed"; break;
+    case Qt::Key_D: rightPressed = true; player.moveRight(); break;
+    case Qt::Key_Z: upPressed = true; player.jump(); break;
     case Qt::Key_Down: downPressed = true; break;
-    case Qt::Key_Space: spacePressed = true; mineTiles(); break;
+    case Qt::Key_Space: spacePressed = true; qDebug() << "key space pressed"; break;
     }
 }
 
@@ -75,8 +75,8 @@ void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = false; break;
     case Qt::Key_D: rightPressed = false; break;
+    case Qt::Key_Z: spacePressed = false; break;
     case Qt::Key_Space: spacePressed = false; break;
-    //case Qt::Key_Space: spacePressed = false; break;
     }
 }
 
@@ -114,8 +114,7 @@ void GameWidget::mineTiles() {
     int playerX = player.getX() + Player::WIDTH / 2;
     int playerY = player.getY() + Player::HEIGHT / 2;
     int distance = std::sqrt(std::pow(mouseX - playerX, 2) + std::pow(mouseY - playerY, 2));
-    int miningRadius = 17;
-    int maxDistance = 50;
+
 
     if (distance <= maxDistance) {
         terrain.mineTiles(mouseX, mouseY, miningRadius / TILE_SIZE);
