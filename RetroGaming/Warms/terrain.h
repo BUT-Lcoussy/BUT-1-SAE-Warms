@@ -12,6 +12,9 @@ public:
     void clearAreaForPlayer(int playerX, int playerY);
     void draw(QPainter &painter);
     void drawForeground(QPainter &painter, const QPixmap &foregroundImage);
+    void mineTiles(int centerX, int centerY, int radius);
+
+
 
     int getWidth() const;
     int getHeight() const;

@@ -67,4 +67,24 @@ QColor Terrain::randomColor()  {
 
 
 
+void Terrain::mineTiles(int centerX, int centerY, int radius) {
+    QPainter painter(&terrainPixmap);
+    painter.setCompositionMode(QPainter::CompositionMode_Clear);
+
+    for (int y = -radius; y <= radius; ++y) {
+        for (int x = -radius; x <= radius; ++x) {
+            int distance = std::sqrt(x * x + y * y);
+            if (distance <= radius) {
+                int tileX = (centerX + x * TILE_SIZE) / TILE_SIZE;
+                int tileY = (centerY + y * TILE_SIZE) / TILE_SIZE;
+                if (tileX >= 0 && tileX < width / TILE_SIZE && tileY >= 0 && tileY < height / TILE_SIZE) {
+                    painter.fillRect(tileX * TILE_SIZE, tileY * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
+                }
+            }
+        }
+    }
+}
+
+
+
 

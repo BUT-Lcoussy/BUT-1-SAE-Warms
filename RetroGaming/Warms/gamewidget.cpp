@@ -19,7 +19,8 @@ GameWidget::GameWidget(QWidget *parent)
     player(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
            QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
            QPixmap(":/images/player.png")),
-    terrain(WIDTH, HEIGHT) {
+    terrain(WIDTH, HEIGHT)
+{
 
     // Verify that images are loaded correctly
     if (foregroundImage.isNull()) {
@@ -36,6 +37,8 @@ GameWidget::GameWidget(QWidget *parent)
     // Initialize the terrain
     terrain.initialize();
     terrain.clearAreaForPlayer(player.getX(), player.getY());
+
+    mineCooldownTimer.start();
 
     startTimer(TIMER_INTERVAL);
 }
@@ -60,10 +63,11 @@ void GameWidget::paintEvent(QPaintEvent *event) {
 
 void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
-    case Qt::Key_Q: leftPressed = true; break;
-    case Qt::Key_D: rightPressed = true; break;
-    case Qt::Key_Space: spacePressed = true; player.jump(); break;
-    //case Qt::Key_Space: spacePressed = true; break;
+    case Qt::Key_Left: leftPressed = true; player.moveLeft(); qDebug() << "key left pressed"; break;
+    case Qt::Key_Right: rightPressed = true; player.moveRight(); break;
+    case Qt::Key_Up: upPressed = true; player.jump(); break;
+    case Qt::Key_Down: downPressed = true; break;
+    case Qt::Key_Space: spacePressed = true; mineTiles(); break;
     }
 }
 
@@ -75,6 +79,21 @@ void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     //case Qt::Key_Space: spacePressed = false; break;
     }
 }
+
+
+void GameWidget::mousePressEvent(QMouseEvent *event) {
+    mouseX = event->x();
+    mouseY = event->y();
+    if (event->button() == Qt::LeftButton) {
+        mineTiles();
+    }
+}
+
+void GameWidget::mouseMoveEvent(QMouseEvent *event) {
+    mouseX = event->x();
+    mouseY = event->y();
+}
+
 
 void GameWidget::timerEvent(QTimerEvent *event) {
     updateGame();
@@ -89,4 +108,17 @@ void GameWidget::updateGame() {
         player.moveRight();
     }
     player.applyGravity(HEIGHT);
+}
+
+void GameWidget::mineTiles() {
+    int playerX = player.getX() + Player::WIDTH / 2;
+    int playerY = player.getY() + Player::HEIGHT / 2;
+    int distance = std::sqrt(std::pow(mouseX - playerX, 2) + std::pow(mouseY - playerY, 2));
+    int miningRadius = 17;
+    int maxDistance = 50;
+
+    if (distance <= maxDistance) {
+        terrain.mineTiles(mouseX, mouseY, miningRadius / TILE_SIZE);
+        qDebug() << "Mining tiles at:" << mouseX << mouseY;
+    }
 }
