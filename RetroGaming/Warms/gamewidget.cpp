@@ -18,7 +18,12 @@ GameWidget::GameWidget(QWidget *parent)
     backgroundImage(":/images/images/background.png"),
     player(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
            QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
-           QPixmap(":/images/player.png")),
+           QPixmap(":/images/images/player_left.png"),
+           QPixmap(":/images/images/player_right.png")),
+    dummy(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
+           QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
+           QPixmap(":/images/images/player_left.png"),
+           QPixmap(":/images/images/player_right.png")),
     terrain(WIDTH, HEIGHT)
 {
 
@@ -37,6 +42,8 @@ GameWidget::GameWidget(QWidget *parent)
     // Initialize the terrain
     terrain.initialize();
     terrain.clearAreaForPlayer(player.getX(), player.getY());
+    terrain.clearAreaForPlayer(dummy.getX(), dummy.getY());
+
 
     mineCooldownTimer.start();
 
@@ -48,23 +55,21 @@ GameWidget::~GameWidget() {}
 void GameWidget::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
 
-    // Draw background image
     painter.drawPixmap(0, 0, width(), height(), backgroundImage);
 
-    // Draw terrain
     terrain.draw(painter);
 
-    // Draw foreground only on non-transparent parts of the terrain
     terrain.drawForeground(painter, foregroundImage);
 
-    // Draw player
     player.draw(painter);
+
+    dummy.draw(painter);
 }
 
 void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
-    case Qt::Key_Q: leftPressed = true; player.moveLeft(); qDebug() << "key left pressed"; break;
-    case Qt::Key_D: rightPressed = true; player.moveRight(); break;
+    case Qt::Key_Q: leftPressed = true; break;
+    case Qt::Key_D: rightPressed = true; break;
     case Qt::Key_Z: upPressed = true; player.jump(); break;
     case Qt::Key_Down: downPressed = true; break;
     case Qt::Key_Space: spacePressed = true; qDebug() << "key space pressed"; break;
@@ -111,6 +116,7 @@ void GameWidget::updateGame() {
         player.moveRight();
     }
     player.applyGravity(HEIGHT);
+    dummy.applyGravity(HEIGHT);
 }
 
 void GameWidget::mineTiles() {
@@ -129,8 +135,7 @@ void GameWidget::placeTiles() {
     int playerX = player.getX() + Player::WIDTH / 2;
     int playerY = player.getY() + Player::HEIGHT / 2;
     int distance = std::sqrt(std::pow(mouseX - playerX, 2) + std::pow(mouseY - playerY, 2));
-    int placingRadius = 30; // Adjust the placing radius as needed
-    int maxDistance = 100; // Max distance to place
+
 
     if (distance <= maxDistance) {
         terrain.placeTiles(mouseX, mouseY, placingRadius / TILE_SIZE);

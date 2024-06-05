@@ -3,12 +3,14 @@
 #include <QImage>
 #include <cmath>
 
-Player::Player(int startX, int startY, const QPixmap& image)
-    : x(startX), y(startY), verticalSpeed(0), onGround(false), playerImage(image) {
-    if (playerImage.isNull()) {
-        playerImage = QPixmap(":/images/images/player.png");
-        if (playerImage.isNull()) {
-            qDebug() << "Failed to load player image";
+Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& imageRight)
+    : x(startX), y(startY), verticalSpeed(0), onGround(false),
+    facingRight(true), playerImageLeft(imageLeft), playerImageRight(imageRight) {
+    if (playerImageLeft.isNull() || playerImageRight.isNull()) {
+        playerImageLeft = QPixmap(":/images/images/player_left.png");
+        playerImageRight = QPixmap(":/images/images/player_right.png");
+        if (playerImageLeft.isNull() || playerImageRight.isNull()) {
+            qDebug() << "Failed to load player images";
         }
     }
 }
@@ -18,6 +20,7 @@ Player::Player(int startX, int startY, const QPixmap& image)
 //gauche
 void Player::moveLeft() {
     int newX = x - 5;
+    facingRight = false;
     if (!checkTerrainCollision(newX, y)) {
         x = newX;
     }
@@ -26,6 +29,7 @@ void Player::moveLeft() {
 //droite
 void Player::moveRight() {
     int newX = x + 5;
+    facingRight = true;
     if (!checkTerrainCollision(newX, y)) {
         x = newX;
     }
@@ -64,7 +68,11 @@ void Player::setOnGround(bool onGround) {
 }
 
 void Player::draw(QPainter &painter) {
-    painter.drawPixmap(x, y, WIDTH, HEIGHT, playerImage);
+    if (facingRight) {
+        painter.drawPixmap(x, y, WIDTH, HEIGHT, playerImageRight);
+    } else {
+        painter.drawPixmap(x, y, WIDTH, HEIGHT, playerImageLeft);
+    }
 }
 
 int Player::getX() const {

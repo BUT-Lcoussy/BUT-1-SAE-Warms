@@ -44,6 +44,7 @@ private:
     QPixmap backgroundImage;
 
     Player player;
+    Player dummy;
     Terrain terrain;
 
     QElapsedTimer mineCooldownTimer;
@@ -53,6 +54,7 @@ private:
     static const int TILE_SIZE = 10;
     static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
     int miningRadius = 20;
+    int placingRadius = 20;
     int maxDistance = 50;
 };
 
