@@ -71,7 +71,8 @@ OBJECTS       = game.o \
 		moc_game.o \
 		moc_gamewidget.o \
 		moc_gui.o
-DIST          = /Applications/Qt/6.5.3/macos/mkspecs/features/spec_pre.prf \
+DIST          = ../../RetroGaming/.gitignore \
+		/Applications/Qt/6.5.3/macos/mkspecs/features/spec_pre.prf \
 		/Applications/Qt/6.5.3/macos/mkspecs/features/device_config.prf \
 		/Applications/Qt/6.5.3/macos/mkspecs/common/unix.conf \
 		/Applications/Qt/6.5.3/macos/mkspecs/common/mac.conf \
@@ -668,6 +669,7 @@ moc_game.cpp: ../../RetroGaming/Warms/game.h \
 		../../RetroGaming/Warms/terrain.h \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qcolor.h \
 		/Applications/Qt/6.5.3/macos/libexec/moc
 	/Applications/Qt/6.5.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Applications/Qt/6.5.3/macos/mkspecs/macx-clang -I/Users/kconstan/Desktop/warms/RetroGaming/Warms -I/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/15.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Applications/Qt/6.5.3/macos/lib ../../RetroGaming/Warms/game.h -o moc_game.cpp
 
@@ -689,6 +691,7 @@ moc_gamewidget.cpp: ../../RetroGaming/Warms/gamewidget.h \
 		../../RetroGaming/Warms/terrain.h \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qcolor.h \
 		/Applications/Qt/6.5.3/macos/libexec/moc
 	/Applications/Qt/6.5.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Applications/Qt/6.5.3/macos/mkspecs/macx-clang -I/Users/kconstan/Desktop/warms/RetroGaming/Warms -I/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/15.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Applications/Qt/6.5.3/macos/lib ../../RetroGaming/Warms/gamewidget.h -o moc_gamewidget.cpp
 
@@ -712,6 +715,7 @@ moc_gui.cpp: ../../RetroGaming/Warms/gui.h \
 		../../RetroGaming/Warms/terrain.h \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qcolor.h \
 		/Applications/Qt/6.5.3/macos/libexec/moc
 	/Applications/Qt/6.5.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Applications/Qt/6.5.3/macos/mkspecs/macx-clang -I/Users/kconstan/Desktop/warms/RetroGaming/Warms -I/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/15.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Applications/Qt/6.5.3/macos/lib ../../RetroGaming/Warms/gui.h -o moc_gui.cpp
 
@@ -752,6 +756,7 @@ game.o: ../../RetroGaming/Warms/game.cpp ../../RetroGaming/Warms/game.h \
 		../../RetroGaming/Warms/terrain.h \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qcolor.h \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QVBoxLayout \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qboxlayout.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o game.o ../../RetroGaming/Warms/game.cpp
@@ -774,6 +779,7 @@ gamewidget.o: ../../RetroGaming/Warms/gamewidget.cpp ../../RetroGaming/Warms/gam
 		../../RetroGaming/Warms/terrain.h \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qcolor.h \
 		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QRandomGenerator \
 		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qrandom.h \
 		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QDebug \
@@ -801,7 +807,8 @@ main.o: ../../RetroGaming/Warms/main.cpp /Applications/Qt/6.5.3/macos/lib/QtWidg
 		../../RetroGaming/Warms/player.h \
 		../../RetroGaming/Warms/terrain.h \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
-		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qcolor.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../RetroGaming/Warms/main.cpp
 
 gui.o: ../../RetroGaming/Warms/gui.cpp ../../RetroGaming/Warms/gui.h \
@@ -824,6 +831,7 @@ gui.o: ../../RetroGaming/Warms/gui.cpp ../../RetroGaming/Warms/gui.h \
 		../../RetroGaming/Warms/terrain.h \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qcolor.h \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QVBoxLayout \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qboxlayout.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gui.o ../../RetroGaming/Warms/gui.cpp
@@ -840,6 +848,7 @@ player.o: ../../RetroGaming/Warms/player.cpp ../../RetroGaming/Warms/player.h \
 		../../RetroGaming/Warms/terrain.h \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qcolor.h \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QImage \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qimage.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o player.o ../../RetroGaming/Warms/player.cpp
@@ -849,6 +858,7 @@ terrain.o: ../../RetroGaming/Warms/terrain.cpp ../../RetroGaming/Warms/terrain.h
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpixmap.h \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
 		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qcolor.h \
 		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QRandomGenerator \
 		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qrandom.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o terrain.o ../../RetroGaming/Warms/terrain.cpp
