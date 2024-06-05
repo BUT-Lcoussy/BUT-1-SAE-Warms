@@ -110,13 +110,13 @@ void GameWidget::timerEvent(QTimerEvent *event) {
 
 void GameWidget::updateGame() {
     if (leftPressed) {
-        player.moveLeft();
+        player.moveLeft(terrain);
     }
     if (rightPressed) {
-        player.moveRight();
+        player.moveRight(terrain);
     }
-    player.applyGravity(HEIGHT);
-    dummy.applyGravity(HEIGHT);
+    player.applyGravity(HEIGHT,terrain);
+    dummy.applyGravity(HEIGHT,terrain);
 }
 
 void GameWidget::mineTiles() {
@@ -132,13 +132,20 @@ void GameWidget::mineTiles() {
 }
 
 void GameWidget::placeTiles() {
-    int playerX = player.getX() + Player::WIDTH / 2;
-    int playerY = player.getY() + Player::HEIGHT / 2;
-    int distance = std::sqrt(std::pow(mouseX - playerX, 2) + std::pow(mouseY - playerY, 2));
+    int playerX = player.getX();
+    int playerY = player.getY();
+    int playerWidth = Player::WIDTH;
+    int playerHeight = Player::HEIGHT;
 
+    int playerCenterX = playerX + playerWidth / 2;
+    int playerCenterY = playerY + playerHeight / 2;
+    int distance = std::sqrt(std::pow(mouseX - playerCenterX, 2) + std::pow(mouseY - playerCenterY, 2));
+    int placingRadius = 30;
+    int maxDistance = 100;
 
     if (distance <= maxDistance) {
-        terrain.placeTiles(mouseX, mouseY, placingRadius / TILE_SIZE);
+        terrain.placeTiles(mouseX, mouseY, placingRadius / TILE_SIZE, playerX, playerY, playerWidth, playerHeight);
         qDebug() << "Placing tiles at:" << mouseX << mouseY;
     }
 }
+

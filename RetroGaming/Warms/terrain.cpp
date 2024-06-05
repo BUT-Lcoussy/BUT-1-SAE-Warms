@@ -1,6 +1,7 @@
-#include "terrain.h"
 #include <QRandomGenerator>
 #include <cmath>
+#include <terrain.h>
+
 
 Terrain::Terrain(int width, int height)
     : width(width), height(height), terrainPixmap(width, height) {
@@ -83,8 +84,7 @@ void Terrain::mineTiles(int centerX, int centerY, int radius) {
         }
     }
 }
-
-void Terrain::placeTiles(int centerX, int centerY, int radius) {
+void Terrain::placeTiles(int centerX, int centerY, int radius, int playerX, int playerY, int playerWidth, int playerHeight) {
     QPainter painter(&terrainPixmap);
     painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
     QImage terrainImage = terrainPixmap.toImage();
@@ -94,9 +94,16 @@ void Terrain::placeTiles(int centerX, int centerY, int radius) {
             if (x * x + y * y <= radius * radius) {
                 int tileX = (centerX / TILE_SIZE) + x;
                 int tileY = (centerY / TILE_SIZE) + y;
+                int tilePosX = tileX * TILE_SIZE;
+                int tilePosY = tileY * TILE_SIZE;
+
                 if (tileX >= 0 && tileX < width / TILE_SIZE && tileY >= 0 && tileY < height / TILE_SIZE) {
-                    if (terrainImage.pixelColor(tileX * TILE_SIZE, tileY * TILE_SIZE).alpha() == 0) {
-                        painter.fillRect(tileX * TILE_SIZE, tileY * TILE_SIZE, TILE_SIZE, TILE_SIZE, randomColor());
+                    if (terrainImage.pixelColor(tilePosX, tilePosY).alpha() == 0) {
+                        // Vérifiez si la tuile est à l'intérieur du joueur
+                        if (!(tilePosX + TILE_SIZE > playerX && tilePosX < playerX + playerWidth &&
+                              tilePosY + TILE_SIZE > playerY && tilePosY < playerY + playerHeight)) {
+                            painter.fillRect(tilePosX, tilePosY, TILE_SIZE, TILE_SIZE, randomColor());
+                        }
                     }
                 }
             }
@@ -105,6 +112,26 @@ void Terrain::placeTiles(int centerX, int centerY, int radius) {
 }
 
 
+
+bool Terrain::checkCollision(int x, int y) {
+    QImage terrainImage = terrainPixmap.toImage();
+    int tileX = x / TILE_SIZE;
+    int tileY = y / TILE_SIZE;
+    if (tileX >= 0 && tileX < width / TILE_SIZE && tileY >= 0 && tileY < height / TILE_SIZE) {
+        return terrainImage.pixelColor(tileX * TILE_SIZE, tileY * TILE_SIZE).alpha() > 0;
+    }
+    return false;
+}
+
+bool Terrain::isTileSolid(int x, int y) {
+    QImage terrainImage = terrainPixmap.toImage();
+    int tileX = x / TILE_SIZE;
+    int tileY = y / TILE_SIZE;
+    if (tileX >= 0 && tileX < width / TILE_SIZE && tileY >= 0 && tileY < height / TILE_SIZE) {
+        return terrainImage.pixelColor(tileX * TILE_SIZE, tileY * TILE_SIZE).alpha() > 0;
+    }
+    return false;
+}
 
 
 
