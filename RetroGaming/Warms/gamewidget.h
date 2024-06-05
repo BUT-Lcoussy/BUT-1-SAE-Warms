@@ -33,6 +33,7 @@ private:
     void updateGame();
     void checkCollisions();
     void mineTiles();
+    void placeTiles();
 
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
     bool onGround;

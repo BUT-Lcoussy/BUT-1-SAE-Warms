@@ -13,6 +13,7 @@ public:
     void draw(QPainter &painter);
     void drawForeground(QPainter &painter, const QPixmap &foregroundImage);
     void mineTiles(int centerX, int centerY, int radius);
+    void placeTiles(int centerX, int centerY, int radius);
 
 
 

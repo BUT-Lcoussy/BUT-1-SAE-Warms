@@ -84,6 +84,27 @@ void Terrain::mineTiles(int centerX, int centerY, int radius) {
     }
 }
 
+void Terrain::placeTiles(int centerX, int centerY, int radius) {
+    QPainter painter(&terrainPixmap);
+    painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
+    QImage terrainImage = terrainPixmap.toImage();
+
+    for (int y = -radius; y <= radius; ++y) {
+        for (int x = -radius; x <= radius; ++x) {
+            if (x * x + y * y <= radius * radius) {
+                int tileX = (centerX / TILE_SIZE) + x;
+                int tileY = (centerY / TILE_SIZE) + y;
+                if (tileX >= 0 && tileX < width / TILE_SIZE && tileY >= 0 && tileY < height / TILE_SIZE) {
+                    if (terrainImage.pixelColor(tileX * TILE_SIZE, tileY * TILE_SIZE).alpha() == 0) {
+                        painter.fillRect(tileX * TILE_SIZE, tileY * TILE_SIZE, TILE_SIZE, TILE_SIZE, randomColor());
+                    }
+                }
+            }
+        }
+    }
+}
+
+
 
 
 

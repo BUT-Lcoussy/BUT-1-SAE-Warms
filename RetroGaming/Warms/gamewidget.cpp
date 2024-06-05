@@ -87,6 +87,9 @@ void GameWidget::mousePressEvent(QMouseEvent *event) {
     if (event->button() == Qt::LeftButton) {
         mineTiles();
     }
+    else if (event->button() == Qt::RightButton) {
+        placeTiles();
+    }
 }
 
 void GameWidget::mouseMoveEvent(QMouseEvent *event) {
@@ -119,5 +122,18 @@ void GameWidget::mineTiles() {
     if (distance <= maxDistance) {
         terrain.mineTiles(mouseX, mouseY, miningRadius / TILE_SIZE);
         qDebug() << "Mining tiles at:" << mouseX << mouseY;
+    }
+}
+
+void GameWidget::placeTiles() {
+    int playerX = player.getX() + Player::WIDTH / 2;
+    int playerY = player.getY() + Player::HEIGHT / 2;
+    int distance = std::sqrt(std::pow(mouseX - playerX, 2) + std::pow(mouseY - playerY, 2));
+    int placingRadius = 30; // Adjust the placing radius as needed
+    int maxDistance = 100; // Max distance to place
+
+    if (distance <= maxDistance) {
+        terrain.placeTiles(mouseX, mouseY, placingRadius / TILE_SIZE);
+        qDebug() << "Placing tiles at:" << mouseX << mouseY;
     }
 }
