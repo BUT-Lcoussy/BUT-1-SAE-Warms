@@ -1,9 +1,22 @@
 #include <QApplication>
-#include "gui.h"
+#include "menu.h"
+#include "gamewidget.h"
 
-int main(int argc, char *argv[]) {
-    QApplication a(argc, argv);
-    Gui w;
-    w.show();
-    return a.exec();
+int main(int argc, char *argv[])
+{
+    QApplication app(argc, argv);
+
+    Menu menu;
+    GameWidget game;
+
+    QObject::connect(&menu, &Menu::playClicked, [&]() {
+        menu.hide();
+        game.show();
+    });
+
+    QObject::connect(&menu, &Menu::exitClicked, &app, &QApplication::quit);
+
+    menu.show();
+
+    return app.exec();
 }
