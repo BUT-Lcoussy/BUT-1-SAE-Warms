@@ -13,6 +13,9 @@ Player::Player(int startX, int startY, const QPixmap& image)
     }
 }
 
+// --------------------------------------- déplacement --------------------------------------- //
+
+//gauche
 void Player::moveLeft() {
     int newX = x - 5;
     if (!checkTerrainCollision(newX, y)) {
@@ -20,6 +23,7 @@ void Player::moveLeft() {
     }
 }
 
+//droite
 void Player::moveRight() {
     int newX = x + 5;
     if (!checkTerrainCollision(newX, y)) {
@@ -27,6 +31,7 @@ void Player::moveRight() {
     }
 }
 
+//saut
 void Player::jump() {
     if (onGround) {
         verticalSpeed = -JUMP_STRENGTH;
@@ -34,6 +39,7 @@ void Player::jump() {
     }
 }
 
+//gravité
 void Player::applyGravity(int groundHeight) {
     verticalSpeed += GRAVITY;
     int newY = y + verticalSpeed;
