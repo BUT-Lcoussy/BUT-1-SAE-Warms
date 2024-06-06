@@ -17,7 +17,6 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
 
 // --------------------------------------- déplacement --------------------------------------- //
 
-
 void Player::moveLeft(Terrain &terrain) {
     int newX = x - 5;
     facingRight = false;
@@ -70,7 +69,6 @@ bool Player::checkTerrainCollision(int newX, int newY, Terrain &terrain) {
     return false;
 }
 
-
 void Player::setOnGround(bool onGround) {
     this->onGround = onGround;
 }
@@ -102,4 +100,14 @@ int Player::getVerticalSpeed() const {
 
 void Player::setVerticalSpeed(int speed) {
     verticalSpeed = speed;
+}
+
+void Player::playerHit(int damage) {
+    health -= damage;
+    if (health <= 0) {
+        // Player is dead, handle accordingly
+        qDebug() << "Player is dead";
+    } else {
+        qDebug() << "Player hit: " << health << " HP remaining";
+    }
 }

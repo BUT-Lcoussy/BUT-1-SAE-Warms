@@ -19,6 +19,7 @@ public:
 
 
 
+    static const int TILE_SIZE = 10;
 
 
     int getWidth() const;
@@ -28,7 +29,6 @@ private:
     int width, height;
     QPixmap terrainPixmap;
 
-    static const int TILE_SIZE = 10;
     QColor randomColor();
 };
 

@@ -21,13 +21,12 @@ GameWidget::GameWidget(QWidget *parent)
            QPixmap(":/images/images/player_left.png"),
            QPixmap(":/images/images/player_right.png")),
     dummy(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
-           QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
-           QPixmap(":/images/images/player_left.png"),
-           QPixmap(":/images/images/player_right.png")),
-    terrain(WIDTH, HEIGHT)
+          QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
+          QPixmap(":/images/images/player_left.png"),
+          QPixmap(":/images/images/player_right.png")),
+    terrain(WIDTH, HEIGHT),
+    currentWeapon(&pickaxe)
 {
-
-    // Verify that images are loaded correctly
     if (foregroundImage.isNull()) {
         qDebug() << "Failed to load foreground image";
     }
@@ -39,11 +38,9 @@ GameWidget::GameWidget(QWidget *parent)
     setFocusPolicy(Qt::StrongFocus);
     setFocus();
 
-    // Initialize the terrain
     terrain.initialize();
     terrain.clearAreaForPlayer(player.getX(), player.getY());
     terrain.clearAreaForPlayer(dummy.getX(), dummy.getY());
-
 
     mineCooldownTimer.start();
 
@@ -64,6 +61,8 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     player.draw(painter);
 
     dummy.draw(painter);
+
+    revolver.drawBullets(painter); // Draw bullets
 }
 
 void GameWidget::keyPressEvent(QKeyEvent *event) {
@@ -71,7 +70,8 @@ void GameWidget::keyPressEvent(QKeyEvent *event) {
     case Qt::Key_Q: leftPressed = true; break;
     case Qt::Key_D: rightPressed = true; break;
     case Qt::Key_Z: upPressed = true; player.jump(); break;
-    case Qt::Key_Down: downPressed = true; break;
+    case Qt::Key_1: changeWeapon(1); break;
+    case Qt::Key_2: changeWeapon(2); break;
     case Qt::Key_Space: spacePressed = true; qDebug() << "key space pressed"; break;
     }
 }
@@ -80,20 +80,18 @@ void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = false; break;
     case Qt::Key_D: rightPressed = false; break;
-    case Qt::Key_Z: spacePressed = false; break;
+    case Qt::Key_Z: upPressed = false; break;
     case Qt::Key_Space: spacePressed = false; break;
     }
 }
-
 
 void GameWidget::mousePressEvent(QMouseEvent *event) {
     mouseX = event->x();
     mouseY = event->y();
     if (event->button() == Qt::LeftButton) {
-        mineTiles();
-    }
-    else if (event->button() == Qt::RightButton) {
-        placeTiles();
+        currentWeapon->useLeftClick(terrain, mouseX, mouseY, player, dummy);
+    } else if (event->button() == Qt::RightButton) {
+        currentWeapon->useRightClick(terrain, mouseX, mouseY, player, dummy);
     }
 }
 
@@ -101,7 +99,6 @@ void GameWidget::mouseMoveEvent(QMouseEvent *event) {
     mouseX = event->x();
     mouseY = event->y();
 }
-
 
 void GameWidget::timerEvent(QTimerEvent *event) {
     updateGame();
@@ -115,41 +112,21 @@ void GameWidget::updateGame() {
     if (rightPressed) {
         player.moveRight(terrain);
     }
-    player.applyGravity(HEIGHT,terrain);
-    dummy.applyGravity(HEIGHT,terrain);
+    player.applyGravity(HEIGHT, terrain);
+    dummy.applyGravity(HEIGHT, terrain);
+
+    revolver.updateBullets(terrain); // Update bullets
 }
 
-void GameWidget::mineTiles() {
-    int playerX = player.getX() + Player::WIDTH / 2;
-    int playerY = player.getY() + Player::HEIGHT / 2;
-    int distance = std::sqrt(std::pow(mouseX - playerX, 2) + std::pow(mouseY - playerY, 2));
-
-
-    if (distance <= maxDistance) {
-        terrain.mineTiles(mouseX, mouseY, miningRadius / TILE_SIZE);
-        qDebug() << "Mining tiles at:" << mouseX << mouseY;
+void GameWidget::changeWeapon(int weaponIndex) {
+    switch (weaponIndex) {
+    case 1:
+        currentWeapon = &pickaxe;
+        qDebug() << "Selected pickaxe";
+        break;
+    case 2:
+        currentWeapon = &revolver;
+        qDebug() << "Selected revolver";
+        break;
     }
 }
-
-void GameWidget::placeTiles() {
-    int playerX = player.getX();
-    int playerY = player.getY();
-    int playerWidth = Player::WIDTH;
-    int playerHeight = Player::HEIGHT;
-
-    int enemyX = dummy.getX();
-    int enemyY = dummy.getY();
-
-    int playerCenterX = playerX + playerWidth / 2;
-    int playerCenterY = playerY + playerHeight / 2;
-    int distance = std::sqrt(std::pow(mouseX - playerCenterX, 2) + std::pow(mouseY - playerCenterY, 2));
-    int placingRadius = 30;
-    int maxDistance = 100;
-
-    if (distance <= maxDistance) {
-        terrain.placeTiles(mouseX, mouseY, placingRadius / TILE_SIZE, playerX, playerY, playerWidth, playerHeight, enemyX, enemyY);
-        qDebug() << "Placing tiles at:" << mouseX << mouseY;
-    }
-}
-
-

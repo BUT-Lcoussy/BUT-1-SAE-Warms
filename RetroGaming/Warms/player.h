@@ -26,7 +26,9 @@ public:
     int getVerticalSpeed() const;
     void setVerticalSpeed(int speed);
 
-    static const int WIDTH = 30;
+    void playerHit(int damage);  // Ajoutez cette ligne
+
+    static const int WIDTH = 20;
     static const int HEIGHT = 30;
 
 private:
@@ -36,6 +38,8 @@ private:
     bool facingRight;
     QPixmap playerImageLeft;
     QPixmap playerImageRight;
+
+    int health = 100;  // Ajoutez cette ligne
 
     static const int TILE_SIZE = 10;
     static const int GRAVITY = 1;
