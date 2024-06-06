@@ -16,14 +16,16 @@ GameWidget::GameWidget(QWidget *parent)
     mouseY(0),
     foregroundImage(":/images/images/foreground.png"),
     backgroundImage(":/images/images/background.png"),
+    pickaxeImage(":/images/images/pickaxe.png"),
+    revolverImage(":/images/images/revolver.png"),
     player(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
            QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
            QPixmap(":/images/images/player_left.png"),
            QPixmap(":/images/images/player_right.png"), 100),
     dummy(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
           QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
-          QPixmap(":/images/images/player_left.png"),
-          QPixmap(":/images/images/player_right.png"), 100),
+          QPixmap(":/images/images/enemy_left.png"),
+          QPixmap(":/images/images/enemy_right.png"), 100),
     terrain(WIDTH, HEIGHT),
     currentWeapon(&pickaxe)
 {
@@ -67,7 +69,32 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     dummy.draw(painter);
 
     revolver.drawBullets(painter); // Draw bullets
+
+    // Draw the current weapon in front of the player
+    int weaponX, weaponY;
+    if (player.isFacingRight()) {
+        weaponX = player.getX() + Player::WIDTH -10;
+    } else {
+        weaponX = player.getX() - pickaxeImage.width() +10;
+    }
+    weaponY = player.getY() + (Player::HEIGHT / 2);
+
+    QPixmap weaponImage;
+    if (currentWeapon == &pickaxe) {
+        weaponImage = pickaxeImage;
+    } else if (currentWeapon == &revolver) {
+        weaponImage = revolverImage;
+    }
+
+    if (!player.isFacingRight()) {
+        QTransform transform;
+        transform.scale(-1, 1);
+        weaponImage = weaponImage.transformed(transform);
+    }
+
+    painter.drawPixmap(weaponX, weaponY, weaponImage);
 }
+
 
 void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
@@ -101,17 +128,16 @@ void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     }
 }
 
-void GameWidget::mouseReleaseEvent(QMouseEvent *event) {
-    isPress = false;
-}
-
 void GameWidget::mousePressEvent(QMouseEvent *event) {
     isPress = true;
+    mouseX = event->x();
+    mouseY = event->y();
     if (event->button() == Qt::LeftButton) {
         clicked = LEFT;
-    }
-    else if (event->button() == Qt::RightButton) {
+        currentWeapon->useLeftClick(terrain, mouseX, mouseY, player, dummy);
+    } else if (event->button() == Qt::RightButton) {
         clicked = RIGHT;
+        currentWeapon->useRightClick(terrain, mouseX, mouseY, player, dummy);
     }
 }
 
@@ -121,12 +147,16 @@ void GameWidget::mouseMoveEvent(QMouseEvent *event) {
     if (isPress) {
         if (clicked == LEFT) {
             currentWeapon->useLeftClick(terrain, mouseX, mouseY, player, dummy);
-        }
-        else if (clicked == RIGHT) {
+        } else if (clicked == RIGHT) {
             currentWeapon->useRightClick(terrain, mouseX, mouseY, player, dummy);
         }
     }
 }
+
+void GameWidget::mouseReleaseEvent(QMouseEvent *event) {
+    isPress = false;
+}
+
 
 void GameWidget::timerEvent(QTimerEvent *event) {
     updateGame();

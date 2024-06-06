@@ -94,6 +94,10 @@ int Player::getY() const {
     return y;
 }
 
+bool Player::isFacingRight() const {
+    return facingRight;
+}
+
 void Player::setPosition(int newX, int newY) {
     x = newX;
     y = newY;

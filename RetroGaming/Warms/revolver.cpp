@@ -25,6 +25,7 @@ void Revolver::useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &sh
     }
 }
 
+
 void Revolver::updateBullets(Terrain &terrain, Player &player, Player &dummy) {
     for (Bullet &bullet : bullets) {
         if (bullet.active) {
