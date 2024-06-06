@@ -52,7 +52,7 @@ GameWidget::GameWidget(QWidget *parent)
 
 GameWidget::~GameWidget() {}
 
-void victory(Player winner) {
+void GameWidget::victory(Player winner) {
 
 }
 
@@ -123,9 +123,9 @@ void GameWidget::updateGame() {
     dummy.applyGravity(HEIGHT,terrain);
 
     if (player.getItsVictory()) {
-        victory(player);
+        this->victory(player);
     } else if (dummy.getItsVictory()) {
-        victory(dummy);
+        this->victory(dummy);
     }
 }
 

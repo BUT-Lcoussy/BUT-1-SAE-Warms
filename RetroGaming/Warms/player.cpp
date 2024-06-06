@@ -117,7 +117,7 @@ int Player::getItsDeath() {
 }
 
 bool Player::getItsVictory() {
-    return this->itsVictory
+    return this->itsVictory;
 }
 
 void Player::setItsLife(int life) {
@@ -136,8 +136,8 @@ void Player::setItsVictory(bool victory) {
     this->itsVictory = victory;
 }
 
-void Player::takingDamage(int damage, Player &ennemi) {
-    if (isDead) {
+void Player::takingDamage(int damage, Player ennemi) {
+    if (this->isDead(damage)) {
         this->die(ennemi);
     } else {
         this->setItsLife(getItsLife()-damage);
@@ -152,12 +152,12 @@ bool Player::isDead(int damage) {
     }
 }
 
-void Player::die(Player &ennemi) {
+void Player::die(Player ennemi) {
     if (this->itsDeath < 3) {
         this->itsDeath++;
         ennemi.itsKills++;
     }
     if (this->itsDeath = 3) {
-        ennemi->victory = true;
+        ennemi.itsVictory = true;
     }
 }

@@ -20,8 +20,8 @@ public:
     void draw(QPainter &painter);
 
     bool isDead(int damage);
-    void takingDamage(int damage, Player &ennemi);
-    void die(Player &ennemi);
+    void takingDamage(int damage, Player ennemi);
+    void die(Player ennemi);
 
     int getX() const;
     int getY() const;
