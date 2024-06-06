@@ -44,4 +44,5 @@ RESOURCES += \
     Ressource.qrc
 
 DISTFILES += \
-    ../.gitignore
+    ../.gitignore \
+    hjvvjh
