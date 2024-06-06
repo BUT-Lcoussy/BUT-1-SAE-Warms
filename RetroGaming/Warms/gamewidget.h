@@ -11,6 +11,8 @@
 #include "player.h"
 #include "terrain.h"
 
+enum click {LEFT, RIGHT};
+
 class GameWidget : public QWidget {
     Q_OBJECT
 
@@ -26,6 +28,7 @@ protected:
     void keyReleaseEvent(QKeyEvent *event) override;
     void timerEvent(QTimerEvent *event) override;
 
+    void mouseReleaseEvent(QMouseEvent * event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
 
@@ -34,10 +37,11 @@ private:
     void checkCollisions();
     void mineTiles();
     void placeTiles();
-
+    bool isPress;
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
     bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed;
     bool onGround;
+    click clicked;
 
     int mouseX, mouseY;
 

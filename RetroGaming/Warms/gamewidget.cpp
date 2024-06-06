@@ -98,20 +98,31 @@ void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     }
 }
 
+void GameWidget::mouseReleaseEvent(QMouseEvent *event) {
+    isPress = false;
+}
+
 void GameWidget::mousePressEvent(QMouseEvent *event) {
-    mouseX = event->x();
-    mouseY = event->y();
+    isPress = true;
     if (event->button() == Qt::LeftButton) {
-        mineTiles();
+        clicked = LEFT;
     }
     else if (event->button() == Qt::RightButton) {
-        placeTiles();
+        clicked = RIGHT;
     }
 }
 
 void GameWidget::mouseMoveEvent(QMouseEvent *event) {
     mouseX = event->x();
     mouseY = event->y();
+    if (isPress) {
+        if (clicked == LEFT) {
+            mineTiles();
+        }
+        else if (clicked == RIGHT) {
+            placeTiles();
+        }
+    }
 }
 
 void GameWidget::timerEvent(QTimerEvent *event) {

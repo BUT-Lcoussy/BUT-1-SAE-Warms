@@ -159,6 +159,7 @@ void Player::die(Player ennemi) {
     if (this->itsDeath < 3) {
         this->itsDeath++;
         ennemi.itsKills++;
+
     }
     if (this->itsDeath = 3) {
         ennemi.itsVictory = true;
