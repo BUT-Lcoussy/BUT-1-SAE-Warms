@@ -36,6 +36,7 @@ private:
     void placeTiles();
 
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
+    bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed;
     bool onGround;
 
     int mouseX, mouseY;
