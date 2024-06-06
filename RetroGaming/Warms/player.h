@@ -9,7 +9,7 @@
 
 class Player {
 public:
-    Player(int startX, int startY, const QPixmap& playerImageLeft, const QPixmap& playerImageRight);
+    Player(int startX, int startY, const QPixmap& playerImageLeft, const QPixmap& playerImageRight, int life);
 
     void moveLeft(Terrain &terrain);
     void moveRight(Terrain &terrain);
@@ -19,6 +19,10 @@ public:
     void setOnGround(bool onGround);
     void draw(QPainter &painter);
 
+    bool isDead(int damage);
+    void takingDamage(int damage, Player &ennemi);
+    void die(Player &ennemi);
+
     int getX() const;
     int getY() const;
     void setPosition(int x, int y);
@@ -26,12 +30,25 @@ public:
     int getVerticalSpeed() const;
     void setVerticalSpeed(int speed);
 
+    int getItsLife();
+    int getItsKills();
+    int getItsDeath();
+    bool getItsVictory();
+
+    void setItsLife(int damage);
+    void setItsKills(int nbKills);
+    void setItsDeath(int nbDeath);
+    void setItsVictory(bool victory);
+
     static const int WIDTH = 30;
     static const int HEIGHT = 30;
 
 private:
+
+    int itsLife, itsKills, itsDeath;
     int x, y;
     int verticalSpeed;
+    bool itsVictory = false;
     bool onGround;
     bool facingRight;
     QPixmap playerImageLeft;
