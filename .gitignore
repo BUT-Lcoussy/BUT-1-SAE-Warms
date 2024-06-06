@@ -50,3 +50,5 @@ build.ninja
 rules.ninja
 .ninja_deps
 .ninja_log
+build-
+.DS

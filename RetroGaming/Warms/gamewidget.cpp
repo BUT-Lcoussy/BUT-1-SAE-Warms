@@ -137,6 +137,9 @@ void GameWidget::placeTiles() {
     int playerWidth = Player::WIDTH;
     int playerHeight = Player::HEIGHT;
 
+    int enemyX = dummy.getX();
+    int enemyY = dummy.getY();
+
     int playerCenterX = playerX + playerWidth / 2;
     int playerCenterY = playerY + playerHeight / 2;
     int distance = std::sqrt(std::pow(mouseX - playerCenterX, 2) + std::pow(mouseY - playerCenterY, 2));
@@ -144,8 +147,9 @@ void GameWidget::placeTiles() {
     int maxDistance = 100;
 
     if (distance <= maxDistance) {
-        terrain.placeTiles(mouseX, mouseY, placingRadius / TILE_SIZE, playerX, playerY, playerWidth, playerHeight);
+        terrain.placeTiles(mouseX, mouseY, placingRadius / TILE_SIZE, playerX, playerY, playerWidth, playerHeight, enemyX, enemyY);
         qDebug() << "Placing tiles at:" << mouseX << mouseY;
     }
 }
+
 
