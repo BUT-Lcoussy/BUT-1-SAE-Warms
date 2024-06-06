@@ -14,6 +14,8 @@
 #include "pickaxe.h"
 #include "revolver.h"
 
+enum click {LEFT, RIGHT};
+
 class GameWidget : public QWidget {
     Q_OBJECT
 
@@ -27,6 +29,9 @@ protected:
     void paintEvent(QPaintEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void keyReleaseEvent(QKeyEvent *event) override;
+    void timerEvent(QTimerEvent *event) override;
+
+    void mouseReleaseEvent(QMouseEvent * event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void timerEvent(QTimerEvent *event) override;
@@ -36,9 +41,11 @@ private:
     void checkCollisions();
     void changeWeapon(int weaponIndex);
 
+    bool isPress;
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
     bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed;
     bool onGround;
+    click clicked;
 
     int mouseX, mouseY;
 
