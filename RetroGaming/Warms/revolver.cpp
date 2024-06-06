@@ -1,23 +1,24 @@
 #include "revolver.h"
 #include <cmath>
 #include <QDebug>
+#include <QVector2D>
+
 
 Revolver::Revolver() {
     shootCooldownTimer.start();
 }
+
 
 void Revolver::useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &player, Player &dummy) {
     if (shootCooldownTimer.elapsed() >= BULLET_COOLDOWN) {
         int playerX = player.getX() + Player::WIDTH / 2;
         int playerY = player.getY() + Player::HEIGHT / 2;
 
-        int dx = mouseX - playerX;
-        int dy = mouseY - playerY;
-        float length = std::sqrt(dx * dx + dy * dy);
-        dx = static_cast<int>(BULLET_SPEED * dx / length);
-        dy = static_cast<int>(BULLET_SPEED * dy / length);
+        QVector2D direction(mouseX - playerX, mouseY - playerY);
+        direction.normalize();
+        direction *= BULLET_SPEED;
 
-        Bullet bullet = {playerX, playerY, dx, dy, true, QElapsedTimer()};
+        Bullet bullet = {playerX, playerY, static_cast<int>(direction.x()), static_cast<int>(direction.y()), true, QElapsedTimer()};
         bullet.timer.start();
         bullets.append(bullet);
 
@@ -44,7 +45,7 @@ void Revolver::updateBullets(Terrain &terrain) {
 }
 
 void Revolver::drawBullets(QPainter &painter) {
-    painter.setBrush(Qt::red);
+    painter.setBrush(Qt::yellow);
     for (const Bullet &bullet : bullets) {
         if (bullet.active) {
             painter.drawRect(bullet.x, bullet.y, 5, 5);
