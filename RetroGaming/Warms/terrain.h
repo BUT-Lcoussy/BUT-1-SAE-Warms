@@ -3,7 +3,7 @@
 
 #include <QPixmap>
 #include <QPainter>
-#include <qcolor.h>
+#include <QColor>
 
 class Terrain {
 public:
@@ -16,10 +16,6 @@ public:
     void placeTiles(int centerX, int centerY, int radius, int playerX, int playerY, int playerWidth, int playerHeight, int enemyX, int enemyY);
     bool isTileSolid(int x, int y);
     bool checkCollision(int x, int y);
-
-
-
-
 
     int getWidth() const;
     int getHeight() const;

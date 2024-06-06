@@ -17,11 +17,10 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
 
 // --------------------------------------- déplacement --------------------------------------- //
 
-
 void Player::moveLeft(Terrain &terrain) {
     int newX = x - 5;
     facingRight = false;
-    if (!checkTerrainCollision(newX, y, terrain)) {
+    if (newX >= 0 && !checkTerrainCollision(newX, y, terrain)) {  // Vérifier les limites gauche
         x = newX;
     }
 }
@@ -29,7 +28,7 @@ void Player::moveLeft(Terrain &terrain) {
 void Player::moveRight(Terrain &terrain) {
     int newX = x + 5;
     facingRight = true;
-    if (!checkTerrainCollision(newX, y, terrain)) {
+    if (newX + WIDTH <= terrain.getWidth() && !checkTerrainCollision(newX, y, terrain)) {  // Vérifier les limites droite
         x = newX;
     }
 }
@@ -45,10 +44,14 @@ void Player::applyGravity(int groundHeight, Terrain &terrain) {
     verticalSpeed += GRAVITY;
     int newY = y + verticalSpeed;
 
-    if (newY >= groundHeight - HEIGHT) {
+    if (newY >= groundHeight - HEIGHT) {  // Vérifier les limites bas
         y = groundHeight - HEIGHT;
         verticalSpeed = 0;
         onGround = true;
+    } else if (newY <= 0) {  // Vérifier les limites haut
+        y = 0;
+        verticalSpeed = 0;
+        onGround = false;
     } else {
         if (!checkTerrainCollision(x, newY, terrain)) {
             y = newY;
@@ -59,6 +62,7 @@ void Player::applyGravity(int groundHeight, Terrain &terrain) {
         }
     }
 }
+
 bool Player::checkTerrainCollision(int newX, int newY, Terrain &terrain) {
     for (int i = 0; i < WIDTH; ++i) {
         for (int j = 0; j < HEIGHT; ++j) {
@@ -69,7 +73,6 @@ bool Player::checkTerrainCollision(int newX, int newY, Terrain &terrain) {
     }
     return false;
 }
-
 
 void Player::setOnGround(bool onGround) {
     this->onGround = onGround;
