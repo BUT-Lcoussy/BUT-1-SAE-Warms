@@ -21,15 +21,11 @@ GameWidget::GameWidget(QWidget *parent)
            QPixmap(":/images/images/player_left.png"),
            QPixmap(":/images/images/player_right.png"), 100),
     dummy(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
-           QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
-           QPixmap(":/images/images/player_left.png"),
-           QPixmap(":/images/images/player_right.png"), 100),
+          QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
+          QPixmap(":/images/images/player_left.png"),
+          QPixmap(":/images/images/player_right.png"), 100),
     terrain(WIDTH, HEIGHT),
     currentWeapon(&pickaxe)
-
-
-
-    // Verify that images are loaded correctly
 {
     if (foregroundImage.isNull()) {
         qDebug() << "Failed to load foreground image";
@@ -54,7 +50,7 @@ GameWidget::GameWidget(QWidget *parent)
 GameWidget::~GameWidget() {}
 
 void GameWidget::victory(Player winner) {
-
+    // Logique de victoire
 }
 
 void GameWidget::paintEvent(QPaintEvent *event) {
@@ -128,19 +124,18 @@ void GameWidget::timerEvent(QTimerEvent *event) {
 void GameWidget::updateGame() {
     if (leftPressed) {
         player.moveLeft(terrain);
-    }else if (leftDummyPressed){
+    } else if (leftDummyPressed) {
         dummy.moveLeft(terrain);
     }
     if (rightPressed) {
         player.moveRight(terrain);
-    }else if (rightDummyPressed){
+    } else if (rightDummyPressed) {
         dummy.moveRight(terrain);
     }
     player.applyGravity(HEIGHT, terrain);
     dummy.applyGravity(HEIGHT, terrain);
 
-    revolver.updateBullets(terrain); // Update bullets
-
+    revolver.updateBullets(terrain, player, dummy); // Update bullets
 
     if (player.getItsVictory()) {
         this->victory(player);
@@ -148,7 +143,6 @@ void GameWidget::updateGame() {
         this->victory(dummy);
     }
 }
-
 
 void GameWidget::changeWeapon(int weaponIndex) {
     switch (weaponIndex) {

@@ -20,7 +20,7 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
 void Player::moveLeft(Terrain &terrain) {
     int newX = x - 5;
     facingRight = false;
-    if (newX >= 0 && !checkTerrainCollision(newX, y, terrain)) {  // Vérifier les limites gauche
+    if (newX >= 0 && !checkTerrainCollision(newX, y, terrain)) {
         x = newX;
     }
 }
@@ -28,7 +28,7 @@ void Player::moveLeft(Terrain &terrain) {
 void Player::moveRight(Terrain &terrain) {
     int newX = x + 5;
     facingRight = true;
-    if (newX + WIDTH <= terrain.getWidth() && !checkTerrainCollision(newX, y, terrain)) {  // Vérifier les limites droite
+    if (newX + WIDTH <= terrain.getWidth() && !checkTerrainCollision(newX, y, terrain)) {
         x = newX;
     }
 }
@@ -44,11 +44,11 @@ void Player::applyGravity(int groundHeight, Terrain &terrain) {
     verticalSpeed += GRAVITY;
     int newY = y + verticalSpeed;
 
-    if (newY >= groundHeight - HEIGHT) {  // Vérifier les limites bas
+    if (newY >= groundHeight - HEIGHT) {
         y = groundHeight - HEIGHT;
         verticalSpeed = 0;
         onGround = true;
-    } else if (newY <= 0) {  // Vérifier les limites haut
+    } else if (newY <= 0) {
         y = 0;
         verticalSpeed = 0;
         onGround = false;
@@ -139,28 +139,25 @@ void Player::setItsVictory(bool victory) {
     this->itsVictory = victory;
 }
 
-void Player::takingDamage(int damage, Player ennemi) {
+void Player::takingDamage(int damage) {
     if (this->isDead(damage)) {
-        this->die(ennemi);
+        // Handle death
     } else {
-        this->setItsLife(getItsLife()-damage);
+        this->setItsLife(this->getItsLife() - damage);
+        qDebug() << this->getItsLife();
     }
 }
 
 bool Player::isDead(int damage) {
-    if (this->itsLife-damage > 0) {
-        return false;
-    } else {
-        return true;
-    }
+    return (this->itsLife - damage) <= 0;
 }
 
-void Player::die(Player ennemi) {
+void Player::die(Player &ennemi) {
     if (this->itsDeath < 3) {
         this->itsDeath++;
         ennemi.itsKills++;
     }
-    if (this->itsDeath = 3) {
+    if (this->itsDeath == 3) {
         ennemi.itsVictory = true;
     }
 }

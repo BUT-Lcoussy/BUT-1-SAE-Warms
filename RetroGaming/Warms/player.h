@@ -20,8 +20,8 @@ public:
     void draw(QPainter &painter);
 
     bool isDead(int damage);
-    void takingDamage(int damage, Player ennemi);
-    void die(Player ennemi);
+    void takingDamage(int damage);
+    void die(Player &ennemi);
 
     int getX() const;
     int getY() const;
@@ -44,7 +44,6 @@ public:
     static const int HEIGHT = 30;
 
 private:
-
     int itsLife, itsKills, itsDeath;
     int x, y;
     int verticalSpeed;
@@ -53,8 +52,6 @@ private:
     bool facingRight;
     QPixmap playerImageLeft;
     QPixmap playerImageRight;
-
-    int health = 100;  // Ajoutez cette ligne
 
     static const int TILE_SIZE = 10;
     static const int GRAVITY = 1;
