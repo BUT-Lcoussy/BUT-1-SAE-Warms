@@ -54,6 +54,8 @@ private:
     QPixmap playerImageLeft;
     QPixmap playerImageRight;
 
+    int health = 100;  // Ajoutez cette ligne
+
     static const int TILE_SIZE = 10;
     static const int GRAVITY = 1;
     static const int JUMP_STRENGTH = 15;

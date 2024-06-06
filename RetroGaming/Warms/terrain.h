@@ -17,6 +17,11 @@ public:
     bool isTileSolid(int x, int y);
     bool checkCollision(int x, int y);
 
+
+
+    static const int TILE_SIZE = 10;
+
+
     int getWidth() const;
     int getHeight() const;
 
@@ -24,7 +29,6 @@ private:
     int width, height;
     QPixmap terrainPixmap;
 
-    static const int TILE_SIZE = 10;
     QColor randomColor();
 };
 

@@ -14,18 +14,26 @@ SOURCES += \
     main.cpp \
     gui.cpp \
     menu.cpp \
+    pickaxe.cpp \
     player.cpp \
     terrain.cpp \
     ui.cpp
+    revolver.cpp \
+    terrain.cpp \
+    weapon.cpp
 
 HEADERS += \
     game.h \
     gamewidget.h \
     gui.h \
     menu.h \
+    pickaxe.h \
     player.h \
     terrain.h \
     ui.h
+    revolver.h \
+    terrain.h \
+    weapon.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
