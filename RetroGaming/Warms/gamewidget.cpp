@@ -71,8 +71,13 @@ void GameWidget::keyPressEvent(QKeyEvent *event) {
     case Qt::Key_Q: leftPressed = true; break;
     case Qt::Key_D: rightPressed = true; break;
     case Qt::Key_Z: upPressed = true; player.jump(); break;
-    case Qt::Key_Down: downPressed = true; break;
     case Qt::Key_Space: spacePressed = true; qDebug() << "key space pressed"; break;
+    }
+    switch (event->key()) {
+    case Qt::Key_Left: leftDummyPressed = true; break;
+    case Qt::Key_Right: rightDummyPressed = true; break;
+    case Qt::Key_Up: upDummyPressed = true; dummy.jump(); break;
+    case Qt::Key_Space: spaceDummyPressed = true; qDebug() << "key space pressed"; break;
     }
 }
 
@@ -80,8 +85,14 @@ void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = false; break;
     case Qt::Key_D: rightPressed = false; break;
-    case Qt::Key_Z: spacePressed = false; break;
+    case Qt::Key_Z: upPressed = false; break;
     case Qt::Key_Space: spacePressed = false; break;
+    }
+    switch (event->key()) {
+    case Qt::Key_Left: leftDummyPressed = false; break;
+    case Qt::Key_Right: rightDummyPressed = false; break;
+    case Qt::Key_Up: upDummyPressed = false; break;
+    case Qt::Key_Space: spaceDummyPressed = false; break;
     }
 }
 
@@ -111,9 +122,13 @@ void GameWidget::timerEvent(QTimerEvent *event) {
 void GameWidget::updateGame() {
     if (leftPressed) {
         player.moveLeft(terrain);
+    }else if (leftDummyPressed){
+        dummy.moveLeft(terrain);
     }
     if (rightPressed) {
         player.moveRight(terrain);
+    }else if (rightDummyPressed){
+        dummy.moveRight(terrain);
     }
     player.applyGravity(HEIGHT,terrain);
     dummy.applyGravity(HEIGHT,terrain);
