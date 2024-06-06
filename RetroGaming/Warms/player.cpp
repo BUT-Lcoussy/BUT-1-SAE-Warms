@@ -3,30 +3,33 @@
 #include <QImage>
 #include <cmath>
 
-Player::Player(int startX, int startY, const QPixmap& image)
-    : x(startX), y(startY), verticalSpeed(0), onGround(false), playerImage(image) {
-    if (playerImage.isNull()) {
-        playerImage = QPixmap(":/images/images/player.png");
-        if (playerImage.isNull()) {
-            qDebug() << "Failed to load player image";
+Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& imageRight)
+    : x(startX), y(startY), verticalSpeed(0), onGround(false),
+    facingRight(true), playerImageLeft(imageLeft), playerImageRight(imageRight) {
+    if (playerImageLeft.isNull() || playerImageRight.isNull()) {
+        playerImageLeft = QPixmap(":/images/images/player_left.png");
+        playerImageRight = QPixmap(":/images/images/player_right.png");
+        if (playerImageLeft.isNull() || playerImageRight.isNull()) {
+            qDebug() << "Failed to load player images";
         }
     }
 }
 
+// --------------------------------------- déplacement --------------------------------------- //
 
 
-
-
-void Player::moveLeft() {
+void Player::moveLeft(Terrain &terrain) {
     int newX = x - 5;
-    if (!checkTerrainCollision(newX, y)) {
+    facingRight = false;
+    if (!checkTerrainCollision(newX, y, terrain)) {
         x = newX;
     }
 }
 
-void Player::moveRight() {
+void Player::moveRight(Terrain &terrain) {
     int newX = x + 5;
-    if (!checkTerrainCollision(newX, y)) {
+    facingRight = true;
+    if (!checkTerrainCollision(newX, y, terrain)) {
         x = newX;
     }
 }
@@ -38,7 +41,7 @@ void Player::jump() {
     }
 }
 
-void Player::applyGravity(int groundHeight) {
+void Player::applyGravity(int groundHeight, Terrain &terrain) {
     verticalSpeed += GRAVITY;
     int newY = y + verticalSpeed;
 
@@ -47,22 +50,37 @@ void Player::applyGravity(int groundHeight) {
         verticalSpeed = 0;
         onGround = true;
     } else {
-        y = newY;
-        onGround = false;
+        if (!checkTerrainCollision(x, newY, terrain)) {
+            y = newY;
+            onGround = false;
+        } else {
+            verticalSpeed = 0;
+            onGround = true;
+        }
     }
 }
-
-bool Player::checkTerrainCollision(int newX, int newY)
-{
+bool Player::checkTerrainCollision(int newX, int newY, Terrain &terrain) {
+    for (int i = 0; i < WIDTH; ++i) {
+        for (int j = 0; j < HEIGHT; ++j) {
+            if (terrain.isTileSolid(newX + i, newY + j)) {
+                return true;
+            }
+        }
+    }
     return false;
 }
+
 
 void Player::setOnGround(bool onGround) {
     this->onGround = onGround;
 }
 
 void Player::draw(QPainter &painter) {
-    painter.drawPixmap(x, y, WIDTH, HEIGHT, playerImage);
+    if (facingRight) {
+        painter.drawPixmap(x, y, WIDTH, HEIGHT, playerImageRight);
+    } else {
+        painter.drawPixmap(x, y, WIDTH, HEIGHT, playerImageLeft);
+    }
 }
 
 int Player::getX() const {

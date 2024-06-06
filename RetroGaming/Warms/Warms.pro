@@ -13,6 +13,7 @@ SOURCES += \
     gamewidget.cpp \
     main.cpp \
     gui.cpp \
+    menu.cpp \
     player.cpp \
     terrain.cpp
 
@@ -20,6 +21,7 @@ HEADERS += \
     game.h \
     gamewidget.h \
     gui.h \
+    menu.h \
     player.h \
     terrain.h
 

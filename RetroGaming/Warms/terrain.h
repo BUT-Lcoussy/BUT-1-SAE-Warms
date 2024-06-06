@@ -13,6 +13,11 @@ public:
     void draw(QPainter &painter);
     void drawForeground(QPainter &painter, const QPixmap &foregroundImage);
     void mineTiles(int centerX, int centerY, int radius);
+    void placeTiles(int centerX, int centerY, int radius, int playerX, int playerY, int playerWidth, int playerHeight, int enemyX, int enemyY);
+    bool isTileSolid(int x, int y);
+    bool checkCollision(int x, int y);
+
+
 
 
 

@@ -9,13 +9,13 @@
 
 class Player {
 public:
-    Player(int startX, int startY, const QPixmap& playerImage);
+    Player(int startX, int startY, const QPixmap& playerImageLeft, const QPixmap& playerImageRight);
 
-    void moveLeft();
-    void moveRight();
+    void moveLeft(Terrain &terrain);
+    void moveRight(Terrain &terrain);
     void jump();
-    void applyGravity(int groundHeight);
-    bool checkTerrainCollision(int newX, int newY);
+    void applyGravity(int groundHeight, Terrain &terrain);
+    bool checkTerrainCollision(int newX, int newY, Terrain &terrain);
     void setOnGround(bool onGround);
     void draw(QPainter &painter);
 
@@ -26,16 +26,16 @@ public:
     int getVerticalSpeed() const;
     void setVerticalSpeed(int speed);
 
-    static const int WIDTH = 20;
+    static const int WIDTH = 30;
     static const int HEIGHT = 30;
-
 
 private:
     int x, y;
     int verticalSpeed;
     bool onGround;
-    QPixmap playerImage;
-
+    bool facingRight;
+    QPixmap playerImageLeft;
+    QPixmap playerImageRight;
 
     static const int TILE_SIZE = 10;
     static const int GRAVITY = 1;
