@@ -24,7 +24,7 @@ public:
 private:
     QVector<Bullet> bullets;
     QElapsedTimer shootCooldownTimer;
-    static const int BULLET_SPEED = 30;
+    static const int BULLET_SPEED = 15;
     static const int BULLET_COOLDOWN = 500;
 };
 

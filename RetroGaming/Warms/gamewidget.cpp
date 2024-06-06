@@ -24,14 +24,12 @@ GameWidget::GameWidget(QWidget *parent)
            QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
            QPixmap(":/images/images/player_left.png"),
            QPixmap(":/images/images/player_right.png"), 100),
-    terrain(WIDTH, HEIGHT)
-{
-    // Verify that images are loaded correctly
-          QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
-          QPixmap(":/images/images/player_left.png"),
-          QPixmap(":/images/images/player_right.png")),
     terrain(WIDTH, HEIGHT),
     currentWeapon(&pickaxe)
+
+
+
+    // Verify that images are loaded correctly
 {
     if (foregroundImage.isNull()) {
         qDebug() << "Failed to load foreground image";

@@ -16,10 +16,9 @@ SOURCES += \
     menu.cpp \
     pickaxe.cpp \
     player.cpp \
-    terrain.cpp \
-    ui.cpp
     revolver.cpp \
     terrain.cpp \
+    ui.cpp \
     weapon.cpp
 
 HEADERS += \
@@ -29,10 +28,9 @@ HEADERS += \
     menu.h \
     pickaxe.h \
     player.h \
-    terrain.h \
-    ui.h
     revolver.h \
     terrain.h \
+    ui.h \
     weapon.h
 
 # Default rules for deployment.
