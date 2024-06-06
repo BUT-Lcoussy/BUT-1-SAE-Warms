@@ -34,7 +34,6 @@ protected:
     void mouseReleaseEvent(QMouseEvent * event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
-    void timerEvent(QTimerEvent *event) override;
 
 private:
     void updateGame();

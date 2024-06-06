@@ -108,9 +108,6 @@ void GameWidget::mouseReleaseEvent(QMouseEvent *event) {
 void GameWidget::mousePressEvent(QMouseEvent *event) {
     isPress = true;
     if (event->button() == Qt::LeftButton) {
-        currentWeapon->useLeftClick(terrain, mouseX, mouseY, player, dummy);
-    } else if (event->button() == Qt::RightButton) {
-        currentWeapon->useRightClick(terrain, mouseX, mouseY, player, dummy);
         clicked = LEFT;
     }
     else if (event->button() == Qt::RightButton) {
@@ -123,10 +120,10 @@ void GameWidget::mouseMoveEvent(QMouseEvent *event) {
     mouseY = event->y();
     if (isPress) {
         if (clicked == LEFT) {
-            mineTiles();
+            currentWeapon->useLeftClick(terrain, mouseX, mouseY, player, dummy);
         }
         else if (clicked == RIGHT) {
-            placeTiles();
+            currentWeapon->useRightClick(terrain, mouseX, mouseY, player, dummy);
         }
     }
 }
