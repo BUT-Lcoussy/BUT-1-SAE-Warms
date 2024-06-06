@@ -19,11 +19,11 @@ GameWidget::GameWidget(QWidget *parent)
     player(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
            QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
            QPixmap(":/images/images/player_left.png"),
-           QPixmap(":/images/images/player_right.png")),
+           QPixmap(":/images/images/player_right.png"), 100),
     dummy(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
-          QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
-          QPixmap(":/images/images/player_left.png"),
-          QPixmap(":/images/images/player_right.png")),
+           QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
+           QPixmap(":/images/images/player_left.png"),
+           QPixmap(":/images/images/player_right.png"), 100),
     terrain(WIDTH, HEIGHT)
 {
     // Verify that images are loaded correctly
@@ -49,6 +49,10 @@ GameWidget::GameWidget(QWidget *parent)
 }
 
 GameWidget::~GameWidget() {}
+
+void GameWidget::victory(Player winner) {
+
+}
 
 void GameWidget::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
@@ -126,8 +130,14 @@ void GameWidget::updateGame() {
     }else if (rightDummyPressed){
         dummy.moveRight(terrain);
     }
-    player.applyGravity(HEIGHT, terrain);
-    dummy.applyGravity(HEIGHT, terrain);
+    player.applyGravity(HEIGHT,terrain);
+    dummy.applyGravity(HEIGHT,terrain);
+
+    if (player.getItsVictory()) {
+        this->victory(player);
+    } else if (dummy.getItsVictory()) {
+        this->victory(dummy);
+    }
 }
 
 void GameWidget::mineTiles() {

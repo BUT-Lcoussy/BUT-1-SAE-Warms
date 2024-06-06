@@ -18,6 +18,8 @@ public:
     GameWidget(QWidget *parent = nullptr);
     ~GameWidget();
 
+    void victory(Player winner);
+
 protected:
     void paintEvent(QPaintEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;

@@ -15,7 +15,8 @@ SOURCES += \
     gui.cpp \
     menu.cpp \
     player.cpp \
-    terrain.cpp
+    terrain.cpp \
+    ui.cpp
 
 HEADERS += \
     game.h \
@@ -23,7 +24,8 @@ HEADERS += \
     gui.h \
     menu.h \
     player.h \
-    terrain.h
+    terrain.h \
+    ui.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
