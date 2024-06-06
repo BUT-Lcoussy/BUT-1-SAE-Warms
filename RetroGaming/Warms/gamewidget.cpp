@@ -21,12 +21,11 @@ GameWidget::GameWidget(QWidget *parent)
            QPixmap(":/images/images/player_left.png"),
            QPixmap(":/images/images/player_right.png")),
     dummy(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
-           QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
-           QPixmap(":/images/images/player_left.png"),
-           QPixmap(":/images/images/player_right.png")),
+          QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
+          QPixmap(":/images/images/player_left.png"),
+          QPixmap(":/images/images/player_right.png")),
     terrain(WIDTH, HEIGHT)
 {
-
     // Verify that images are loaded correctly
     if (foregroundImage.isNull()) {
         qDebug() << "Failed to load foreground image";
@@ -43,7 +42,6 @@ GameWidget::GameWidget(QWidget *parent)
     terrain.initialize();
     terrain.clearAreaForPlayer(player.getX(), player.getY());
     terrain.clearAreaForPlayer(dummy.getX(), dummy.getY());
-
 
     mineCooldownTimer.start();
 
@@ -96,7 +94,6 @@ void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     }
 }
 
-
 void GameWidget::mousePressEvent(QMouseEvent *event) {
     mouseX = event->x();
     mouseY = event->y();
@@ -112,7 +109,6 @@ void GameWidget::mouseMoveEvent(QMouseEvent *event) {
     mouseX = event->x();
     mouseY = event->y();
 }
-
 
 void GameWidget::timerEvent(QTimerEvent *event) {
     updateGame();
@@ -130,15 +126,14 @@ void GameWidget::updateGame() {
     }else if (rightDummyPressed){
         dummy.moveRight(terrain);
     }
-    player.applyGravity(HEIGHT,terrain);
-    dummy.applyGravity(HEIGHT,terrain);
+    player.applyGravity(HEIGHT, terrain);
+    dummy.applyGravity(HEIGHT, terrain);
 }
 
 void GameWidget::mineTiles() {
     int playerX = player.getX() + Player::WIDTH / 2;
     int playerY = player.getY() + Player::HEIGHT / 2;
     int distance = std::sqrt(std::pow(mouseX - playerX, 2) + std::pow(mouseY - playerY, 2));
-
 
     if (distance <= maxDistance) {
         terrain.mineTiles(mouseX, mouseY, miningRadius / TILE_SIZE);
@@ -166,5 +161,3 @@ void GameWidget::placeTiles() {
         qDebug() << "Placing tiles at:" << mouseX << mouseY;
     }
 }
-
-

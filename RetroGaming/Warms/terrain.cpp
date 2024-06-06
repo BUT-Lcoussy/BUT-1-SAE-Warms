@@ -1,7 +1,6 @@
 #include <QRandomGenerator>
 #include <cmath>
-#include <terrain.h>
-
+#include "terrain.h"
 
 Terrain::Terrain(int width, int height)
     : width(width), height(height), terrainPixmap(width, height) {
@@ -27,8 +26,7 @@ void Terrain::clearAreaForPlayer(int playerX, int playerY) {
 
     for (int y = startY - 1; y <= startY + 3; ++y) {
         for (int x = startX - 1; x <= startX + 2; ++x) {
-            if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE)
-            {
+            if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE) {
                 painter.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
             }
         }
@@ -40,20 +38,10 @@ void Terrain::draw(QPainter &painter) {
 }
 
 void Terrain::drawForeground(QPainter &painter, const QPixmap &foregroundImage) {
-    /*
-    QImage terrainImage = terrainPixmap.toImage();
-    QImage foregroundMask = foregroundImage.toImage();
-    for (int y = 0; y < height; y += TILE_SIZE) {
-        for (int x = 0; x < width; x += TILE_SIZE) {
-            if (terrainImage.pixelColor(x, y).alpha() > 0) {
-                painter.drawPixmap(x, y, TILE_SIZE, TILE_SIZE, foregroundImage, x, y, TILE_SIZE, TILE_SIZE);
-            }
-        }
-    }
-*/
+    // Méthode de dessin de premier plan
 }
 
-QColor Terrain::randomColor()  {
+QColor Terrain::randomColor() {
     int baseRed = 139;
     int baseGreen = 69;
     int baseBlue = 19;
@@ -65,8 +53,6 @@ QColor Terrain::randomColor()  {
 
     return QColor(red, green, blue);
 }
-
-
 
 void Terrain::mineTiles(int centerX, int centerY, int radius) {
     QPainter painter(&terrainPixmap);
@@ -84,6 +70,7 @@ void Terrain::mineTiles(int centerX, int centerY, int radius) {
         }
     }
 }
+
 void Terrain::placeTiles(int centerX, int centerY, int radius, int playerX, int playerY, int playerWidth, int playerHeight, int enemyX, int enemyY) {
     QPainter painter(&terrainPixmap);
     painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
@@ -113,11 +100,6 @@ void Terrain::placeTiles(int centerX, int centerY, int radius, int playerX, int 
     }
 }
 
-
-
-
-
-
 bool Terrain::isTileSolid(int x, int y) {
     QImage terrainImage = terrainPixmap.toImage();
     int tileX = x / TILE_SIZE;
@@ -128,5 +110,10 @@ bool Terrain::isTileSolid(int x, int y) {
     return false;
 }
 
+int Terrain::getWidth() const {
+    return width;
+}
 
-
+int Terrain::getHeight() const {
+    return height;
+}

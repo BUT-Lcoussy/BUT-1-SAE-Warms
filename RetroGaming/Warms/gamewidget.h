@@ -24,8 +24,6 @@ protected:
     void keyReleaseEvent(QKeyEvent *event) override;
     void timerEvent(QTimerEvent *event) override;
 
-
-
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
 
@@ -58,6 +56,5 @@ private:
     int placingRadius = 40;
     int maxDistance = 100;
 };
-
 
 #endif // GAMEWIDGET_H
