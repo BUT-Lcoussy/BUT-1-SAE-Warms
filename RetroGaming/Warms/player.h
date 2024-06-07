@@ -18,10 +18,12 @@ public:
     bool checkTerrainCollision(int newX, int newY, Terrain &terrain);
     void setOnGround(bool onGround);
     void draw(QPainter &painter);
+    void erase(Terrain &terrain, Player &ennemi);
 
     bool isDead(int damage);
-    void takingDamage(int damage);
+    void takingDamage(int damage, Player &ennemi, Terrain &terrain);
     void die(Player &ennemi);
+    void respawn(Player &ennemi, Terrain &terrain);
 
     int getX() const;
     int getY() const;
@@ -44,6 +46,7 @@ public:
 
     static const int WIDTH = 30;
     static const int HEIGHT = 30;
+    bool isActuallyDead = false;
 
 private:
     int itsLife, itsKills, itsDeath;
@@ -57,7 +60,7 @@ private:
 
     static const int TILE_SIZE = 10;
     static const int GRAVITY = 1;
-    static const int JUMP_STRENGTH = 15;
+    static const int JUMP_STRENGTH = 10;
 };
 
 #endif // PLAYER_H

@@ -2,6 +2,8 @@
 #include <QPainter>
 #include <QImage>
 #include <cmath>
+#include <QRandomGenerator>
+
 
 Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& imageRight, int life)
     : x(startX), y(startY), verticalSpeed(0), onGround(false),
@@ -18,7 +20,7 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
 // --------------------------------------- déplacement --------------------------------------- //
 
 void Player::moveLeft(Terrain &terrain) {
-    int newX = x - 5;
+    int newX = x - 3.5;
     facingRight = false;
     if (newX >= 0 && !checkTerrainCollision(newX, y, terrain)) {
         x = newX;
@@ -26,7 +28,7 @@ void Player::moveLeft(Terrain &terrain) {
 }
 
 void Player::moveRight(Terrain &terrain) {
-    int newX = x + 5;
+    int newX = x + 3.5;
     facingRight = true;
     if (newX + WIDTH <= terrain.getWidth() && !checkTerrainCollision(newX, y, terrain)) {
         x = newX;
@@ -86,6 +88,14 @@ void Player::draw(QPainter &painter) {
     }
 }
 
+void Player::erase(Terrain &terrain, Player &ennemi) {
+    //player = QPixmap();
+    //player.fill(Qt::transparent); // Détruit l'objet QPixmap
+    //terrain.draw(painter);
+    //ennemi.draw(painter);
+}
+
+
 int Player::getX() const {
     return x;
 }
@@ -143,9 +153,11 @@ void Player::setItsVictory(bool victory) {
     this->itsVictory = victory;
 }
 
-void Player::takingDamage(int damage) {
-    if (this->isDead(damage)) {
-        // Handle death
+void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {
+    this->isActuallyDead = this->isDead(damage);
+    if (this->isActuallyDead) {
+        qDebug() << this->isDead(damage);
+        this->die(ennemi, terrain);
     } else {
         this->setItsLife(this->getItsLife() - damage);
         qDebug() << this->getItsLife();
@@ -160,9 +172,84 @@ void Player::die(Player &ennemi) {
     if (this->itsDeath < 3) {
         this->itsDeath++;
         ennemi.itsKills++;
-
+        //        terrain.clearAreaForPlayer(this->getX(), this->getY());
+        // switch (this->facingRight) {
+        // case true:
+        //     terrain.getItsPixmap().swap(this->playerImageRight);
+        //     terrain.update();
+        //     //this->erase(painter, terrain, ennemi);
+        //     break;
+        // case false:
+        //     terrain.getItsPixmap().swap(this->playerImageLeft);
+        //     terrain.update();
+        //     //this->erase(painter, terrain, ennemi);
+        //     break;
+        // }
     }
     if (this->itsDeath == 3) {
         ennemi.itsVictory = true;
     }
+}
+
+// void Player::respawn(Player &ennemi, Terrain &terrain) {
+//     QPoint newSpawnCoord(QRandomGenerator::global()->bounded(terrain.getWidth() - Player::WIDTH), QRandomGenerator::global()->bounded(terrain.getHeight() - Player::HEIGHT));
+//     if (ennemi.getX() < terrain.getWidth()/2) {
+//         if (ennemi.getY() < terrain.getHeight()/2) {
+//             QPoint newSpawnCoord(QRandomGenerator::global()->bounded(ennemi.getX() + ((terrain.getWidth()/2) - this->WIDTH), terrain.getWidth() - this->WIDTH), QRandomGenerator::global()->bounded(ennemi.getY() + ((terrain.getHeight()/2) - this->HEIGHT), terrain.getHeight() - this->HEIGHT));
+//         } else {
+//             QPoint newSpawnCoord(QRandomGenerator::global()->bounded(ennemi.getX() + ((terrain.getWidth()/2) - this->WIDTH), terrain.getWidth() - this->WIDTH), QRandomGenerator::global()->bounded(this->HEIGHT, ennemi.getY() - ((terrain.getHeight()/2) + this->HEIGHT)));
+//         }
+//     } else {
+//         if (ennemi.getY() < terrain.getHeight()/2) {
+//             QPoint newSpawnCoord(QRandomGenerator::global()->bounded(this->WIDTH, ennemi.getX() - ((terrain.getWidth()/2) + this->WIDTH)), QRandomGenerator::global()->bounded(ennemi.getY() + ((terrain.getHeight()/2) - this->HEIGHT), terrain.getHeight() - this->HEIGHT));
+//         } else {
+//             QPoint newSpawnCoord(QRandomGenerator::global()->bounded(this->WIDTH, ennemi.getX() - ((terrain.getWidth()/2) + this->WIDTH)), QRandomGenerator::global()->bounded(this->HEIGHT, ennemi.getY() - ((terrain.getHeight()/2) + this->HEIGHT)));
+//         }
+//     }
+//     terrain.clearAreaForPlayer(newSpawnCoord.x(), newSpawnCoord.y());
+//     this->setPosition(newSpawnCoord.x(), newSpawnCoord.y());
+//     this->itsLife = 100;
+// }
+
+void Player::respawn(Player &ennemi, Terrain &terrain) {
+    int width = terrain.getWidth();
+    int height = terrain.getHeight();
+
+    int xMin, xMax, yMin, yMax;
+
+    if (ennemi.getX() < width / 2) {
+        xMin = ennemi.getX() + ((width / 2) - Player::WIDTH);
+        xMax = width - Player::WIDTH;
+    } else {
+        xMin = Player::WIDTH;
+        xMax = ennemi.getX() - ((width / 2) + Player::WIDTH);
+    }
+
+    if (ennemi.getY() < height / 2) {
+        yMin = ennemi.getY() + ((height / 2) - Player::HEIGHT);
+        yMax = height - Player::HEIGHT;
+    } else {
+        yMin = Player::HEIGHT;
+        yMax = ennemi.getY() - ((height / 2) + Player::HEIGHT);
+    }
+
+    // Assurez-vous que les valeurs maximales sont toujours supérieures aux valeurs minimales
+    if (xMin >= xMax) {
+        xMin = Player::WIDTH;
+        xMax = width - Player::WIDTH;
+    }
+    if (yMin >= yMax) {
+        yMin = Player::HEIGHT;
+        yMax = height - Player::HEIGHT;
+    }
+
+    // Générer les coordonnées de réapparition dans les limites valides
+    int newX = QRandomGenerator::global()->bounded(xMin, xMax);
+    int newY = QRandomGenerator::global()->bounded(yMin, yMax);
+
+    QPoint newSpawnCoord(newX, newY);
+
+    terrain.clearAreaForPlayer(newSpawnCoord.x(), newSpawnCoord.y());
+    this->setPosition(newSpawnCoord.x(), newSpawnCoord.y());
+    this->itsLife = 100;
 }

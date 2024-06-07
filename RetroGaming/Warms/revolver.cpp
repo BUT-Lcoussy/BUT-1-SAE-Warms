@@ -41,14 +41,14 @@ void Revolver::updateBullets(Terrain &terrain, Player &player, Player &dummy) {
 
             // Vérifiez les collisions avec le joueur
             if (bullet.active && bullet.shooter != &player && checkCollisionWithPlayer(bullet, player)) {
-                player.takingDamage(15);
+                player.takingDamage(15, dummy, terrain);
                 bullet.active = false;
                 qDebug() << "Bullet hit player at:" << bullet.x << bullet.y;
             }
 
             // Vérifiez les collisions avec le dummy
             if (bullet.active && bullet.shooter != &dummy && checkCollisionWithPlayer(bullet, dummy)) {
-                dummy.takingDamage(15);
+                dummy.takingDamage(15, dummy, terrain);
                 bullet.active = false;
                 qDebug() << "Bullet hit dummy at:" << bullet.x << bullet.y;
             }

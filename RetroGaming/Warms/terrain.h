@@ -22,6 +22,7 @@ public:
     static const int TILE_SIZE = 10;
 
 
+    QPixmap getItsPixmap();
     int getWidth() const;
     int getHeight() const;
 

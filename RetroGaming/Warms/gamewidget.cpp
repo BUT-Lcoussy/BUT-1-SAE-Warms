@@ -18,14 +18,20 @@ GameWidget::GameWidget(QWidget *parent)
     backgroundImage(":/images/images/background.png"),
     pickaxeImage(":/images/images/pickaxe.png"),
     revolverImage(":/images/images/revolver.png"),
-    player(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
-           QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
+    player(WIDTH/4, HEIGHT/2,
            QPixmap(":/images/images/player_left.png"),
            QPixmap(":/images/images/player_right.png"), 100),
-    dummy(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
-          QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
-          QPixmap(":/images/images/enemy_left.png"),
-          QPixmap(":/images/images/enemy_right.png"), 100),
+    dummy(WIDTH-(WIDTH/4), HEIGHT/2,
+          QPixmap(":/images/images/player_left.png"),
+          QPixmap(":/images/images/player_right.png"), 100),
+    // player(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
+    //        QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
+    //        QPixmap(":/images/images/player_left.png"),
+    //        QPixmap(":/images/images/player_right.png"), 100),
+    // dummy(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
+    //       QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
+    //       QPixmap(":/images/images/player_left.png"),
+    //       QPixmap(":/images/images/player_right.png"), 100),
     terrain(WIDTH, HEIGHT),
     currentWeapon(&pickaxe)
 {
@@ -62,11 +68,25 @@ void GameWidget::paintEvent(QPaintEvent *event) {
 
     terrain.draw(painter);
 
-    terrain.drawForeground(painter, foregroundImage);
+    //    terrain.drawForeground(painter, foregroundImage);
 
-    player.draw(painter);
+    if (!player.isActuallyDead) {
+        player.draw(painter);
+    } else {
+        terrain.draw(painter);
+        dummy.draw(painter);
+        player.respawn(dummy, terrain);
+        player.isActuallyDead = false;
+    }
 
-    dummy.draw(painter);
+    if (!dummy.isActuallyDead) {
+        dummy.draw(painter);
+    } else {
+        terrain.draw(painter);
+        player.draw(painter);
+        dummy.respawn(player, terrain);
+        dummy.isActuallyDead = false;
+    }
 
     revolver.drawBullets(painter); // Draw bullets
 

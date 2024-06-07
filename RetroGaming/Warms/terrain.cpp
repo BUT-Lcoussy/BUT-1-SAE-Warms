@@ -118,3 +118,8 @@ int Terrain::getWidth() const {
 int Terrain::getHeight() const {
     return height;
 }
+
+QPixmap Terrain::getItsPixmap() {
+    return this->terrainPixmap;
+}
+
