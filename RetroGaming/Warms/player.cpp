@@ -121,19 +121,19 @@ void Player::setVerticalSpeed(int speed) {
     verticalSpeed = speed;
 }
 
-int Player::getItsLife() {
+int Player::getItsLife() const {
     return this->itsLife;
 }
 
-int Player::getItsKills() {
+int Player::getItsKills() const {
     return this->itsKills;
 }
 
-int Player::getItsDeath() {
+int Player::getItsDeath()  const {
     return this->itsDeath;
 }
 
-bool Player::getItsVictory() {
+bool Player::getItsVictory() const {
     return this->itsVictory;
 }
 

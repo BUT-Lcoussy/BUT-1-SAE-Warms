@@ -7,6 +7,7 @@
 GameWidget::GameWidget(QWidget *parent)
     : QWidget(parent),
     leftPressed(false),
+
     rightPressed(false),
     upPressed(false),
     downPressed(false),
@@ -24,6 +25,7 @@ GameWidget::GameWidget(QWidget *parent)
     dummy(WIDTH-(WIDTH/4), HEIGHT/2,
           QPixmap(":/images/images/player_left.png"),
           QPixmap(":/images/images/player_right.png"), 100),
+    terrain(WIDTH, HEIGHT),
     // player(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
     //        QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
     //        QPixmap(":/images/images/player_left.png"),
@@ -32,8 +34,11 @@ GameWidget::GameWidget(QWidget *parent)
     //       QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
     //       QPixmap(":/images/images/player_left.png"),
     //       QPixmap(":/images/images/player_right.png"), 100),
-    terrain(WIDTH, HEIGHT),
-    currentWeapon(&pickaxe)
+    currentWeapon(&pickaxe),
+    ui(new UI(this))
+
+
+
 {
     if (foregroundImage.isNull()) {
         qDebug() << "Failed to load foreground image";

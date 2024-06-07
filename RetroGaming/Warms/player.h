@@ -32,10 +32,10 @@ public:
     int getVerticalSpeed() const;
     void setVerticalSpeed(int speed);
 
-    int getItsLife();
-    int getItsKills();
-    int getItsDeath();
-    bool getItsVictory();
+    int getItsLife() const;
+    int getItsKills() const;
+    int getItsDeath() const;
+    bool getItsVictory() const;
     bool isFacingRight() const;
 
 

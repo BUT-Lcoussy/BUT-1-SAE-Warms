@@ -10,4 +10,7 @@
         <file>images/enemy_left.png</file>
         <file>images/enemy_right.png</file>
     </qresource>
+    <qresource prefix="/">
+        <file>fonts/Minecraft.ttf</file>
+    </qresource>
 </RCC>
