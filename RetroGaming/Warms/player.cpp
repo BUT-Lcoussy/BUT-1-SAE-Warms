@@ -7,8 +7,8 @@
 
 
 Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& imageRight, int life)
-    : x(startX), y(startY), verticalSpeed(0), onGround(false),
-    facingRight(true), playerImageLeft(imageLeft), playerImageRight(imageRight), itsLife(life) {
+    : itsLife(life), itsLives(3), x(startX), y(startY),
+    verticalSpeed(0), onGround(false), facingRight(true), playerImageLeft(imageLeft), playerImageRight(imageRight){
     if (playerImageLeft.isNull() || playerImageRight.isNull()) {
         playerImageLeft = QPixmap(":/images/images/player_left.png");
         playerImageRight = QPixmap(":/images/images/player_right.png");
@@ -21,7 +21,7 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
 // --------------------------------------- déplacement --------------------------------------- //
 
 void Player::moveLeft(Terrain &terrain) {
-    int newX = x - this->itsHorizontalSpeed;
+    int newX = x - 4;
     facingRight = false;
     if (newX >= 0 && !checkTerrainCollision(newX, y, terrain)) {
         x = newX;
@@ -29,7 +29,7 @@ void Player::moveLeft(Terrain &terrain) {
 }
 
 void Player::moveRight(Terrain &terrain) {
-    int newX = x + this->itsHorizontalSpeed;
+    int newX = x + 4;
     facingRight = true;
     if (newX + WIDTH <= terrain.getWidth() && !checkTerrainCollision(newX, y, terrain)) {
         x = newX;
@@ -122,25 +122,23 @@ void Player::setVerticalSpeed(int speed) {
     verticalSpeed = speed;
 }
 
-int Player::getItsLife() {
+int Player::getItsLife() const {
     return this->itsLife;
 }
 
-int Player::getItsKills() {
+int Player::getItsKills() const {
     return this->itsKills;
 }
 
-int Player::getItsDeath() {
+int Player::getItsDeath()  const {
     return this->itsDeath;
 }
 
-bool Player::getItsVictory() {
+bool Player::getItsVictory() const {
     return this->itsVictory;
 }
 
-double Player::getItsHorizontalSpeed() {
-    return this->itsHorizontalSpeed;
-}
+
 
 void Player::setItsLife(int life) {
     this->itsLife = life;
@@ -162,6 +160,13 @@ void Player::setItsHorizontalSpeed(double newSpeed) {
     this->itsHorizontalSpeed = newSpeed;
 }
 
+int Player::getItsLives() const {
+    return itsLives;
+}
+
+void Player::setItsLives(int lives) {
+    itsLives = lives;
+}
 
 void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {
     this->isActuallyDead = this->isDead(damage);
@@ -177,26 +182,14 @@ void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {
 bool Player::isDead(int damage) {
     return (this->itsLife - damage) <= 0;
 }
-
 void Player::die(Player &ennemi) {
-    if (this->itsDeath < 3) {
+    if (this->itsLives > 0) {
+        this->itsLives--;
         this->itsDeath++;
         ennemi.itsKills++;
-        //        terrain.clearAreaForPlayer(this->getX(), this->getY());
-        // switch (this->facingRight) {
-        // case true:
-        //     terrain.getItsPixmap().swap(this->playerImageRight);
-        //     terrain.update();
-        //     //this->erase(painter, terrain, ennemi);
-        //     break;
-        // case false:
-        //     terrain.getItsPixmap().swap(this->playerImageLeft);
-        //     terrain.update();
-        //     //this->erase(painter, terrain, ennemi);
-        //     break;
-        // }
+        this->isActuallyDead = true;
     }
-    if (this->itsDeath == 3) {
+    if (this->itsLives == 0) {
         ennemi.itsVictory = true;
     }
 }
