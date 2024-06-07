@@ -36,6 +36,7 @@ public:
     int getItsKills();
     int getItsDeath();
     bool getItsVictory();
+    double getItsHorizontalSpeed();
     bool isFacingRight() const;
 
 
@@ -43,6 +44,7 @@ public:
     void setItsKills(int nbKills);
     void setItsDeath(int nbDeath);
     void setItsVictory(bool victory);
+    void setItsHorizontalSpeed(double newSpeed);
 
     static const int WIDTH = 30;
     static const int HEIGHT = 30;
@@ -51,6 +53,7 @@ public:
 private:
     int itsLife, itsKills, itsDeath;
     int x, y;
+    double itsHorizontalSpeed = 3.5;
     int verticalSpeed;
     bool itsVictory = false;
     bool onGround;

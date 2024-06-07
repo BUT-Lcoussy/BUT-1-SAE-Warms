@@ -9,6 +9,8 @@ int main(int argc, char *argv[])
     Menu menu;
     GameWidget game;
 
+    game.setWindowState(Qt::WindowFullScreen);
+
     QObject::connect(&menu, &Menu::playClicked, [&]() {
         menu.hide();
         game.show();

@@ -102,8 +102,12 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     QPixmap weaponImage;
     if (currentWeapon == &pickaxe) {
         weaponImage = pickaxeImage;
-    } else if (currentWeapon == &revolver) {
-        weaponImage = revolverImage;
+        this->player.setItsHorizontalSpeed(2.5);
+    } else {
+        this->player.setItsHorizontalSpeed(3.5);
+        if (currentWeapon == &revolver) {
+            weaponImage = revolverImage;
+        }
     }
 
     if (!player.isFacingRight()) {
@@ -164,7 +168,14 @@ void GameWidget::mousePressEvent(QMouseEvent *event) {
 void GameWidget::mouseMoveEvent(QMouseEvent *event) {
     mouseX = event->x();
     mouseY = event->y();
+
+    //this->player.setItsHorizontalSpeed(5);
+
     if (isPress) {
+        // if (currentWeapon == &pickaxe) {
+        //     this->player.setItsHorizontalSpeed(2.5);
+        // }
+
         if (clicked == LEFT) {
             currentWeapon->useLeftClick(terrain, mouseX, mouseY, player, dummy);
         } else if (clicked == RIGHT) {
