@@ -39,6 +39,7 @@ public:
     bool getItsVictory() const;
     bool isFacingRight() const;
 
+
     void setItsLife(int life);
     void setItsKills(int nbKills);
     void setItsDeath(int nbDeath);

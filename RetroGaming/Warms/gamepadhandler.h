@@ -2,7 +2,6 @@
 #define GAMEPADHANDLER_H
 
 #include <QObject>
-#include <QGamepad>
 
 class GamepadHandler : public QObject {
     Q_OBJECT

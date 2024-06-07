@@ -137,9 +137,7 @@ bool Player::getItsVictory() const {
     return this->itsVictory;
 }
 
-double Player::getItsHorizontalSpeed() {
-    return this->itsHorizontalSpeed;
-}
+
 
 void Player::setItsLife(int life) {
     this->itsLife = life;
