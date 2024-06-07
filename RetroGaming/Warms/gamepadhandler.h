@@ -2,6 +2,7 @@
 #define GAMEPADHANDLER_H
 
 #include <QObject>
+#include <QGamepad>
 
 class GamepadHandler : public QObject {
     Q_OBJECT
@@ -10,8 +11,9 @@ public:
     explicit GamepadHandler(QObject *parent = nullptr);
 
 signals:
-    void axisLeftXChanged(double value);
-    void axisLeftYChanged(double value);
+    void buttonLeftChanged(bool pressed);
+    void buttonRightChanged(bool pressed);
+    void buttonUpChanged(bool pressed);
     void axisRightXChanged(double value);
     void axisRightYChanged(double value);
     void buttonAChanged(bool pressed);

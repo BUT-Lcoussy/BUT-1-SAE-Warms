@@ -3,6 +3,7 @@
 #include <QRandomGenerator>
 #include <cmath>
 #include <QDebug>
+#include <future>
 
 GameWidget::GameWidget(QWidget *parent)
     : QWidget(parent),
@@ -35,10 +36,17 @@ GameWidget::GameWidget(QWidget *parent)
     //       QPixmap(":/images/images/player_right.png"), 100),
     currentWeapon(&pickaxe),
     ui(new UI(this))
-
-
-
+    terrain(WIDTH, HEIGHT),
+    gamepadHandler(new GamepadHandler(this))
 {
+    connect(gamepadHandler, &GamepadHandler::buttonLeftChanged, this, &GameWidget::onButtonLeftChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonRightChanged, this, &GameWidget::onButtonLeftChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonUpChanged, this, &GameWidget::onButtonUpChanged);
+    connect(gamepadHandler, &GamepadHandler::axisRightXChanged, this, &GameWidget::onAxisRightXChanged);
+    connect(gamepadHandler, &GamepadHandler::axisRightYChanged, this, &GameWidget::onAxisRightYChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonAChanged, this, &GameWidget::onButtonAChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonBChanged, this, &GameWidget::onButtonBChanged);
+
     if (foregroundImage.isNull()) {
         qDebug() << "Failed to load foreground image";
     }
@@ -211,6 +219,7 @@ void GameWidget::updateGame() {
     } else if (rightDummyPressed) {
         dummy.moveRight(terrain);
     }
+
     player.applyGravity(HEIGHT, terrain);
     dummy.applyGravity(HEIGHT, terrain);
 
@@ -237,3 +246,34 @@ void GameWidget::changeWeapon(int weaponIndex) {
         break;
     }
 }
+
+void GameWidget::onButtonLeftChanged(bool pressed) {
+    // if (pressed) {
+    //     dummy.moveLeft(terrain);
+    // }
+    leftDummyPressed = pressed;
+}
+void GameWidget::onButtonRightChanged(bool pressed) {
+    // if (pressed) {
+    //     dummy.moveRight(terrain);
+    // }
+    rightDummyPressed = pressed;
+}
+void GameWidget::onButtonUpChanged(bool pressed) {
+    if (pressed) {
+        dummy.jump();
+    }
+}
+void GameWidget::onAxisRightXChanged(double value) {
+
+}
+void GameWidget::onAxisRightYChanged(double value) {
+
+}
+void GameWidget::onButtonAChanged(bool pressed) {
+
+}
+void GameWidget::onButtonBChanged(bool pressed) {
+
+}
+

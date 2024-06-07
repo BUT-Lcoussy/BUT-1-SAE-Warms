@@ -3,6 +3,7 @@
 #include <QImage>
 #include <cmath>
 #include <QRandomGenerator>
+#include <iostream>
 
 
 Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& imageRight, int life)
@@ -12,7 +13,7 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
         playerImageLeft = QPixmap(":/images/images/player_left.png");
         playerImageRight = QPixmap(":/images/images/player_right.png");
         if (playerImageLeft.isNull() || playerImageRight.isNull()) {
-            qDebug() << "Failed to load player images";
+            std::cout << "Failed to load player images" << std::endl;
         }
     }
 }
@@ -170,11 +171,11 @@ void Player::setItsLives(int lives) {
 void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {
     this->isActuallyDead = this->isDead(damage);
     if (this->isActuallyDead) {
-        qDebug() << this->isDead(damage);
+        std::cout << this->isDead(damage) << std::endl;
         this->die(ennemi);
     } else {
         this->setItsLife(this->getItsLife() - damage);
-        qDebug() << this->getItsLife();
+        std::cout << this->getItsLife() << std::endl;
     }
 }
 
