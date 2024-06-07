@@ -13,6 +13,7 @@
 #include "weapon.h"
 #include "pickaxe.h"
 #include "revolver.h"
+#include "ui.h"
 
 enum click {LEFT, RIGHT};
 
@@ -62,6 +63,8 @@ private:
     Weapon *currentWeapon;
     Pickaxe pickaxe;
     Revolver revolver;
+
+    UI *ui;
 
     static const int WIDTH = 1500;
     static const int HEIGHT = 800;

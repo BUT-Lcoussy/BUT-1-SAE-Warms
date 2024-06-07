@@ -32,17 +32,17 @@ public:
     int getVerticalSpeed() const;
     void setVerticalSpeed(int speed);
 
-    int getItsLife();
-    int getItsKills();
-    int getItsDeath();
-    bool getItsVictory();
-    double getItsHorizontalSpeed();
+    int getItsLife() const;
+    int getItsKills() const;
+    int getItsDeath() const;
+    int getItsLives() const;
+    bool getItsVictory() const;
     bool isFacingRight() const;
 
-
-    void setItsLife(int damage);
+    void setItsLife(int life);
     void setItsKills(int nbKills);
     void setItsDeath(int nbDeath);
+    void setItsLives(int nbLives);
     void setItsVictory(bool victory);
     void setItsHorizontalSpeed(double newSpeed);
 
@@ -51,7 +51,7 @@ public:
     bool isActuallyDead = false;
 
 private:
-    int itsLife, itsKills, itsDeath;
+    int itsLife, itsKills, itsDeath, itsLives;
     int x, y;
     double itsHorizontalSpeed = 3.5;
     int verticalSpeed;
