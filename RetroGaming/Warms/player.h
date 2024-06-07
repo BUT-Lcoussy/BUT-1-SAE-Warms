@@ -54,7 +54,7 @@ public:
 private:
     int itsLife, itsKills, itsDeath, itsLives;
     int x, y;
-    double itsHorizontalSpeed = 3.5;
+    double itsHorizontalSpeed = 10;
     int verticalSpeed;
     bool itsVictory = false;
     bool onGround;

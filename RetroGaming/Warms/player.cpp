@@ -6,8 +6,8 @@
 
 
 Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& imageRight, int life)
-    : x(startX), y(startY), verticalSpeed(0), onGround(false),
-    facingRight(true), playerImageLeft(imageLeft), playerImageRight(imageRight), itsLife(life), itsLives(3){
+    : itsLife(life), itsLives(3), x(startX), y(startY),
+    verticalSpeed(0), onGround(false), facingRight(true), playerImageLeft(imageLeft), playerImageRight(imageRight){
     if (playerImageLeft.isNull() || playerImageRight.isNull()) {
         playerImageLeft = QPixmap(":/images/images/player_left.png");
         playerImageRight = QPixmap(":/images/images/player_right.png");
@@ -20,7 +20,7 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
 // --------------------------------------- déplacement --------------------------------------- //
 
 void Player::moveLeft(Terrain &terrain) {
-    int newX = x - this->itsHorizontalSpeed;
+    int newX = x - 4;
     facingRight = false;
     if (newX >= 0 && !checkTerrainCollision(newX, y, terrain)) {
         x = newX;
@@ -28,7 +28,7 @@ void Player::moveLeft(Terrain &terrain) {
 }
 
 void Player::moveRight(Terrain &terrain) {
-    int newX = x + this->itsHorizontalSpeed;
+    int newX = x + 4;
     facingRight = true;
     if (newX + WIDTH <= terrain.getWidth() && !checkTerrainCollision(newX, y, terrain)) {
         x = newX;
