@@ -10,6 +10,9 @@
 #include <QPixmap>
 #include "player.h"
 #include "terrain.h"
+#include "weapon.h"
+#include "pickaxe.h"
+#include "revolver.h"
 
 enum click {LEFT, RIGHT};
 
@@ -35,8 +38,8 @@ protected:
 private:
     void updateGame();
     void checkCollisions();
-    void mineTiles();
-    void placeTiles();
+    void changeWeapon(int weaponIndex);
+
     bool isPress;
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
     bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed;
@@ -54,13 +57,14 @@ private:
 
     QElapsedTimer mineCooldownTimer;
 
+    Weapon *currentWeapon;
+    Pickaxe pickaxe;
+    Revolver revolver;
+
     static const int WIDTH = 1500;
     static const int HEIGHT = 800;
     static const int TILE_SIZE = 10;
     static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
-    int miningRadius = 40;
-    int placingRadius = 40;
-    int maxDistance = 100;
 };
 
 #endif // GAMEWIDGET_H

@@ -25,8 +25,9 @@ void Terrain::clearAreaForPlayer(int playerX, int playerY) {
     int startY = playerY / TILE_SIZE;
 
     for (int y = startY - 1; y <= startY + 3; ++y) {
-        for (int x = startX - 1; x <= startX + 2; ++x) {
-            if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE) {
+        for (int x = startX - 1; x <= startX + 3; ++x) {
+            if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE)
+            {
                 painter.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
             }
         }
@@ -117,3 +118,8 @@ int Terrain::getWidth() const {
 int Terrain::getHeight() const {
     return height;
 }
+
+QPixmap Terrain::getItsPixmap() {
+    return this->terrainPixmap;
+}
+
