@@ -11,3 +11,5 @@ Game::Game(QWidget *parent)
 Game::~Game() {
     delete gameWidget;
 }
+
+

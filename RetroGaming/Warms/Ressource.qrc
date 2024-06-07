@@ -2,6 +2,12 @@
     <qresource prefix="/images">
         <file>images/background.png</file>
         <file>images/foreground.png</file>
-        <file>images/player.png</file>
+        <file>images/fondmenu.png</file>
+        <file>images/player_right.png</file>
+        <file>images/pickaxe.png</file>
+        <file>images/player_left.png</file>
+        <file>images/revolver.png</file>
+        <file>images/enemy_left.png</file>
+        <file>images/enemy_right.png</file>
     </qresource>
 </RCC>
