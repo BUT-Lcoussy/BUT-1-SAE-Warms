@@ -50,6 +50,8 @@ private:
 
     QPixmap foregroundImage;
     QPixmap backgroundImage;
+    QPixmap pickaxeImage;
+    QPixmap revolverImage;
 
     Player player;
     Player dummy;

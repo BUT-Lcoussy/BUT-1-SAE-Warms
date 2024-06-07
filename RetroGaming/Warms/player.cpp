@@ -104,6 +104,10 @@ int Player::getY() const {
     return y;
 }
 
+bool Player::isFacingRight() const {
+    return facingRight;
+}
+
 void Player::setPosition(int newX, int newY) {
     x = newX;
     y = newY;
@@ -164,7 +168,7 @@ bool Player::isDead(int damage) {
     return (this->itsLife - damage) <= 0;
 }
 
-void Player::die(Player &ennemi, Terrain &terrain) {
+void Player::die(Player &ennemi) {
     if (this->itsDeath < 3) {
         this->itsDeath++;
         ennemi.itsKills++;

@@ -22,7 +22,7 @@ public:
 
     bool isDead(int damage);
     void takingDamage(int damage, Player &ennemi, Terrain &terrain);
-    void die(Player &ennemi, Terrain &terrain);
+    void die(Player &ennemi);
     void respawn(Player &ennemi, Terrain &terrain);
 
     int getX() const;
@@ -36,6 +36,8 @@ public:
     int getItsKills();
     int getItsDeath();
     bool getItsVictory();
+    bool isFacingRight() const;
+
 
     void setItsLife(int damage);
     void setItsKills(int nbKills);
