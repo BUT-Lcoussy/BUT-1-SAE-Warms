@@ -45,7 +45,7 @@ void Menu::setupUI()
             border: none;
         }
         QPushButton:hover {
-            color: #4B0082;  /* Darker violet color on hover */
+            color: #4B0082;
         }
     )";
     playButton->setStyleSheet(buttonStyle);

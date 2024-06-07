@@ -35,13 +35,14 @@ public:
     int getItsLife() const;
     int getItsKills() const;
     int getItsDeath() const;
+    int getItsLives() const;
     bool getItsVictory() const;
     bool isFacingRight() const;
 
-
-    void setItsLife(int damage);
+    void setItsLife(int life);
     void setItsKills(int nbKills);
     void setItsDeath(int nbDeath);
+    void setItsLives(int nbLives);
     void setItsVictory(bool victory);
 
     static const int WIDTH = 30;
@@ -49,7 +50,7 @@ public:
     bool isActuallyDead = false;
 
 private:
-    int itsLife, itsKills, itsDeath;
+    int itsLife, itsKills, itsDeath, itsLives;
     int x, y;
     int verticalSpeed;
     bool itsVictory = false;

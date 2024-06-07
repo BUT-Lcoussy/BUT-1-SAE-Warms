@@ -7,7 +7,7 @@
 
 Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& imageRight, int life)
     : x(startX), y(startY), verticalSpeed(0), onGround(false),
-    facingRight(true), playerImageLeft(imageLeft), playerImageRight(imageRight), itsLife(life) {
+    facingRight(true), playerImageLeft(imageLeft), playerImageRight(imageRight), itsLife(life), itsLives(3){
     if (playerImageLeft.isNull() || playerImageRight.isNull()) {
         playerImageLeft = QPixmap(":/images/images/player_left.png");
         playerImageRight = QPixmap(":/images/images/player_right.png");
@@ -153,6 +153,14 @@ void Player::setItsVictory(bool victory) {
     this->itsVictory = victory;
 }
 
+int Player::getItsLives() const {
+    return itsLives;
+}
+
+void Player::setItsLives(int lives) {
+    itsLives = lives;
+}
+
 void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {
     this->isActuallyDead = this->isDead(damage);
     if (this->isActuallyDead) {
@@ -167,26 +175,14 @@ void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {
 bool Player::isDead(int damage) {
     return (this->itsLife - damage) <= 0;
 }
-
 void Player::die(Player &ennemi) {
-    if (this->itsDeath < 3) {
+    if (this->itsLives > 0) {
+        this->itsLives--;
         this->itsDeath++;
         ennemi.itsKills++;
-        //        terrain.clearAreaForPlayer(this->getX(), this->getY());
-        // switch (this->facingRight) {
-        // case true:
-        //     terrain.getItsPixmap().swap(this->playerImageRight);
-        //     terrain.update();
-        //     //this->erase(painter, terrain, ennemi);
-        //     break;
-        // case false:
-        //     terrain.getItsPixmap().swap(this->playerImageLeft);
-        //     terrain.update();
-        //     //this->erase(painter, terrain, ennemi);
-        //     break;
-        // }
+        this->isActuallyDead = true;
     }
-    if (this->itsDeath == 3) {
+    if (this->itsLives == 0) {
         ennemi.itsVictory = true;
     }
 }

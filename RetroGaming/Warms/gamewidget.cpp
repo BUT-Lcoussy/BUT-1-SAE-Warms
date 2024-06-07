@@ -7,7 +7,6 @@
 GameWidget::GameWidget(QWidget *parent)
     : QWidget(parent),
     leftPressed(false),
-
     rightPressed(false),
     upPressed(false),
     downPressed(false),
@@ -23,8 +22,8 @@ GameWidget::GameWidget(QWidget *parent)
            QPixmap(":/images/images/player_left.png"),
            QPixmap(":/images/images/player_right.png"), 100),
     dummy(WIDTH-(WIDTH/4), HEIGHT/2,
-          QPixmap(":/images/images/player_left.png"),
-          QPixmap(":/images/images/player_right.png"), 100),
+          QPixmap(":/images/images/enemy_left.png"),
+          QPixmap(":/images/images/enemy_right.png"), 100),
     terrain(WIDTH, HEIGHT),
     // player(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
     //        QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
@@ -118,6 +117,8 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     }
 
     painter.drawPixmap(weaponX, weaponY, weaponImage);
+
+
 }
 
 
@@ -209,6 +210,8 @@ void GameWidget::updateGame() {
     } else if (dummy.getItsVictory()) {
         this->victory(dummy);
     }
+    ui->updatePlayerInfo(player, dummy);
+
 }
 
 void GameWidget::changeWeapon(int weaponIndex) {

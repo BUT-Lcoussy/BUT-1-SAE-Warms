@@ -15,7 +15,6 @@
 #include "revolver.h"
 #include "ui.h"
 
-
 enum click {LEFT, RIGHT};
 
 class GameWidget : public QWidget {
@@ -64,8 +63,8 @@ private:
     Weapon *currentWeapon;
     Pickaxe pickaxe;
     Revolver revolver;
-    UI *ui;
 
+    UI *ui;
 
     static const int WIDTH = 1500;
     static const int HEIGHT = 800;

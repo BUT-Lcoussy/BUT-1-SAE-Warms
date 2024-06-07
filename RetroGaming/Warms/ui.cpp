@@ -9,13 +9,9 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     int fontId = QFontDatabase::addApplicationFont(":/fonts/Minecraft.ttf");
     if (fontId == -1) {
         qDebug() << "Failed to load Minecraft font.";
-    } else {
-        QString fontFamily = QFontDatabase::applicationFontFamilies(fontId).at(0);
-        pixelArtFont = QFont(fontFamily, 10);
     }
-
-    // Load heart image
-    heartPixmap = QPixmap(":/images/images/heart.png");
+    QString fontFamily = QFontDatabase::applicationFontFamilies(fontId).at(0);
+    QFont pixelArtFont(fontFamily, 36);
 
     // Player UI setup
     playerLifeLabel = new QLabel("Player:", this);
@@ -26,8 +22,9 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     playerHealthBar->setStyleSheet(
         "QProgressBar { border: 2px solid grey; border-radius: 5px; text-align: center; }"
         "QProgressBar::chunk { background-color: purple; width: 1px; }"
-        );
+    );
     playerHealthBar->setMaximum(100);
+    playerHealthBar->setValue(100);  // Ensure the bar shows something initially
 
     playerLivesLabel = new QLabel(this);
     playerLivesLabel->setFont(pixelArtFont);
@@ -38,9 +35,9 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     playerLayout->addWidget(playerHealthBar);
     playerLayout->addWidget(playerLivesLabel);
 
-    QHBoxLayout *playerContainer = new QHBoxLayout;
-    playerContainer->addLayout(playerLayout);
+    QVBoxLayout *playerContainer = new QVBoxLayout;
     playerContainer->addStretch();
+    playerContainer->addLayout(playerLayout);
 
     // Dummy UI setup
     dummyLifeLabel = new QLabel("Dummy:", this);
@@ -51,8 +48,9 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     dummyHealthBar->setStyleSheet(
         "QProgressBar { border: 2px solid grey; border-radius: 5px; text-align: center; }"
         "QProgressBar::chunk { background-color: pink; width: 1px; }"
-        );
+    );
     dummyHealthBar->setMaximum(100);
+    dummyHealthBar->setValue(100);  // Ensure the bar shows something initially
 
     dummyLivesLabel = new QLabel(this);
     dummyLivesLabel->setFont(pixelArtFont);
@@ -63,9 +61,9 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     dummyLayout->addWidget(dummyHealthBar);
     dummyLayout->addWidget(dummyLivesLabel);
 
-    QHBoxLayout *dummyContainer = new QHBoxLayout;
-    dummyContainer->addLayout(dummyLayout);
+    QVBoxLayout *dummyContainer = new QVBoxLayout;
     dummyContainer->addStretch();
+    dummyContainer->addLayout(dummyLayout);
 
     // Main layout
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
@@ -75,22 +73,22 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     bottomLayout->addStretch();
     bottomLayout->addLayout(dummyContainer);
 
-    mainLayout->addStretch();  // Add empty space at the top
-    mainLayout->addLayout(bottomLayout);  // Position the info boxes at the bottom
+    mainLayout->addStretch();
+    mainLayout->addLayout(bottomLayout);
 
     setLayout(mainLayout);
 }
 
 void UI::updatePlayerInfo(const Player &player, const Player &dummy) {
     playerHealthBar->setValue(player.getItsLife());
-    playerLivesLabel->setText("Vie: ");
-    for (int i = 0; i < 3 - player.getItsDeath(); ++i) {  // Use getItsDeath() for number of lives
-        playerLivesLabel->setText(playerLivesLabel->text() + "❤");  // Use heart symbol
+    playerLivesLabel->setText("Lives: ");
+    for (int i = 0; i < player.getItsLives(); ++i) {
+        playerLivesLabel->setText(playerLivesLabel->text() + "❤");
     }
 
     dummyHealthBar->setValue(dummy.getItsLife());
-    dummyLivesLabel->setText("Vie: ");
-    for (int i = 0; 3 - dummy.getItsDeath(); ++i) {  // Use getItsDeath() for number of lives
-        dummyLivesLabel->setText(dummyLivesLabel->text() + "❤");  // Use heart symbol
+    dummyLivesLabel->setText("Lives: ");
+    for (int i = 0; i < dummy.getItsLives(); ++i) {
+        dummyLivesLabel->setText(dummyLivesLabel->text() + "❤");
     }
 }
