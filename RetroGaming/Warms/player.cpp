@@ -157,7 +157,7 @@ void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {
     this->isActuallyDead = this->isDead(damage);
     if (this->isActuallyDead) {
         qDebug() << this->isDead(damage);
-        this->die(ennemi, terrain);
+        this->die(ennemi);
     } else {
         this->setItsLife(this->getItsLife() - damage);
         qDebug() << this->getItsLife();
