@@ -14,16 +14,24 @@ SOURCES += \
     main.cpp \
     gui.cpp \
     menu.cpp \
+    pickaxe.cpp \
     player.cpp \
-    terrain.cpp
+    revolver.cpp \
+    terrain.cpp \
+    ui.cpp \
+    weapon.cpp
 
 HEADERS += \
     game.h \
     gamewidget.h \
     gui.h \
     menu.h \
+    pickaxe.h \
     player.h \
-    terrain.h
+    revolver.h \
+    terrain.h \
+    ui.h \
+    weapon.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
@@ -34,4 +42,5 @@ RESOURCES += \
     Ressource.qrc
 
 DISTFILES += \
-    ../.gitignore
+    ../.gitignore \
+    hjvvjh

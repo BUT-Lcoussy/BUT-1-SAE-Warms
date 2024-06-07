@@ -10,6 +10,11 @@
 #include <QPixmap>
 #include "player.h"
 #include "terrain.h"
+#include "weapon.h"
+#include "pickaxe.h"
+#include "revolver.h"
+
+enum click {LEFT, RIGHT};
 
 class GameWidget : public QWidget {
     Q_OBJECT
@@ -18,30 +23,35 @@ public:
     GameWidget(QWidget *parent = nullptr);
     ~GameWidget();
 
+    void victory(Player winner);
+
 protected:
     void paintEvent(QPaintEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void keyReleaseEvent(QKeyEvent *event) override;
     void timerEvent(QTimerEvent *event) override;
 
-
-
+    void mouseReleaseEvent(QMouseEvent * event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
 
 private:
     void updateGame();
     void checkCollisions();
-    void mineTiles();
-    void placeTiles();
+    void changeWeapon(int weaponIndex);
 
+    bool isPress;
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
+    bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed;
     bool onGround;
+    click clicked;
 
     int mouseX, mouseY;
 
     QPixmap foregroundImage;
     QPixmap backgroundImage;
+    QPixmap pickaxeImage;
+    QPixmap revolverImage;
 
     Player player;
     Player dummy;
@@ -49,14 +59,14 @@ private:
 
     QElapsedTimer mineCooldownTimer;
 
+    Weapon *currentWeapon;
+    Pickaxe pickaxe;
+    Revolver revolver;
+
     static const int WIDTH = 1500;
     static const int HEIGHT = 800;
     static const int TILE_SIZE = 10;
     static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
-    int miningRadius = 40;
-    int placingRadius = 40;
-    int maxDistance = 100;
 };
-
 
 #endif // GAMEWIDGET_H
