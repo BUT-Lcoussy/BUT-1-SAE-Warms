@@ -8,12 +8,45 @@ Terrain::Terrain(int width, int height)
 
 void Terrain::initialize() {
     terrainPixmap.fill(Qt::transparent);
-
     QPainter terrainPainter(&terrainPixmap);
     for (int y = 0; y < height; y += TILE_SIZE) {
         for (int x = 0; x < width; x += TILE_SIZE) {
             terrainPainter.fillRect(x, y, TILE_SIZE, TILE_SIZE, randomColor());
         }
+    }
+    initializeRocks();
+}
+
+void Terrain::initializeRocks() {
+    auto shapes = Rock::predefinedShapes();
+    for (int i = 0; i < 4; ++i) {
+        int startX, startY;
+        bool positionValid;
+        do {
+            positionValid = true;
+            startX = QRandomGenerator::global()->bounded(width / TILE_SIZE) * TILE_SIZE;
+            startY = QRandomGenerator::global()->bounded(height / TILE_SIZE) * TILE_SIZE;
+            Rock rock(startX, startY, shapes[QRandomGenerator::global()->bounded(shapes.size())]);
+            for (const Rock& existingRock : rocks) {
+                for (const QPoint& point : rock.shape) {
+                    int x = startX + point.x() * TILE_SIZE;
+                    int y = startY + point.y() * TILE_SIZE;
+                    if (existingRock.isTileSolid(x, y)) {
+                        positionValid = false;
+                        break;
+                    }
+                }
+                if (!positionValid) break;
+            }
+        } while (!positionValid);
+        rocks.append(Rock(startX, startY, shapes[QRandomGenerator::global()->bounded(shapes.size())]));
+    }
+}
+
+void Terrain::draw(QPainter &painter) {
+    painter.drawPixmap(0, 0, terrainPixmap);
+    for (Rock &rock : rocks) {
+        rock.draw(painter);
     }
 }
 
@@ -34,9 +67,7 @@ void Terrain::clearAreaForPlayer(int playerX, int playerY) {
     }
 }
 
-void Terrain::draw(QPainter &painter) {
-    painter.drawPixmap(0, 0, terrainPixmap);
-}
+
 
 void Terrain::drawForeground(QPainter &painter, const QPixmap &foregroundImage) {
     // Méthode de dessin de premier plan
@@ -102,6 +133,11 @@ void Terrain::placeTiles(int centerX, int centerY, int radius, int playerX, int 
 }
 
 bool Terrain::isTileSolid(int x, int y) {
+    for (const Rock &rock : rocks) {
+        if (rock.isTileSolid(x, y)) {
+            return true;
+        }
+    }
     QImage terrainImage = terrainPixmap.toImage();
     int tileX = x / TILE_SIZE;
     int tileY = y / TILE_SIZE;

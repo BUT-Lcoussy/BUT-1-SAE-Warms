@@ -4,6 +4,7 @@
 #include <QPixmap>
 #include <QPainter>
 #include <QColor>
+#include "rock.h"
 
 class Terrain {
 public:
@@ -29,6 +30,8 @@ public:
 private:
     int width, height;
     QPixmap terrainPixmap;
+    QVector<Rock> rocks;
+    void initializeRocks();
 
     QColor randomColor();
 };
