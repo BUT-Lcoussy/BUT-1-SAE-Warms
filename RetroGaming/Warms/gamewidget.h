@@ -14,7 +14,6 @@
 #include "pickaxe.h"
 #include "revolver.h"
 #include "ui.h"
-#include "gamepadhandler.h"
 
 enum click {LEFT, RIGHT};
 
@@ -50,7 +49,6 @@ private:
 
     int mouseX, mouseY;
 
-    GamepadHandler *gamepadHandler;
 
     QPixmap foregroundImage;
     QPixmap backgroundImage;
@@ -73,15 +71,6 @@ private:
     static const int HEIGHT = 800;
     static const int TILE_SIZE = 10;
     static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
-
-private slots:
-    void onButtonLeftChanged(bool pressed);
-    void onButtonRightChanged(bool pressed);
-    void onButtonUpChanged(bool pressed);
-    void onAxisRightXChanged(double value);
-    void onAxisRightYChanged(double value);
-    void onButtonAChanged(bool pressed);
-    void onButtonBChanged(bool pressed);
 };
 
 #endif // GAMEWIDGET_H
