@@ -4,7 +4,6 @@
 #include <QDebug>
 
 UI::UI(QWidget *parent) : QWidget(parent) {
-
     // Load the Minecraft font from resources
     int fontId = QFontDatabase::addApplicationFont(":/fonts/Minecraft.ttf");
     if (fontId == -1) {
@@ -17,6 +16,7 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     playerLifeLabel = new QLabel("Player:", this);
     playerLifeLabel->setFont(pixelArtFont);
     playerLifeLabel->setStyleSheet("color: white;");
+    playerLifeLabel->setGeometry(25, 650, 200, 50); // Set position and size
 
     playerHealthBar = new QProgressBar(this);
     playerHealthBar->setStyleSheet(
@@ -25,24 +25,18 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     );
     playerHealthBar->setMaximum(100);
     playerHealthBar->setValue(100);  // Ensure the bar shows something initially
+    playerHealthBar->setGeometry(25, 700, 190, 30); // Set position and size
 
     playerLivesLabel = new QLabel(this);
     playerLivesLabel->setFont(pixelArtFont);
     playerLivesLabel->setStyleSheet("color: white;");
-
-    playerLayout = new QVBoxLayout;
-    playerLayout->addWidget(playerLifeLabel);
-    playerLayout->addWidget(playerHealthBar);
-    playerLayout->addWidget(playerLivesLabel);
-
-    QVBoxLayout *playerContainer = new QVBoxLayout;
-    playerContainer->addStretch();
-    playerContainer->addLayout(playerLayout);
+    playerLivesLabel->setGeometry(25, 750, 200, 50); // Set position and size
 
     // Dummy UI setup
     dummyLifeLabel = new QLabel("Dummy:", this);
     dummyLifeLabel->setFont(pixelArtFont);
     dummyLifeLabel->setStyleSheet("color: white;");
+    dummyLifeLabel->setGeometry(1300, 650, 200, 50); // Set position and size
 
     dummyHealthBar = new QProgressBar(this);
     dummyHealthBar->setStyleSheet(
@@ -51,32 +45,12 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     );
     dummyHealthBar->setMaximum(100);
     dummyHealthBar->setValue(100);  // Ensure the bar shows something initially
+    dummyHealthBar->setGeometry(1300, 700, 190, 30); // Set position and size
 
     dummyLivesLabel = new QLabel(this);
     dummyLivesLabel->setFont(pixelArtFont);
     dummyLivesLabel->setStyleSheet("color: white;");
-
-    dummyLayout = new QVBoxLayout;
-    dummyLayout->addWidget(dummyLifeLabel);
-    dummyLayout->addWidget(dummyHealthBar);
-    dummyLayout->addWidget(dummyLivesLabel);
-
-    QVBoxLayout *dummyContainer = new QVBoxLayout;
-    dummyContainer->addStretch();
-    dummyContainer->addLayout(dummyLayout);
-
-    // Main layout
-    QVBoxLayout *mainLayout = new QVBoxLayout(this);
-    QHBoxLayout *bottomLayout = new QHBoxLayout;
-
-    bottomLayout->addLayout(playerContainer);
-    bottomLayout->addStretch();
-    bottomLayout->addLayout(dummyContainer);
-
-    mainLayout->addStretch();
-    mainLayout->addLayout(bottomLayout);
-
-    setLayout(mainLayout);
+    dummyLivesLabel->setGeometry(1300, 750, 200, 50); // Set position and size
 }
 
 void UI::updatePlayerInfo(const Player &player, const Player &dummy) {
