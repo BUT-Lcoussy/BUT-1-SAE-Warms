@@ -9,6 +9,7 @@
 #include <QMouseEvent>
 #include <QPixmap>
 #include "player.h"
+#include "powers.h"
 #include "terrain.h"
 #include "weapon.h"
 #include "pickaxe.h"
@@ -64,6 +65,8 @@ private:
 
     Weapon *currentWeapon;
     Water *water;
+    Powers *powers;
+
 
     Pickaxe pickaxe;
     Revolver revolver;
