@@ -16,6 +16,7 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
             std::cout << "Failed to load player images" << std::endl;
         }
     }
+    this->itsCenter = QPoint(this->x+(30/2), this->y+(30/2));
 }
 
 // --------------------------------------- déplacement --------------------------------------- //
@@ -168,6 +169,13 @@ void Player::setItsLives(int lives) {
     itsLives = lives;
 }
 
+bool Player::getIsGrapplingHookUses() const {
+    return this->isGrapplingHookUses;
+}
+void Player::setIsGrapplingHookUses(bool use) {
+    this->isGrapplingHookUses = use;
+}
+
 void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {
     this->isActuallyDead = this->isDead(damage);
     if (this->isActuallyDead) {
@@ -255,4 +263,92 @@ void Player::respawn(Player &ennemi, Terrain &terrain) {
     terrain.clearAreaForPlayer(newSpawnCoord.x(), newSpawnCoord.y());
     this->setPosition(newSpawnCoord.x(), newSpawnCoord.y());
     this->itsLife = 100;
+}
+
+std::vector<QRect> Player::createRect(Terrain &terrain, QRect originalRect) {
+    int i=0, a=0;
+    std::vector<QRect> tileList;
+    int startX = (originalRect.x() / TILE_SIZE) * TILE_SIZE;
+    int startY = (originalRect.y() / TILE_SIZE) * TILE_SIZE;
+    int endX = ((originalRect.x() + originalRect.width() + TILE_SIZE - 1) / TILE_SIZE) * TILE_SIZE;
+    int endY = ((originalRect.y() + originalRect.height() + TILE_SIZE - 1) / TILE_SIZE) * TILE_SIZE;
+    for (int x = startX; x < endX; x += TILE_SIZE) {
+        for (int y = startY; y < endY; y += TILE_SIZE) {
+            tileList.push_back(QRect(x, y, TILE_SIZE, TILE_SIZE));
+            std::cout << "1";
+            i++;
+        }
+        std::cout << i << std::endl;
+        i=0;
+        a++;
+    }
+    std::cout << a;
+
+    return tileList;
+}
+
+void Player::updatePositionGrapplingHook(Terrain &terrain) {
+    QPointF actualPositionAlongGrapplingLine = this->grapplingTrajectory.p1();
+    this->setPosition(this->grapplingTrajectory.p1().x(), this->grapplingTrajectory.p1().y());
+
+    // Déplacer le joueur le long de la trajectoire
+    qreal dx = this->grapplingTrajectory.dx();
+    qreal dy = this->grapplingTrajectory.dy();
+    qreal length = std::sqrt(dx * dx + dy * dy);
+
+    if (length > 0) {
+        qreal stepX = dx / length;
+        qreal stepY = dy / length;
+
+        QPointF newPosition(this->getX() + stepX, this->getY() + stepY);
+        this->setPosition(newPosition.x(), newPosition.y());
+
+        // Vérifier les collisions à la nouvelle position
+        if (this->checkTerrainCollision(newPosition.x(), newPosition.y(), terrain)) {
+            this->isGrapplingHookUses = false;
+            return;
+        }
+    }
+}
+
+std::vector<QRect> Player::updateGrapplingHook(Terrain &terrain, QRect grapplingHook) {
+    std::vector<QRect> tileList = this->createRect(terrain, grapplingHook);
+    std::vector<QRect> grapplingHookTiles;
+
+    QPointF actualPositionAlongGrapplingLine = this->grapplingTrajectory.p1();
+
+    for (QRect tempRect : tileList) {
+        // Convertir les bords du rectangle en lignes
+        QLineF top(tempRect.topLeft(), tempRect.topRight());
+        QLineF bottom(tempRect.bottomLeft(), tempRect.bottomRight());
+        QLineF left(tempRect.topLeft(), tempRect.bottomLeft());
+        QLineF right(tempRect.topRight(), tempRect.bottomRight());
+
+        // Vérifier l'intersection avec chaque bord du rectangle
+        QPointF intersectionPoint;
+        if (this->grapplingTrajectory.intersects(top, &intersectionPoint) == QLineF::BoundedIntersection ||
+            this->grapplingTrajectory.intersects(bottom, &intersectionPoint) == QLineF::BoundedIntersection ||
+            this->grapplingTrajectory.intersects(left, &intersectionPoint) == QLineF::BoundedIntersection ||
+            this->grapplingTrajectory.intersects(right, &intersectionPoint) == QLineF::BoundedIntersection) {
+            grapplingHookTiles.push_back(tempRect);
+        }
+    }
+
+//    trajectory.setP1(QPointF(actualPositionAlongGrapplingLine.x()+4, actualPositionAlongGrapplingLine.y()+4));
+
+    return grapplingHookTiles;
+}
+
+std::vector<QRect> Player::useGrapplingHook(Terrain &terrain, int xArrive, int yArrive) {
+    this->grapplingTrajectory.setLine(this->itsCenter.x(), this->itsCenter.y(), xArrive, yArrive);
+    QRect actualGrapplingHook;
+    // Trouver les coordonnées minimales et maximales
+    int minX = std::min(this->grapplingTrajectory.p1().x(), this->grapplingTrajectory.p2().x());
+    int maxX = std::max(this->grapplingTrajectory.p1().x(), this->grapplingTrajectory.p2().x());
+    int minY = std::min(this->grapplingTrajectory.p1().y(), this->grapplingTrajectory.p2().y());
+    int maxY = std::max(this->grapplingTrajectory.p1().y(), this->grapplingTrajectory.p2().y());
+    actualGrapplingHook.setCoords(minX, minY, maxX, maxY);
+
+    return this->updateGrapplingHook(terrain, actualGrapplingHook);
+
 }

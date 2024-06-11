@@ -5,7 +5,9 @@
 #include <QElapsedTimer>
 #include <QVector>
 #include <QKeyEvent>
+#include <QRect>
 #include "terrain.h"
+#include <vector>
 
 class Player {
 public:
@@ -25,6 +27,11 @@ public:
     void die(Player &ennemi);
     void respawn(Player &ennemi, Terrain &terrain);
 
+    std::vector<QRect> createRect(Terrain &terrain, QRect originalRect);
+    std::vector<QRect> useGrapplingHook(Terrain &terrain, int xArrive, int yArrive);
+    std::vector<QRect> updateGrapplingHook(Terrain &terrain, QRect actualGrapplingHook);
+    void updatePositionGrapplingHook(Terrain &terrain);
+
     int getX() const;
     int getY() const;
     void setPosition(int x, int y);
@@ -38,7 +45,7 @@ public:
     int getItsLives() const;
     bool getItsVictory() const;
     bool isFacingRight() const;
-
+    bool getIsGrapplingHookUses() const;
 
     void setItsLife(int life);
     void setItsKills(int nbKills);
@@ -46,12 +53,16 @@ public:
     void setItsLives(int nbLives);
     void setItsVictory(bool victory);
     void setItsHorizontalSpeed(double newSpeed);
+    void setIsGrapplingHookUses(bool use);
 
     static const int WIDTH = 30;
     static const int HEIGHT = 30;
     bool isActuallyDead = false;
 
 private:
+    QLineF grapplingTrajectory;
+    QPoint itsCenter;
+    bool isGrapplingHookUses = false;
     int itsLife, itsKills, itsDeath, itsLives;
     int x, y;
     double itsHorizontalSpeed = 10;

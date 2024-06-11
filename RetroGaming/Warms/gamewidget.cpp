@@ -4,6 +4,7 @@
 #include <cmath>
 #include <QDebug>
 #include <future>
+#include <iostream>
 
 GameWidget::GameWidget(QWidget *parent)
     : QWidget(parent),
@@ -122,7 +123,9 @@ void GameWidget::paintEvent(QPaintEvent *event) {
 
     painter.drawPixmap(weaponX, weaponY, weaponImage);
 
-
+    for (QRect grapplingHookTiles : this->listGrapplingHook) {
+        painter.drawRect(grapplingHookTiles);
+    }
 }
 
 
@@ -133,12 +136,14 @@ void GameWidget::keyPressEvent(QKeyEvent *event) {
     case Qt::Key_Z: upPressed = true; player.jump(); break;
     case Qt::Key_1: changeWeapon(1); break;
     case Qt::Key_2: changeWeapon(2); break;
+    case Qt::Key_E: ePressed = true; player.setIsGrapplingHookUses(true); break;
     case Qt::Key_Space: spacePressed = true; qDebug() << "key space pressed"; break;
     }
     switch (event->key()) {
     case Qt::Key_Left: leftDummyPressed = true; break;
     case Qt::Key_Right: rightDummyPressed = true; break;
     case Qt::Key_Up: upDummyPressed = true; dummy.jump(); break;
+    case Qt::Key_E: eDummyPressed = true; player.setIsGrapplingHookUses(true); break;
     case Qt::Key_Space: spaceDummyPressed = true; qDebug() << "key space pressed"; break;
     }
 }
@@ -148,12 +153,14 @@ void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     case Qt::Key_Q: leftPressed = false; break;
     case Qt::Key_D: rightPressed = false; break;
     case Qt::Key_Z: upPressed = false; break;
+    case Qt::Key_E: ePressed = true; player.setIsGrapplingHookUses(false); break;
     case Qt::Key_Space: spacePressed = false; break;
     }
     switch (event->key()) {
     case Qt::Key_Left: leftDummyPressed = false; break;
     case Qt::Key_Right: rightDummyPressed = false; break;
     case Qt::Key_Up: upDummyPressed = false; break;
+    case Qt::Key_E: eDummyPressed = true; player.setIsGrapplingHookUses(false); break;
     case Qt::Key_Space: spaceDummyPressed = false; break;
     }
 }
@@ -211,6 +218,16 @@ void GameWidget::updateGame() {
     } else if (rightDummyPressed) {
         dummy.moveRight(terrain);
     }
+    if (ePressed) {
+        int tempX = mouseX, tempY = mouseY;
+
+        this->listGrapplingHook = player.useGrapplingHook(terrain, tempX, tempY);
+        std::cout << "encore une fois";
+    } else if (player.getIsGrapplingHookUses()) {
+        player.updatePositionGrapplingHook(terrain);
+        this->listGrapplingHook = player.updateGrapplingHook(terrain, QRect(player.getX(), player.getY(), player.WIDTH, player.HEIGHT));
+    }
+
 
     player.applyGravity(HEIGHT, terrain);
     dummy.applyGravity(HEIGHT, terrain);

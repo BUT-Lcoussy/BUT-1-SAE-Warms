@@ -42,13 +42,14 @@ private:
     void changeWeapon(int weaponIndex);
 
     bool isPress;
-    bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
-    bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed;
+    bool leftPressed, rightPressed, upPressed, downPressed, spacePressed, ePressed;
+    bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed, eDummyPressed;
     bool onGround;
     click clicked;
 
     int mouseX, mouseY;
 
+    std::vector<QRect> listGrapplingHook;
 
     QPixmap foregroundImage;
     QPixmap backgroundImage;
