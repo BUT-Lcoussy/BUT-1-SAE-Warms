@@ -6,6 +6,7 @@
 #include <QVector>
 #include <QKeyEvent>
 #include "terrain.h"
+#include "water.h"
 
 class Player {
 public:
@@ -23,7 +24,7 @@ public:
     bool isDead(int damage);
     void takingDamage(int damage, Player &ennemi, Terrain &terrain);
     void die(Player &ennemi);
-    void respawn(Player &ennemi, Terrain &terrain);
+    void respawn(Player &ennemi, Terrain &terrain, Water &water);
 
     int getX() const;
     int getY() const;

@@ -83,7 +83,7 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     } else {
         terrain.draw(painter);
         dummy.draw(painter);
-        player.respawn(dummy, terrain);
+        player.respawn(dummy, terrain, *water);
         player.isActuallyDead = false;
     }
 
@@ -92,7 +92,7 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     } else {
         terrain.draw(painter);
         player.draw(painter);
-        dummy.respawn(player, terrain);
+        dummy.respawn(player, terrain, *water);
         dummy.isActuallyDead = false;
     }
 
@@ -144,36 +144,37 @@ void GameWidget::paintEvent(QPaintEvent *event) {
 void GameWidget::updateGame() {
     if (leftPressed) {
         player.moveLeft(terrain);
-    } if (leftDummyPressed) {
+    }
+    if (leftDummyPressed) {
         dummy.moveLeft(terrain);
     }
     if (rightPressed) {
         player.moveRight(terrain);
-    } if (rightDummyPressed) {
+    }
+    if (rightDummyPressed) {
         dummy.moveRight(terrain);
     }
 
     player.applyGravity(HEIGHT, terrain);
     dummy.applyGravity(HEIGHT, terrain);
 
-    revolver.updateBullets(terrain, player, dummy);
-    rifle.updateBullets(terrain, player, dummy);
-    rocket.updateBullets(terrain, player, dummy);// Update bullets
+    revolver.updateBullets(terrain, player, dummy); // Update bullets
 
     water->update(); // Update water
     powers->update(); // Update powers
 
     // Check for power-up collisions
-    QVector<PowerUp> &powerUps = powers->getPowerUps(); // Utiliser getPowerUps()
-    for (int i = 0; i < powerUps.size(); ++i) {
-        if (powers->checkCollision(player.getX(), player.getY(), Player::WIDTH, Player::HEIGHT, powerUps[i])) {
-            powers->applyPowerUp(powerUps[i].type, player);
-            powerUps.removeAt(i);
-            --i;
-        } else if (powers->checkCollision(dummy.getX(), dummy.getY(), Player::WIDTH, Player::HEIGHT, powerUps[i])) {
-            powers->applyPowerUp(powerUps[i].type, dummy);
-            powerUps.removeAt(i);
-            --i;
+    QList<PowerUp> &powerUps = powers->getPowerUps();
+    auto it = powerUps.begin();
+    while (it != powerUps.end()) {
+        if (powers->checkCollision(player.getX(), player.getY(), Player::WIDTH, Player::HEIGHT, *it)) {
+            powers->applyPowerUp(it->type, player);
+            it = powerUps.erase(it);
+        } else if (powers->checkCollision(dummy.getX(), dummy.getY(), Player::WIDTH, Player::HEIGHT, *it)) {
+            powers->applyPowerUp(it->type, dummy);
+            it = powerUps.erase(it);
+        } else {
+            ++it;
         }
     }
 
@@ -196,6 +197,7 @@ void GameWidget::updateGame() {
     }
     ui->updatePlayerInfo(player, dummy);
 }
+
 
 void GameWidget::victory(Player winner) {
     // Logique de victoire

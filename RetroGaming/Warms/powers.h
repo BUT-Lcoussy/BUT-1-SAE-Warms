@@ -4,9 +4,9 @@
 #include <QPixmap>
 #include <QPainter>
 #include <QElapsedTimer>
-#include <QVector>
+#include <QList>
 #include <QRandomGenerator>
-#include "terrain.h" // Ajout de l'inclusion de terrain.h
+#include "terrain.h"
 #include "player.h"
 
 enum PowerUpType {
@@ -32,7 +32,7 @@ public:
     void spawnPowerUp();
     bool checkCollision(int playerX, int playerY, int playerWidth, int playerHeight, PowerUp &powerUp);
     void applyPowerUp(PowerUpType type, Player &player);
-    QVector<PowerUp>& getPowerUps();
+    QList<PowerUp>& getPowerUps();
     void setTerrain(Terrain* terrain);
 
 private:
@@ -40,14 +40,14 @@ private:
     int height;
     Terrain* terrain;
     QElapsedTimer spawnTimer;
-    QVector<PowerUp> powerUps;
+    QList<PowerUp> powerUps;
     QPixmap health25Image;
     QPixmap health100Image;
     QPixmap maxAmmoImage;
     QPixmap addShieldImage;
 
     static const int INITIAL_POWER_UPS = 2;
-    static const int SPAWN_INTERVAL = 30000;
+    static const int SPAWN_INTERVAL = 300; // 30 seconds in milliseconds
 };
 
 #endif // POWERS_H

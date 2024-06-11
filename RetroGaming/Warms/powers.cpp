@@ -30,10 +30,12 @@ void Powers::draw(QPainter &painter) {
 }
 
 void Powers::spawnPowerUp() {
+    const int MAX_ATTEMPTS = 100;
+    int attempts = 0;
     int x, y;
     bool validPosition = false;
 
-    while (!validPosition) {
+    while (!validPosition && attempts < MAX_ATTEMPTS) {
         x = QRandomGenerator::global()->bounded(100, width - 100);
         y = QRandomGenerator::global()->bounded(100, height - 100);
         validPosition = true;
@@ -47,11 +49,16 @@ void Powers::spawnPowerUp() {
         }
 
         if (validPosition) {
-            // Check if the power-up is within the screen bounds
             if (x < 100 || x > width - 100 || y < 100 || y > height - 100) {
                 validPosition = false;
             }
         }
+
+        attempts++;
+    }
+
+    if (!validPosition) {
+        return;
     }
 
     PowerUpType type = static_cast<PowerUpType>(QRandomGenerator::global()->bounded(4));
@@ -91,10 +98,10 @@ void Powers::applyPowerUp(PowerUpType type, Player &player) {
     } else if (type == Health100) {
         player.setItsLife(100);
     }
-    // AJOUER SHIELD ET MAXAMMO
+    // Ajoutez des actions pour MaxAmmo et AddShield ici plus tard
 }
 
-QVector<PowerUp>& Powers::getPowerUps() {
+QList<PowerUp>& Powers::getPowerUps() {
     return powerUps;
 }
 
