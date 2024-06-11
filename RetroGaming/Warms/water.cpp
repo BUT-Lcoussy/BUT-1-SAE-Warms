@@ -1,34 +1,47 @@
 #include "water.h"
 #include <QColor>
+#include <QLinearGradient>
 
 Water::Water(int width, int height) : width(width), height(height), waterLevel(height) {
     waterPixmap = QPixmap(width, height);
     initialize();
-
-    connect(&initialDelayTimer, &QTimer::timeout, this, &Water::startRising);
-    connect(&riseTimer, &QTimer::timeout, this, &Water::rise);
-
-    initialDelayTimer.setSingleShot(true);
-    initialDelayTimer.start(INITIAL_DELAY);
+    timer.start();
+    damageTimer.start();
 }
 
 void Water::initialize() {
     waterPixmap.fill(Qt::transparent);
 }
 
-void Water::startRising() {
-    riseTimer.start(WATER_RISE_INTERVAL);
+void Water::update() {
+    if (timer.elapsed() >= INITIAL_DELAY) {
+        if (timer.elapsed() >= INITIAL_DELAY + WATER_RISE_INTERVAL) {
+            waterLevel -= WATER_RISE_AMOUNT * TILE_SIZE;
+            if (waterLevel < 0) waterLevel = 0;
+            timer.restart();
+        }
+    }
 }
 
-void Water::rise() {
-    waterLevel -= WATER_RISE_AMOUNT * TILE_SIZE;
-    if (waterLevel < 0) waterLevel = 0;
+bool Water::shouldApplyDamage() {
+    if (damageTimer.elapsed() >= DAMAGE_INTERVAL) {
+        damageTimer.restart();
+        return true;
+    }
+    return false;
+}
+
+int Water::getDAMAGE_AMOUNT()
+{
+    return DAMAGE_AMOUNT;
 }
 
 void Water::draw(QPainter &painter) {
-    QColor waterColor(0, 80, 240, 127); // Blue color with transparency
-    painter.setBrush(waterColor);
+    QLinearGradient gradient(0, waterLevel, 0, height);
+    gradient.setColorAt(0.0, QColor(80, 130, 255, 127));
+    gradient.setColorAt(1.0, QColor(50, 50, 255, 200));
     painter.setPen(Qt::NoPen);
+    painter.setBrush(gradient);
     painter.drawRect(0, waterLevel, width, height - waterLevel);
 }
 

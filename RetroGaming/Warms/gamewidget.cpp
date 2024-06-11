@@ -140,12 +140,18 @@ void GameWidget::updateGame() {
 
     revolver.updateBullets(terrain, player, dummy); // Update bullets
 
+    water->update(); // Update water
+
     if (water->isPlayerInWater(player.getX(), player.getY(), Player::WIDTH, Player::HEIGHT)) {
-        player.die(dummy);
+        if (water->shouldApplyDamage()) {
+            player.takingDamage(Water::getDAMAGE_AMOUNT(), dummy, terrain);
+        }
     }
 
     if (water->isPlayerInWater(dummy.getX(), dummy.getY(), Player::WIDTH, Player::HEIGHT)) {
-        dummy.die(player);
+        if (water->shouldApplyDamage()) {
+            dummy.takingDamage(Water::getDAMAGE_AMOUNT(), player, terrain);
+        }
     }
 
     if (player.getItsVictory()) {
@@ -155,7 +161,6 @@ void GameWidget::updateGame() {
     }
     ui->updatePlayerInfo(player, dummy);
 }
-
 
 void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
