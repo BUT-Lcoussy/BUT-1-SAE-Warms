@@ -14,6 +14,8 @@
 #include "pickaxe.h"
 #include "revolver.h"
 #include "ui.h"
+#include "rifle.h"
+#include "rocket.h"
 
 enum click {LEFT, RIGHT};
 
@@ -54,6 +56,9 @@ private:
     QPixmap backgroundImage;
     QPixmap pickaxeImage;
     QPixmap revolverImage;
+    QPixmap rifleImage;
+    QPixmap rocketImage;
+
 
     Player player;
     Player dummy;
@@ -64,6 +69,9 @@ private:
     Weapon *currentWeapon;
     Pickaxe pickaxe;
     Revolver revolver;
+    Rifle rifle;
+    Rocket rocket;
+
 
     UI *ui;
 

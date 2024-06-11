@@ -1,0 +1,38 @@
+#ifndef RIFLE_H
+#define RIFLE_H
+
+#include "weapon.h"
+#include "terrain.h"
+#include "player.h"
+#include <QElapsedTimer>
+#include <QPainter>
+#include <QVector>
+
+class Rifle : public Weapon {
+public:
+    Rifle();
+
+    void useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) override;
+    void useRightClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) override {}
+    void updateBullets(Terrain &terrain, Player &player, Player &dummy);
+    void drawBullets(QPainter &painter);
+
+private:
+    struct Bullet {
+        int x, y;
+        int dx, dy;
+        bool active;
+        QElapsedTimer timer;
+        Player* shooter;
+    };
+
+    QVector<Bullet> bullets;
+    QElapsedTimer shootCooldownTimer;
+
+    bool checkCollisionWithPlayer(Bullet &bullet, Player &player);
+
+    static const int BULLET_SPEED = 10;
+    static const int BULLET_COOLDOWN = 100;
+};
+
+#endif // RIFLE_H
