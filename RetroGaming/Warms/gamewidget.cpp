@@ -21,6 +21,8 @@ GameWidget::GameWidget(QWidget *parent)
     backgroundImage(":/images/images/background.png"),
     pickaxeImage(":/images/images/pickaxe.png"),
     revolverImage(":/images/images/revolver.png"),
+    rifleImage(":/images/images/rifleViolet.png"),
+    rocketImage(":/images/images/bazookaViolet.png"),
     player(0, 0,
            QPixmap(":/images/images/player_left.png"),
            QPixmap(":/images/images/player_right.png"), 100),
@@ -93,7 +95,9 @@ void GameWidget::paintEvent(QPaintEvent *event) {
         dummy.isActuallyDead = false;
     }
 
-    revolver.drawBullets(painter); // Draw bullets
+    revolver.drawBullets(painter);
+    rifle.drawBullets(painter);
+    rocket.drawBullets(painter);// Draw bullets
 
     water->draw(painter); // Draw water
 
@@ -110,10 +114,19 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     if (currentWeapon == &pickaxe) {
         weaponImage = pickaxeImage;
         this->player.setItsHorizontalSpeed(2.5);
-    } else {
+    }
+    else if (currentWeapon == &revolver) {
+        weaponImage = revolverImage;
         this->player.setItsHorizontalSpeed(3.5);
-        if (currentWeapon == &revolver) {
-            weaponImage = revolverImage;
+    }
+    else if (currentWeapon == &rifle) {
+        weaponImage = rifleImage;
+        this->player.setItsHorizontalSpeed(3.5);
+    }
+    else {
+        this->player.setItsHorizontalSpeed(3.5);
+        if (currentWeapon == &rocket) {
+            weaponImage = rocketImage;
         }
     }
 
@@ -173,6 +186,8 @@ void GameWidget::keyPressEvent(QKeyEvent *event) {
     case Qt::Key_Z: upPressed = true; player.jump(); break;
     case Qt::Key_1: changeWeapon(1); break;
     case Qt::Key_2: changeWeapon(2); break;
+    case Qt::Key_3: changeWeapon(3); break;
+    case Qt::Key_4: changeWeapon(4); break;
     case Qt::Key_Space: spacePressed = true; qDebug() << "key space pressed"; break;
     }
     switch (event->key()) {
@@ -250,6 +265,14 @@ void GameWidget::changeWeapon(int weaponIndex) {
     case 2:
         currentWeapon = &revolver;
         qDebug() << "Selected revolver";
+        break;
+    case 3:
+        currentWeapon = &rifle;
+        qDebug() << "Selected rifle";
+        break;
+    case 4:
+        currentWeapon = &rocket;
+        qDebug() << "Selected rocket";
         break;
     }
 }

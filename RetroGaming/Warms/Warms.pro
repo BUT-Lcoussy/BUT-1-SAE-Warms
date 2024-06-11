@@ -17,6 +17,8 @@ SOURCES += \
     pickaxe.cpp \
     player.cpp \
     revolver.cpp \
+    rifle.cpp \
+    rocket.cpp \
     terrain.cpp \
     ui.cpp \
     water.cpp \
@@ -30,6 +32,8 @@ HEADERS += \
     pickaxe.h \
     player.h \
     revolver.h \
+    rifle.h \
+    rocket.h \
     terrain.h \
     ui.h \
     water.h \
