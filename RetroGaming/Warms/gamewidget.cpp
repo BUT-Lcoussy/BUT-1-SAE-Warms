@@ -32,6 +32,7 @@ GameWidget::GameWidget(QWidget *parent)
     terrain(0, 0),
     currentWeapon(&pickaxe),
     water(new Water(0, 0)),
+    powers(new Powers(0, 0)),
     ui(new UI(this))
 {
     // Get screen size
@@ -45,6 +46,9 @@ GameWidget::GameWidget(QWidget *parent)
 
     terrain = Terrain(WIDTH, HEIGHT);
     water = new Water(WIDTH, HEIGHT);
+    powers = new Powers(WIDTH, HEIGHT);
+
+    powers->setTerrain(&terrain); // Set the terrain for powers
 
     if (foregroundImage.isNull()) {
         qDebug() << "Failed to load foreground image";
@@ -63,13 +67,10 @@ GameWidget::GameWidget(QWidget *parent)
 
     mineCooldownTimer.start();
     water->initialize();
+    powers->initialize();
     startTimer(TIMER_INTERVAL);
 }
 
-
-void GameWidget::victory(Player winner) {
-    // Logique de victoire
-}
 void GameWidget::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
 
@@ -100,13 +101,14 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     rocket.drawBullets(painter);// Draw bullets
 
     water->draw(painter); // Draw water
+    powers->draw(painter); // Draw powers
 
     // Draw the current weapon in front of the player
     int weaponX, weaponY;
     if (player.isFacingRight()) {
-        weaponX = player.getX() + Player::WIDTH -10;
+        weaponX = player.getX() + Player::WIDTH - 10;
     } else {
-        weaponX = player.getX() - pickaxeImage.width() +10;
+        weaponX = player.getX() - pickaxeImage.width() + 10;
     }
     weaponY = player.getY() + (Player::HEIGHT / 2);
 
@@ -159,19 +161,33 @@ void GameWidget::updateGame() {
     rocket.updateBullets(terrain, player, dummy);// Update bullets
 
     water->update(); // Update water
+    powers->update(); // Update powers
+
+    // Check for power-up collisions
+    QVector<PowerUp> &powerUps = powers->getPowerUps(); // Utiliser getPowerUps()
+    for (int i = 0; i < powerUps.size(); ++i) {
+        if (powers->checkCollision(player.getX(), player.getY(), Player::WIDTH, Player::HEIGHT, powerUps[i])) {
+            powers->applyPowerUp(powerUps[i].type, player);
+            powerUps.removeAt(i);
+            --i;
+        } else if (powers->checkCollision(dummy.getX(), dummy.getY(), Player::WIDTH, Player::HEIGHT, powerUps[i])) {
+            powers->applyPowerUp(powerUps[i].type, dummy);
+            powerUps.removeAt(i);
+            --i;
+        }
+    }
 
     if (water->isPlayerInWater(player.getX(), player.getY(), Player::WIDTH, Player::HEIGHT)) {
-        if (water->shouldApplyDamage(0)) {
+        if (water->shouldApplyDamage(0)) { // Check damage for player 1
             player.takingDamage(Water::getDAMAGE_AMOUNT(), dummy, terrain);
         }
     }
 
     if (water->isPlayerInWater(dummy.getX(), dummy.getY(), Player::WIDTH, Player::HEIGHT)) {
-        if (water->shouldApplyDamage(1)) {
+        if (water->shouldApplyDamage(1)) { // Check damage for player 2
             dummy.takingDamage(Water::getDAMAGE_AMOUNT(), player, terrain);
         }
     }
-
 
     if (player.getItsVictory()) {
         this->victory(player);
@@ -181,6 +197,9 @@ void GameWidget::updateGame() {
     ui->updatePlayerInfo(player, dummy);
 }
 
+void GameWidget::victory(Player winner) {
+    // Logique de victoire
+}
 void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = true; break;

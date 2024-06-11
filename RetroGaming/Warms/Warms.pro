@@ -16,6 +16,7 @@ SOURCES += \
     menu.cpp \
     pickaxe.cpp \
     player.cpp \
+    powers.cpp \
     revolver.cpp \
     rifle.cpp \
     rocket.cpp \
@@ -31,6 +32,7 @@ HEADERS += \
     menu.h \
     pickaxe.h \
     player.h \
+    powers.h \
     revolver.h \
     rifle.h \
     rocket.h \

@@ -24,7 +24,7 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     playerLifeLabel = new QLabel("Player:", this);
     playerLifeLabel->setFont(pixelArtFont);
     playerLifeLabel->setStyleSheet("color: white;");
-    playerLifeLabel->setGeometry(screenWidth * 0.02, screenHeight * 0.81, screenWidth * 0.13, screenHeight * 0.05);
+    playerLifeLabel->setGeometry(screenWidth * 0.02, screenHeight * 0.81, screenWidth * 0.11, screenHeight * 0.04);
 
     playerHealthBar = new QProgressBar(this);
     playerHealthBar->setStyleSheet(
@@ -37,13 +37,13 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     playerLivesLabel = new QLabel(this);
     playerLivesLabel->setFont(pixelArtFont);
     playerLivesLabel->setStyleSheet("color: white;");
-    playerLivesLabel->setGeometry(screenWidth * 0.02, screenHeight * 0.94, screenWidth * 0.13, screenHeight * 0.05);
+    playerLivesLabel->setGeometry(screenWidth * 0.02, screenHeight * 0.94, screenWidth * 0.11, screenHeight * 0.04);
 
     // Dummy UI setup
     dummyLifeLabel = new QLabel("Dummy:", this);
     dummyLifeLabel->setFont(pixelArtFont);
     dummyLifeLabel->setStyleSheet("color: white;");
-    dummyLifeLabel->setGeometry(screenWidth * 0.87, screenHeight * 0.81, screenWidth * 0.13, screenHeight * 0.05);
+    dummyLifeLabel->setGeometry(screenWidth * 0.87, screenHeight * 0.81, screenWidth * 0.11, screenHeight * 0.04);
 
     dummyHealthBar = new QProgressBar(this);
     dummyHealthBar->setStyleSheet(
@@ -56,7 +56,7 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     dummyLivesLabel = new QLabel(this);
     dummyLivesLabel->setFont(pixelArtFont);
     dummyLivesLabel->setStyleSheet("color: white;");
-    dummyLivesLabel->setGeometry(screenWidth * 0.87, screenHeight * 0.94, screenWidth * 0.13, screenHeight * 0.05);
+    dummyLivesLabel->setGeometry(screenWidth * 0.87, screenHeight * 0.94, screenWidth * 0.11, screenHeight * 0.04);
 }
 
 void UI::updatePlayerInfo(const Player &player, const Player &dummy) {

@@ -64,7 +64,7 @@ private:
 
     static const int TILE_SIZE = 10;
     static const int GRAVITY = 1;
-    static const int JUMP_STRENGTH = 10;
+    static const int JUMP_STRENGTH = 15;
 };
 
 #endif // PLAYER_H
