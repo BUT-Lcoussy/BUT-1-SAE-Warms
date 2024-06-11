@@ -19,6 +19,7 @@ SOURCES += \
     revolver.cpp \
     terrain.cpp \
     ui.cpp \
+    water.cpp \
     weapon.cpp
 
 HEADERS += \
@@ -31,6 +32,7 @@ HEADERS += \
     revolver.h \
     terrain.h \
     ui.h \
+    water.h \
     weapon.h
 
 # Default rules for deployment.

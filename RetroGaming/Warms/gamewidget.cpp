@@ -35,7 +35,9 @@ GameWidget::GameWidget(QWidget *parent)
     //       QPixmap(":/images/images/player_left.png"),
     //       QPixmap(":/images/images/player_right.png"), 100),
     currentWeapon(&pickaxe),
-    ui(new UI(this))
+    ui(new UI(this)),
+    water(new Water(WIDTH, HEIGHT))
+
 {
 
 
@@ -55,11 +57,10 @@ GameWidget::GameWidget(QWidget *parent)
     terrain.clearAreaForPlayer(dummy.getX(), dummy.getY());
 
     mineCooldownTimer.start();
-
+    water->initialize();
     startTimer(TIMER_INTERVAL);
 }
 
-GameWidget::~GameWidget() {}
 
 void GameWidget::victory(Player winner) {
     // Logique de victoire
@@ -71,8 +72,6 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     painter.drawPixmap(0, 0, width(), height(), backgroundImage);
 
     terrain.draw(painter);
-
-    //    terrain.drawForeground(painter, foregroundImage);
 
     if (!player.isActuallyDead) {
         player.draw(painter);
@@ -93,6 +92,8 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     }
 
     revolver.drawBullets(painter); // Draw bullets
+
+    water->draw(painter); // Draw water
 
     // Draw the current weapon in front of the player
     int weaponX, weaponY;
@@ -121,8 +122,41 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     }
 
     painter.drawPixmap(weaponX, weaponY, weaponImage);
+}
 
+void GameWidget::updateGame() {
+    if (leftPressed) {
+        player.moveLeft(terrain);
+    } else if (leftDummyPressed) {
+        dummy.moveLeft(terrain);
+    }
+    if (rightPressed) {
+        player.moveRight(terrain);
+    } else if (rightDummyPressed) {
+        dummy.moveRight(terrain);
+    }
 
+    player.applyGravity(HEIGHT, terrain);
+    dummy.applyGravity(HEIGHT, terrain);
+
+    revolver.updateBullets(terrain, player, dummy); // Update bullets
+
+    water->update(); // Update water
+
+    if (water->isPlayerInWater(player.getX(), player.getY(), Player::WIDTH, Player::HEIGHT)) {
+        player.die(dummy);
+    }
+
+    if (water->isPlayerInWater(dummy.getX(), dummy.getY(), Player::WIDTH, Player::HEIGHT)) {
+        dummy.die(player);
+    }
+
+    if (player.getItsVictory()) {
+        this->victory(player);
+    } else if (dummy.getItsVictory()) {
+        this->victory(dummy);
+    }
+    ui->updatePlayerInfo(player, dummy);
 }
 
 
@@ -200,31 +234,6 @@ void GameWidget::timerEvent(QTimerEvent *event) {
     update();
 }
 
-void GameWidget::updateGame() {
-    if (leftPressed) {
-        player.moveLeft(terrain);
-    } else if (leftDummyPressed) {
-        dummy.moveLeft(terrain);
-    }
-    if (rightPressed) {
-        player.moveRight(terrain);
-    } else if (rightDummyPressed) {
-        dummy.moveRight(terrain);
-    }
-
-    player.applyGravity(HEIGHT, terrain);
-    dummy.applyGravity(HEIGHT, terrain);
-
-    revolver.updateBullets(terrain, player, dummy); // Update bullets
-
-    if (player.getItsVictory()) {
-        this->victory(player);
-    } else if (dummy.getItsVictory()) {
-        this->victory(dummy);
-    }
-    ui->updatePlayerInfo(player, dummy);
-
-}
 
 void GameWidget::changeWeapon(int weaponIndex) {
     switch (weaponIndex) {
@@ -239,3 +248,6 @@ void GameWidget::changeWeapon(int weaponIndex) {
     }
 }
 
+GameWidget::~GameWidget() {
+    delete water;
+}

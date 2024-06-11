@@ -14,6 +14,7 @@
 #include "pickaxe.h"
 #include "revolver.h"
 #include "ui.h"
+#include "water.h"
 
 enum click {LEFT, RIGHT};
 
@@ -62,6 +63,8 @@ private:
     QElapsedTimer mineCooldownTimer;
 
     Weapon *currentWeapon;
+    Water *water;
+
     Pickaxe pickaxe;
     Revolver revolver;
 
