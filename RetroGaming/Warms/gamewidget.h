@@ -28,6 +28,7 @@ public:
     ~GameWidget();
 
     void victory(Player winner);
+    void setPlayerNames(const QString &player1Name, const QString &player2Name);
 
 protected:
     void paintEvent(QPaintEvent *event) override;

@@ -19,6 +19,7 @@ SOURCES += \
     revolver.cpp \
     rifle.cpp \
     rocket.cpp \
+    salon.cpp \
     terrain.cpp \
     ui.cpp \
     water.cpp \
@@ -34,6 +35,7 @@ HEADERS += \
     revolver.h \
     rifle.h \
     rocket.h \
+    salon.h \
     terrain.h \
     ui.h \
     water.h \

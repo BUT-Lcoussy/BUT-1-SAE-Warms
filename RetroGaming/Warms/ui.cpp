@@ -72,3 +72,8 @@ void UI::updatePlayerInfo(const Player &player, const Player &dummy) {
         dummyLivesLabel->setText(dummyLivesLabel->text() + "❤");
     }
 }
+
+void UI::setPlayerNames(const QString &player1Name, const QString &player2Name) {
+    playerLifeLabel->setText(player1Name + ":");
+    dummyLifeLabel->setText(player2Name + ":");
+}
