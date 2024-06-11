@@ -35,8 +35,8 @@ GameWidget::GameWidget(QWidget *parent)
     //       QPixmap(":/images/images/player_left.png"),
     //       QPixmap(":/images/images/player_right.png"), 100),
     currentWeapon(&pickaxe),
-    ui(new UI(this)),
-    water(new Water(WIDTH, HEIGHT))
+    water(new Water(WIDTH, HEIGHT)),
+    ui(new UI(this))
 
 {
 
@@ -65,7 +65,6 @@ GameWidget::GameWidget(QWidget *parent)
 void GameWidget::victory(Player winner) {
     // Logique de victoire
 }
-
 void GameWidget::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
 
@@ -140,8 +139,6 @@ void GameWidget::updateGame() {
     dummy.applyGravity(HEIGHT, terrain);
 
     revolver.updateBullets(terrain, player, dummy); // Update bullets
-
-    water->update(); // Update water
 
     if (water->isPlayerInWater(player.getX(), player.getY(), Player::WIDTH, Player::HEIGHT)) {
         player.die(dummy);

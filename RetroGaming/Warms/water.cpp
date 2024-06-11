@@ -1,32 +1,34 @@
 #include "water.h"
 #include <QColor>
 
-Water::Water(int width, int height) : width(width), height(height), waterLevel(height), initialDelayElapsed(false) {
+Water::Water(int width, int height) : width(width), height(height), waterLevel(height) {
     waterPixmap = QPixmap(width, height);
     initialize();
-    timer.start();
+
+    connect(&initialDelayTimer, &QTimer::timeout, this, &Water::startRising);
+    connect(&riseTimer, &QTimer::timeout, this, &Water::rise);
+
+    initialDelayTimer.setSingleShot(true);
+    initialDelayTimer.start(INITIAL_DELAY);
 }
 
 void Water::initialize() {
     waterPixmap.fill(Qt::transparent);
 }
 
-void Water::update() {
-    if (!initialDelayElapsed && timer.elapsed() >= INITIAL_DELAY) {
-        initialDelayElapsed = true;
-        timer.restart();
-    }
+void Water::startRising() {
+    riseTimer.start(WATER_RISE_INTERVAL);
+}
 
-    if (initialDelayElapsed && timer.elapsed() >= WATER_RISE_INTERVAL) {
-        waterLevel -= WATER_RISE_AMOUNT * TILE_SIZE;
-        if (waterLevel < 0) waterLevel = 0;
-        timer.restart();
-    }
+void Water::rise() {
+    waterLevel -= WATER_RISE_AMOUNT * TILE_SIZE;
+    if (waterLevel < 0) waterLevel = 0;
 }
 
 void Water::draw(QPainter &painter) {
-    QColor waterColor(0, 0, 255, 127); // Blue color with transparency
+    QColor waterColor(0, 80, 240, 127); // Blue color with transparency
     painter.setBrush(waterColor);
+    painter.setPen(Qt::NoPen);
     painter.drawRect(0, waterLevel, width, height - waterLevel);
 }
 
