@@ -154,7 +154,9 @@ void GameWidget::updateGame() {
     player.applyGravity(HEIGHT, terrain);
     dummy.applyGravity(HEIGHT, terrain);
 
-    revolver.updateBullets(terrain, player, dummy); // Update bullets
+    revolver.updateBullets(terrain, player, dummy);
+    rifle.updateBullets(terrain, player, dummy);
+    rocket.updateBullets(terrain, player, dummy);// Update bullets
 
     water->update(); // Update water
 
