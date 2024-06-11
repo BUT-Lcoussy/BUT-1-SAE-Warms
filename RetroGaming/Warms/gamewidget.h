@@ -70,8 +70,8 @@ private:
 
     UI *ui;
 
-    static const int WIDTH = 1500;
-    static const int HEIGHT = 800;
+    int WIDTH;
+    int HEIGHT;
     static const int TILE_SIZE = 10;
     static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
 };

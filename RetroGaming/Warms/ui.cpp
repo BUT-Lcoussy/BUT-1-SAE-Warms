@@ -2,8 +2,16 @@
 #include <QPixmap>
 #include <QFontDatabase>
 #include <QDebug>
+#include <QApplication>
+#include <QScreen>
+#include <QGuiApplication>
 
 UI::UI(QWidget *parent) : QWidget(parent) {
+    QScreen *screen = QGuiApplication::primaryScreen();
+    QSize screenSize = screen->size();
+    int screenWidth = screenSize.width();
+    int screenHeight = screenSize.height();
+
     // Load the Minecraft font from resources
     int fontId = QFontDatabase::addApplicationFont(":/fonts/Minecraft.ttf");
     if (fontId == -1) {
@@ -16,41 +24,39 @@ UI::UI(QWidget *parent) : QWidget(parent) {
     playerLifeLabel = new QLabel("Player:", this);
     playerLifeLabel->setFont(pixelArtFont);
     playerLifeLabel->setStyleSheet("color: white;");
-    playerLifeLabel->setGeometry(25, 650, 200, 50); // Set position and size
+    playerLifeLabel->setGeometry(screenWidth * 0.02, screenHeight * 0.81, screenWidth * 0.13, screenHeight * 0.05);
 
     playerHealthBar = new QProgressBar(this);
     playerHealthBar->setStyleSheet(
-        "QProgressBar { border: 2px solid grey; border-radius: 5px; text-align: center; }"
-        "QProgressBar::chunk { background-color: purple; width: 1px; }"
-    );
+        "QProgressBar { border: 2px solid grey; border-radius: 5px; text-align: center; background-color: rgba(0, 0, 0, 0); }"
+        "QProgressBar::chunk { background-color: rgba(128, 0, 128, 127); width: 1px; }"
+        );
     playerHealthBar->setMaximum(100);
-    playerHealthBar->setValue(100);  // Ensure the bar shows something initially
-    playerHealthBar->setGeometry(25, 700, 190, 30); // Set position and size
+    playerHealthBar->setGeometry(screenWidth * 0.02, screenHeight * 0.87, screenWidth * 0.11, screenHeight * 0.04);
 
     playerLivesLabel = new QLabel(this);
     playerLivesLabel->setFont(pixelArtFont);
     playerLivesLabel->setStyleSheet("color: white;");
-    playerLivesLabel->setGeometry(25, 750, 200, 50); // Set position and size
+    playerLivesLabel->setGeometry(screenWidth * 0.02, screenHeight * 0.94, screenWidth * 0.13, screenHeight * 0.05);
 
     // Dummy UI setup
     dummyLifeLabel = new QLabel("Dummy:", this);
     dummyLifeLabel->setFont(pixelArtFont);
     dummyLifeLabel->setStyleSheet("color: white;");
-    dummyLifeLabel->setGeometry(1300, 650, 200, 50); // Set position and size
+    dummyLifeLabel->setGeometry(screenWidth * 0.87, screenHeight * 0.81, screenWidth * 0.13, screenHeight * 0.05);
 
     dummyHealthBar = new QProgressBar(this);
     dummyHealthBar->setStyleSheet(
-        "QProgressBar { border: 2px solid grey; border-radius: 5px; text-align: center; }"
-        "QProgressBar::chunk { background-color: pink; width: 1px; }"
-    );
+        "QProgressBar { border: 2px solid grey; border-radius: 5px; text-align: center; background-color: rgba(0, 0, 0, 0); }"
+        "QProgressBar::chunk { background-color: rgba(255, 192, 203, 127); width: 1px; }"
+        );
     dummyHealthBar->setMaximum(100);
-    dummyHealthBar->setValue(100);  // Ensure the bar shows something initially
-    dummyHealthBar->setGeometry(1300, 700, 190, 30); // Set position and size
+    dummyHealthBar->setGeometry(screenWidth * 0.87, screenHeight * 0.87, screenWidth * 0.11, screenHeight * 0.04);
 
     dummyLivesLabel = new QLabel(this);
     dummyLivesLabel->setFont(pixelArtFont);
     dummyLivesLabel->setStyleSheet("color: white;");
-    dummyLivesLabel->setGeometry(1300, 750, 200, 50); // Set position and size
+    dummyLivesLabel->setGeometry(screenWidth * 0.87, screenHeight * 0.94, screenWidth * 0.13, screenHeight * 0.05);
 }
 
 void UI::updatePlayerInfo(const Player &player, const Player &dummy) {

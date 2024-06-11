@@ -6,7 +6,9 @@ Water::Water(int width, int height) : width(width), height(height), waterLevel(h
     waterPixmap = QPixmap(width, height);
     initialize();
     timer.start();
-    damageTimer.start();
+    damageTimers[0].start();
+    damageTimers[1].start();
+
 }
 
 void Water::initialize() {
@@ -23,13 +25,14 @@ void Water::update() {
     }
 }
 
-bool Water::shouldApplyDamage() {
-    if (damageTimer.elapsed() >= DAMAGE_INTERVAL) {
-        damageTimer.restart();
+bool Water::shouldApplyDamage(int playerIndex) {
+    if (damageTimers[playerIndex].elapsed() >= DAMAGE_INTERVAL) {
+        damageTimers[playerIndex].restart();
         return true;
     }
     return false;
 }
+
 
 int Water::getDAMAGE_AMOUNT()
 {

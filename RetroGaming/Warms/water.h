@@ -13,7 +13,8 @@ public:
     void update();
     void draw(QPainter &painter);
     bool isPlayerInWater(int playerX, int playerY, int playerWidth, int playerHeight);
-    bool shouldApplyDamage();
+    bool shouldApplyDamage(int playerIndex);
+
 
 
     static int getDAMAGE_AMOUNT();
@@ -23,7 +24,7 @@ private:
     int height;
     int waterLevel;
     QElapsedTimer timer;
-    QElapsedTimer damageTimer;
+    QElapsedTimer damageTimers[2];
     QPixmap waterPixmap;
 
     static const int TILE_SIZE = 5;

@@ -4,7 +4,9 @@
 #include <cmath>
 #include <QDebug>
 #include <future>
+#include <qscreen.h>
 
+#include <QApplication>
 GameWidget::GameWidget(QWidget *parent)
     : QWidget(parent),
     leftPressed(false),
@@ -19,27 +21,28 @@ GameWidget::GameWidget(QWidget *parent)
     backgroundImage(":/images/images/background.png"),
     pickaxeImage(":/images/images/pickaxe.png"),
     revolverImage(":/images/images/revolver.png"),
-    player(WIDTH/4, HEIGHT/2,
+    player(0, 0,
            QPixmap(":/images/images/player_left.png"),
            QPixmap(":/images/images/player_right.png"), 100),
-    dummy(WIDTH-(WIDTH/4), HEIGHT/2,
+    dummy(0, 0,
           QPixmap(":/images/images/enemy_left.png"),
           QPixmap(":/images/images/enemy_right.png"), 100),
-    terrain(WIDTH, HEIGHT),
-    // player(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
-    //        QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
-    //        QPixmap(":/images/images/player_left.png"),
-    //        QPixmap(":/images/images/player_right.png"), 100),
-    // dummy(QRandomGenerator::global()->bounded(WIDTH - Player::WIDTH),
-    //       QRandomGenerator::global()->bounded(HEIGHT - Player::HEIGHT),
-    //       QPixmap(":/images/images/player_left.png"),
-    //       QPixmap(":/images/images/player_right.png"), 100),
+    terrain(0, 0),
     currentWeapon(&pickaxe),
-    water(new Water(WIDTH, HEIGHT)),
+    water(new Water(0, 0)),
     ui(new UI(this))
-
 {
+    // Get screen size
+    QScreen *screen = QGuiApplication::primaryScreen();
+    QSize screenSize = screen->size();
+    WIDTH = screenSize.width();
+    HEIGHT = screenSize.height();
 
+    player.setPosition(WIDTH / 4, HEIGHT / 2);
+    dummy.setPosition(WIDTH - (WIDTH / 4), HEIGHT / 2);
+
+    terrain = Terrain(WIDTH, HEIGHT);
+    water = new Water(WIDTH, HEIGHT);
 
     if (foregroundImage.isNull()) {
         qDebug() << "Failed to load foreground image";
@@ -126,12 +129,12 @@ void GameWidget::paintEvent(QPaintEvent *event) {
 void GameWidget::updateGame() {
     if (leftPressed) {
         player.moveLeft(terrain);
-    } else if (leftDummyPressed) {
+    } if (leftDummyPressed) {
         dummy.moveLeft(terrain);
     }
     if (rightPressed) {
         player.moveRight(terrain);
-    } else if (rightDummyPressed) {
+    } if (rightDummyPressed) {
         dummy.moveRight(terrain);
     }
 
@@ -143,16 +146,17 @@ void GameWidget::updateGame() {
     water->update(); // Update water
 
     if (water->isPlayerInWater(player.getX(), player.getY(), Player::WIDTH, Player::HEIGHT)) {
-        if (water->shouldApplyDamage()) {
+        if (water->shouldApplyDamage(0)) {
             player.takingDamage(Water::getDAMAGE_AMOUNT(), dummy, terrain);
         }
     }
 
     if (water->isPlayerInWater(dummy.getX(), dummy.getY(), Player::WIDTH, Player::HEIGHT)) {
-        if (water->shouldApplyDamage()) {
+        if (water->shouldApplyDamage(1)) {
             dummy.takingDamage(Water::getDAMAGE_AMOUNT(), player, terrain);
         }
     }
+
 
     if (player.getItsVictory()) {
         this->victory(player);

@@ -9,10 +9,9 @@ int main(int argc, char *argv[])
     Menu menu;
     GameWidget game;
 
-
     QObject::connect(&menu, &Menu::playClicked, [&]() {
         menu.hide();
-        game.show();
+        game.showFullScreen();
     });
 
     QObject::connect(&menu, &Menu::exitClicked, &app, &QApplication::quit);
