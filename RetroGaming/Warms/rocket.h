@@ -32,7 +32,7 @@ private:
     bool checkCollisionWithPlayer(Bullet &bullet, Player &player);
 
     static const int BULLET_SPEED = 10;
-    static const int BULLET_COOLDOWN = 1000;
+    static const int BULLET_COOLDOWN = 3000;
 };
 
 #endif // ROCKET_H

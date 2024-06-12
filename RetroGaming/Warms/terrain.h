@@ -44,12 +44,7 @@ private:
 
     QVector<RockTile> rocks; // Stores the positions and colors of rock tiles
 
-    struct RockTile {
-        QRect rect;
-        QColor color;
-    };
 
-    QVector<RockTile> rocks; // Stores the positions and colors of rock tiles
 
     QColor randomColor();
     QColor randomGrayColor();
