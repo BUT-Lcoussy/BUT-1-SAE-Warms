@@ -218,6 +218,17 @@ void GameWidget::updateGame() {
     } else if (rightDummyPressed) {
         dummy.moveRight(terrain);
     }
+
+    trajectoryViseur1.setP1(player.getItsCenter());
+    trajectoryViseur1.setP2(QPointF(mouseX, mouseY));
+    trajectoryViseur1.setLength(player.WIDTH*1.5);
+    viseurPlayer1.setRect(trajectoryViseur1.p2().x()-2, trajectoryViseur1.p2().y()-2, 4, 4);
+
+    trajectoryViseur2.setP1(dummy.getItsCenter());
+    trajectoryViseur2.setP2(QPointF(rightJoystickX, rightJoystickY) += trajectoryViseur2.p1());
+    trajectoryViseur2.setLength(dummy.WIDTH*1.5);
+    viseurPlayer2.setRect(trajectoryViseur2.p2().x()-2, trajectoryViseur2.p2().y()-2, 4, 4);
+
     if (ePressed) {
         int tempX = mouseX, tempY = mouseY;
 

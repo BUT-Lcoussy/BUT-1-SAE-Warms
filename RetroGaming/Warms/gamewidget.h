@@ -47,6 +47,12 @@ private:
     bool onGround;
     click clicked;
 
+    QRect viseurPlayer1;
+    QRect viseurPlayer2;
+
+    QLineF trajectoryViseur1;
+    QLineF trajectoryViseur2;
+
     int mouseX, mouseY;
 
     std::vector<QRect> listGrapplingHook;
