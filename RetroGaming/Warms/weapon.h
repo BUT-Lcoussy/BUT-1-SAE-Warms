@@ -1,8 +1,8 @@
 #ifndef WEAPON_H
 #define WEAPON_H
 
-#include "player.h"
 #include "terrain.h"
+#include "player.h"
 #include <QElapsedTimer>
 #include <QPainter>
 #include <QVector>

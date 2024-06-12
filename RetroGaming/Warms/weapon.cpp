@@ -3,11 +3,7 @@
 #include <QVector2D>
 #include <QDebug>
 
-
-Weapon::Weapon() {
-    // Constructeur de Weapon
-}
-
+Weapon::Weapon() {}
 
 void Weapon::updateBullets(Terrain &terrain, Player &player, Player &dummy) {
     for (Bullet &bullet : bullets) {

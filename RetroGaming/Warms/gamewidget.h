@@ -9,12 +9,15 @@
 #include <QMouseEvent>
 #include <QPixmap>
 #include "player.h"
+#include "powers.h"
 #include "terrain.h"
 #include "weapon.h"
 #include "pickaxe.h"
 #include "revolver.h"
 #include "ui.h"
-#include "gamepadhandler.h"
+#include "water.h"
+#include "rifle.h"
+#include "rocket.h"
 
 enum click {LEFT, RIGHT};
 
@@ -27,6 +30,7 @@ public:
 
     void victory(Player winner);
     void changeWeapon();
+    void setPlayerNames(const QString &player1Name, const QString &player2Name);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
@@ -59,33 +63,44 @@ private:
     double L2, R2;
     int mouseX, mouseY;
 
-    GamepadHandler *gamepadHandler;
 
     QPixmap foregroundImage;
     QPixmap backgroundImage;
+
     QPixmap pickaxeImage1;
     QPixmap pickaxeImage2;
     QPixmap revolverImage1;
     QPixmap revolverImage2;
+    QPixmap rifleImage1;
+    QPixmap rifleImage2;
+    QPixmap rocketImage1;
+    QPixmap rocketImage2;
 
     Player player;
     Player dummy;
     Terrain terrain;
 
+    Water *water;
+    Powers *powers;
+
     Weapon *player1CurrentWeapon;
     Pickaxe player1Pickaxe;
     Revolver player1Revolver;
+    Rifle player1Rifle;
+    Rocket player1Rocket;
 
     Weapon *player2CurrentWeapon;
     Pickaxe player2Pickaxe;
     Revolver player2Revolver;
+    Rifle player2Rifle;
+    Rocket player2Rocket;
 
     QElapsedTimer mineCooldownTimer;
 
     UI *ui;
 
-    static const int WIDTH = 1500;
-    static const int HEIGHT = 800;
+    int WIDTH;
+    int HEIGHT;
     static const int TILE_SIZE = 10;
     static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
 
@@ -106,7 +121,6 @@ private slots:
     void onButtonR1Changed(bool pressed);
     void onButtonL2Changed(double value);
     void onButtonR2Changed(double value);
-
 };
 
 #endif // GAMEWIDGET_H

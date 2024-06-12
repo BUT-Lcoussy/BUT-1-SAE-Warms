@@ -227,7 +227,7 @@ void Player::die(Player &ennemi) {
 //     this->itsLife = 100;
 // }
 
-void Player::respawn(Player &ennemi, Terrain &terrain) {
+void Player::respawn(Player &ennemi, Terrain &terrain, Water &water) {
     int width = terrain.getWidth();
     int height = terrain.getHeight();
 
@@ -259,9 +259,25 @@ void Player::respawn(Player &ennemi, Terrain &terrain) {
         yMax = height - Player::HEIGHT;
     }
 
-    // Générer les coordonnées de réapparition dans les limites valides
-    int newX = QRandomGenerator::global()->bounded(xMin, xMax);
-    int newY = QRandomGenerator::global()->bounded(yMin, yMax);
+    bool validPosition = false;
+    int newX, newY;
+    int attempts = 0;
+
+    while (!validPosition && attempts < 100) {
+        newX = QRandomGenerator::global()->bounded(xMin, xMax);
+        newY = QRandomGenerator::global()->bounded(yMin, yMax);
+
+        if (!water.isPlayerInWater(newX, newY, Player::WIDTH, Player::HEIGHT)) {
+            validPosition = true;
+        }
+
+        attempts++;
+    }
+
+    if (!validPosition) {
+        newX = QRandomGenerator::global()->bounded(Player::WIDTH, width - Player::WIDTH);
+        newY = 0;
+    }
 
     QPoint newSpawnCoord(newX, newY);
 
