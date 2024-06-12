@@ -9,6 +9,7 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    counter.cpp \
     game.cpp \
     gamewidget.cpp \
     main.cpp \
@@ -27,6 +28,7 @@ SOURCES += \
     weapon.cpp
 
 HEADERS += \
+    counter.h \
     game.h \
     gamewidget.h \
     gui.h \

@@ -6,6 +6,7 @@
 #include <future>
 #include <qscreen.h>
 
+
 #include <QApplication>
 
 GameWidget::GameWidget(QWidget *parent)
@@ -86,6 +87,8 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     painter.drawPixmap(0, 0, width(), height(), backgroundImage);
 
     terrain.draw(painter);
+    counter.draw(painter); // Dessiner le compteur de FPS
+
 
     if (!player.isActuallyDead) {
         player.draw(painter);
@@ -207,12 +210,12 @@ void GameWidget::updateGame() {
         this->victory(dummy);
     }
     ui->updatePlayerInfo(player, dummy);
+    counter.update(); // Mettre à jour le compteur de FPS
+
 }
 
 
-void GameWidget::victory(Player winner) {
-    // Logique de victoire
-}
+
 void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = true; break;

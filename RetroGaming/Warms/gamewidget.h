@@ -18,6 +18,8 @@
 #include "water.h"
 #include "rifle.h"
 #include "rocket.h"
+#include "counter.h"
+
 
 enum click {LEFT, RIGHT};
 
@@ -51,6 +53,8 @@ private:
     bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed;
     bool onGround;
     click clicked;
+    Counter counter;
+
 
     int mouseX, mouseY;
 
