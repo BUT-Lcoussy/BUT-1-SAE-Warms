@@ -3,16 +3,17 @@
 #include <QImage>
 #include <cmath>
 #include <QRandomGenerator>
+#include <iostream>
 
 
 Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& imageRight, int life)
-    : x(startX), y(startY), verticalSpeed(0), onGround(false),
-    facingRight(true), playerImageLeft(imageLeft), playerImageRight(imageRight), itsLife(life) {
+    : itsLife(life), itsLives(3), x(startX), y(startY),
+    verticalSpeed(0), onGround(false), facingRight(true), playerImageLeft(imageLeft), playerImageRight(imageRight){
     if (playerImageLeft.isNull() || playerImageRight.isNull()) {
         playerImageLeft = QPixmap(":/images/images/player_left.png");
         playerImageRight = QPixmap(":/images/images/player_right.png");
         if (playerImageLeft.isNull() || playerImageRight.isNull()) {
-            qDebug() << "Failed to load player images";
+            std::cout << "Failed to load player images" << std::endl;
         }
     }
 }
@@ -20,7 +21,7 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
 // --------------------------------------- déplacement --------------------------------------- //
 
 void Player::moveLeft(Terrain &terrain) {
-    int newX = x - this->itsHorizontalSpeed;
+    int newX = x - 4;
     facingRight = false;
     if (newX >= 0 && !checkTerrainCollision(newX, y, terrain)) {
         x = newX;
@@ -28,7 +29,7 @@ void Player::moveLeft(Terrain &terrain) {
 }
 
 void Player::moveRight(Terrain &terrain) {
-    int newX = x + this->itsHorizontalSpeed;
+    int newX = x + 4;
     facingRight = true;
     if (newX + WIDTH <= terrain.getWidth() && !checkTerrainCollision(newX, y, terrain)) {
         x = newX;
@@ -121,25 +122,23 @@ void Player::setVerticalSpeed(int speed) {
     verticalSpeed = speed;
 }
 
-int Player::getItsLife() {
+int Player::getItsLife() const {
     return this->itsLife;
 }
 
-int Player::getItsKills() {
+int Player::getItsKills() const {
     return this->itsKills;
 }
 
-int Player::getItsDeath() {
+int Player::getItsDeath()  const {
     return this->itsDeath;
 }
 
-bool Player::getItsVictory() {
+bool Player::getItsVictory() const {
     return this->itsVictory;
 }
 
-double Player::getItsHorizontalSpeed() {
-    return this->itsHorizontalSpeed;
-}
+
 
 void Player::setItsLife(int life) {
     this->itsLife = life;
@@ -161,41 +160,49 @@ void Player::setItsHorizontalSpeed(double newSpeed) {
     this->itsHorizontalSpeed = newSpeed;
 }
 
+int Player::getItsLives() const {
+    return itsLives;
+}
+
+void Player::setItsLives(int lives) {
+    itsLives = lives;
+}
+
+QPointF Player::getItsCenter() {
+    return QPointF(this->x+(this->WIDTH/2), this->y+(this->HEIGHT/2));
+}
+
+
+int Player::getItsWeaponIndex() const {
+    return this->weaponIndex;
+}
+
+void Player::setItsWeapondIndex(int weaponIndex) {
+    this->weaponIndex = weaponIndex;
+}
 
 void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {
     this->isActuallyDead = this->isDead(damage);
     if (this->isActuallyDead) {
-        qDebug() << this->isDead(damage);
+        std::cout << this->isDead(damage) << std::endl;
         this->die(ennemi);
     } else {
         this->setItsLife(this->getItsLife() - damage);
-        qDebug() << this->getItsLife();
+        std::cout << this->getItsLife() << std::endl;
     }
 }
 
 bool Player::isDead(int damage) {
     return (this->itsLife - damage) <= 0;
 }
-
 void Player::die(Player &ennemi) {
-    if (this->itsDeath < 3) {
+    if (this->itsLives > 0) {
+        this->itsLives--;
         this->itsDeath++;
         ennemi.itsKills++;
-        //        terrain.clearAreaForPlayer(this->getX(), this->getY());
-        // switch (this->facingRight) {
-        // case true:
-        //     terrain.getItsPixmap().swap(this->playerImageRight);
-        //     terrain.update();
-        //     //this->erase(painter, terrain, ennemi);
-        //     break;
-        // case false:
-        //     terrain.getItsPixmap().swap(this->playerImageLeft);
-        //     terrain.update();
-        //     //this->erase(painter, terrain, ennemi);
-        //     break;
-        // }
+        this->isActuallyDead = true;
     }
-    if (this->itsDeath == 3) {
+    if (this->itsLives == 0) {
         ennemi.itsVictory = true;
     }
 }
@@ -220,7 +227,7 @@ void Player::die(Player &ennemi) {
 //     this->itsLife = 100;
 // }
 
-void Player::respawn(Player &ennemi, Terrain &terrain) {
+void Player::respawn(Player &ennemi, Terrain &terrain, Water &water) {
     int width = terrain.getWidth();
     int height = terrain.getHeight();
 
@@ -252,9 +259,25 @@ void Player::respawn(Player &ennemi, Terrain &terrain) {
         yMax = height - Player::HEIGHT;
     }
 
-    // Générer les coordonnées de réapparition dans les limites valides
-    int newX = QRandomGenerator::global()->bounded(xMin, xMax);
-    int newY = QRandomGenerator::global()->bounded(yMin, yMax);
+    bool validPosition = false;
+    int newX, newY;
+    int attempts = 0;
+
+    while (!validPosition && attempts < 100) {
+        newX = QRandomGenerator::global()->bounded(xMin, xMax);
+        newY = QRandomGenerator::global()->bounded(yMin, yMax);
+
+        if (!water.isPlayerInWater(newX, newY, Player::WIDTH, Player::HEIGHT)) {
+            validPosition = true;
+        }
+
+        attempts++;
+    }
+
+    if (!validPosition) {
+        newX = QRandomGenerator::global()->bounded(Player::WIDTH, width - Player::WIDTH);
+        newY = 0;
+    }
 
     QPoint newSpawnCoord(newX, newY);
 
@@ -262,3 +285,4 @@ void Player::respawn(Player &ennemi, Terrain &terrain) {
     this->setPosition(newSpawnCoord.x(), newSpawnCoord.y());
     this->itsLife = 100;
 }
+

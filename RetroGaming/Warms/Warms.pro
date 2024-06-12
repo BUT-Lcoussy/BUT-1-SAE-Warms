@@ -1,4 +1,4 @@
-QT       += core gui
+QT       += core gui gamepad
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -11,26 +11,38 @@ CONFIG += c++17
 SOURCES += \
     game.cpp \
     gamewidget.cpp \
+    gamepadhandler.cpp \
     main.cpp \
     gui.cpp \
     menu.cpp \
     pickaxe.cpp \
     player.cpp \
+    powers.cpp \
     revolver.cpp \
+    rifle.cpp \
+    rocket.cpp \
+    salon.cpp \
     terrain.cpp \
     ui.cpp \
+    water.cpp \
     weapon.cpp
 
 HEADERS += \
     game.h \
     gamewidget.h \
+    gamepadhandler.h \
     gui.h \
     menu.h \
     pickaxe.h \
     player.h \
+    powers.h \
     revolver.h \
+    rifle.h \
+    rocket.h \
+    salon.h \
     terrain.h \
     ui.h \
+    water.h \
     weapon.h
 
 # Default rules for deployment.

@@ -6,6 +6,7 @@
 #include <QVector>
 #include <QKeyEvent>
 #include "terrain.h"
+#include "water.h"
 
 class Player {
 public:
@@ -23,7 +24,7 @@ public:
     bool isDead(int damage);
     void takingDamage(int damage, Player &ennemi, Terrain &terrain);
     void die(Player &ennemi);
-    void respawn(Player &ennemi, Terrain &terrain);
+    void respawn(Player &ennemi, Terrain &terrain, Water &water);
 
     int getX() const;
     int getY() const;
@@ -32,28 +33,33 @@ public:
     int getVerticalSpeed() const;
     void setVerticalSpeed(int speed);
 
-    int getItsLife();
-    int getItsKills();
-    int getItsDeath();
-    bool getItsVictory();
-    double getItsHorizontalSpeed();
+    int getItsLife() const;
+    int getItsKills() const;
+    int getItsDeath() const;
+    int getItsLives() const;
+    bool getItsVictory() const;
     bool isFacingRight() const;
+    QPointF getItsCenter();
+    int getItsWeaponIndex() const;
 
-
-    void setItsLife(int damage);
+    void setItsLife(int life);
     void setItsKills(int nbKills);
     void setItsDeath(int nbDeath);
+    void setItsLives(int nbLives);
     void setItsVictory(bool victory);
     void setItsHorizontalSpeed(double newSpeed);
+    void setItsWeapondIndex(int weaponIndex);
 
     static const int WIDTH = 30;
     static const int HEIGHT = 30;
     bool isActuallyDead = false;
 
 private:
-    int itsLife, itsKills, itsDeath;
+    int weaponIndex = 1;
+
+    int itsLife, itsKills, itsDeath, itsLives;
     int x, y;
-    double itsHorizontalSpeed = 3.5;
+    double itsHorizontalSpeed = 10;
     int verticalSpeed;
     bool itsVictory = false;
     bool onGround;
@@ -63,7 +69,7 @@ private:
 
     static const int TILE_SIZE = 10;
     static const int GRAVITY = 1;
-    static const int JUMP_STRENGTH = 10;
+    static const int JUMP_STRENGTH = 15;
 };
 
 #endif // PLAYER_H

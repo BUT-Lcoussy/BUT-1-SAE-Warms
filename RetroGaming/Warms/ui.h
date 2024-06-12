@@ -1,11 +1,31 @@
 #ifndef UI_H
 #define UI_H
 
+#include <QWidget>
+#include <QLabel>
+#include <QProgressBar>
+#include <QVBoxLayout>
+#include "player.h"
 
-class UI
-{
+class UI : public QWidget {
+    Q_OBJECT
+
 public:
-    UI();
+    explicit UI(QWidget *parent = nullptr);
+
+    void updatePlayerInfo(const Player &player, const Player &dummy);
+    void setPlayerNames(const QString &player1Name, const QString &player2Name);
+
+private:
+    QLabel *playerLifeLabel;
+    QProgressBar *playerHealthBar;
+    QLabel *playerLivesLabel;
+    QVBoxLayout *playerLayout;
+
+    QLabel *dummyLifeLabel;
+    QProgressBar *dummyHealthBar;
+    QLabel *dummyLivesLabel;
+    QVBoxLayout *dummyLayout;
 };
 
 #endif // UI_H
