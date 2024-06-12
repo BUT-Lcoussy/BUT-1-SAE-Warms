@@ -39,7 +39,8 @@ public:
     int getItsLives() const;
     bool getItsVictory() const;
     bool isFacingRight() const;
-
+    QPointF getItsCenter();
+    int getItsWeaponIndex() const;
 
     void setItsLife(int life);
     void setItsKills(int nbKills);
@@ -47,12 +48,15 @@ public:
     void setItsLives(int nbLives);
     void setItsVictory(bool victory);
     void setItsHorizontalSpeed(double newSpeed);
+    void setItsWeapondIndex(int weaponIndex);
 
     static const int WIDTH = 30;
     static const int HEIGHT = 30;
     bool isActuallyDead = false;
 
 private:
+    int weaponIndex = 1;
+
     int itsLife, itsKills, itsDeath, itsLives;
     int x, y;
     double itsHorizontalSpeed = 10;

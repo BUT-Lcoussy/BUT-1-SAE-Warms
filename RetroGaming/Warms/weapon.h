@@ -9,10 +9,11 @@
 
 class Weapon {
 public:
+    Weapon();
     virtual ~Weapon() = default;
 
-    virtual void useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) = 0;
-    virtual void useRightClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) = 0;
+    virtual void useLeftClick(Terrain &terrain, qreal viseurX, qreal viseurY, Player &shooter, Player &target) = 0;
+    virtual void useRightClick(Terrain &terrain, qreal viseurX, qreal viseurY, Player &shooter, Player &target) = 0;
     void updateBullets(Terrain &terrain, Player &player, Player &dummy);
     void drawBullets(QPainter &painter);
 

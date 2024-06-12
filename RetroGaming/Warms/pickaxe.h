@@ -10,8 +10,8 @@ class Pickaxe : public Weapon {
 public:
     Pickaxe();
 
-    void useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &player, Player &dummy) override;
-    void useRightClick(Terrain &terrain, int mouseX, int mouseY, Player &player, Player &dummy) override;
+    void useLeftClick(Terrain &terrain, qreal viseurX, qreal viseurY, Player &player, Player &dummy) override;
+    void useRightClick(Terrain &terrain, qreal viseurX, qreal viseurY, Player &player, Player &dummy) override;
 
 private:
     QElapsedTimer mineCooldownTimer;
