@@ -69,13 +69,14 @@ void Player::applyGravity(int groundHeight, Terrain &terrain) {
 bool Player::checkTerrainCollision(int newX, int newY, Terrain &terrain) {
     for (int i = 0; i < WIDTH; ++i) {
         for (int j = 0; j < HEIGHT; ++j) {
-            if (terrain.isTileSolid(newX + i, newY + j)) {
+            if (terrain.checkCollision(newX + i, newY + j)) {
                 return true;
             }
         }
     }
     return false;
 }
+
 
 void Player::setOnGround(bool onGround) {
     this->onGround = onGround;

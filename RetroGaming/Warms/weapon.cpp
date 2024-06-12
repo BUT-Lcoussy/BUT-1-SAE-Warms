@@ -2,17 +2,16 @@
 #include <cmath>
 #include <QVector2D>
 #include <QDebug>
-
 void Weapon::updateBullets(Terrain &terrain, Player &player, Player &dummy) {
     for (Bullet &bullet : bullets) {
         if (bullet.active) {
             bullet.x += bullet.dx;
             bullet.y += bullet.dy;
 
-            if (terrain.isTileSolid(bullet.x, bullet.y)) {
+            if (terrain.checkCollision(bullet.x, bullet.y)) {
                 terrain.mineTiles(bullet.x, bullet.y, 2);
                 bullet.active = false;
-                qDebug() << "Bullet hit terrain at:" << bullet.x << bullet.y;
+                qDebug() << "Bullet hit terrain or rock at:" << bullet.x << bullet.y;
             }
 
             if (bullet.active && bullet.shooter != &player && checkCollisionWithPlayer(bullet, player)) {
@@ -31,6 +30,7 @@ void Weapon::updateBullets(Terrain &terrain, Player &player, Player &dummy) {
 
     bullets.erase(std::remove_if(bullets.begin(), bullets.end(), [](const Bullet &b) { return !b.active; }), bullets.end());
 }
+
 
 bool Weapon::checkCollisionWithPlayer(Bullet &bullet, Player &player) {
     int playerX = player.getX();

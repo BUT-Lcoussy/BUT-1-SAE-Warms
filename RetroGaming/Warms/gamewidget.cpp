@@ -35,6 +35,7 @@ GameWidget::GameWidget(QWidget *parent)
     powers(new Powers(0, 0)),
     ui(new UI(this))
 {
+
     // Get screen size
     QScreen *screen = QGuiApplication::primaryScreen();
     QSize screenSize = screen->size();
@@ -61,7 +62,7 @@ GameWidget::GameWidget(QWidget *parent)
     setFocusPolicy(Qt::StrongFocus);
     setFocus();
 
-    terrain.initialize();
+    terrain.initialize(); // Initialize the terrain (and generate rocks)
     terrain.clearAreaForPlayer(player.getX(), player.getY());
     terrain.clearAreaForPlayer(dummy.getX(), dummy.getY());
 

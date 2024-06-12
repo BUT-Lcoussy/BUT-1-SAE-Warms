@@ -15,6 +15,34 @@ void Terrain::initialize() {
             terrainPainter.fillRect(x, y, TILE_SIZE, TILE_SIZE, randomColor());
         }
     }
+    generateRocks(20); // Generate 20 rocks for example
+}
+
+void Terrain::generateRocks(int numberOfRocks) {
+    for (int i = 0; i < numberOfRocks; ++i) {
+        int rockWidth = QRandomGenerator::global()->bounded(2, 5) * TILE_SIZE;
+        int rockHeight = QRandomGenerator::global()->bounded(2, 5) * TILE_SIZE;
+        int rockX = QRandomGenerator::global()->bounded(0, width / TILE_SIZE) * TILE_SIZE;
+        int rockY = QRandomGenerator::global()->bounded(0, height / TILE_SIZE) * TILE_SIZE;
+
+        for (int y = rockY; y < rockY + rockHeight; y += TILE_SIZE) {
+            for (int x = rockX; x < rockX + rockWidth; x += TILE_SIZE) {
+                RockTile rockTile;
+                rockTile.rect = QRect(x, y, TILE_SIZE, TILE_SIZE);
+                rockTile.color = randomGrayColor();
+                rocks.append(rockTile);
+            }
+        }
+    }
+}
+
+void Terrain::drawRocks(QPainter &painter) {
+    painter.setPen(Qt::NoPen); // Enlever les contours
+
+    for (const RockTile &rockTile : rocks) {
+        painter.setBrush(rockTile.color);
+        painter.drawRect(rockTile.rect);
+    }
 }
 
 void Terrain::clearAreaForPlayer(int playerX, int playerY) {
@@ -36,6 +64,7 @@ void Terrain::clearAreaForPlayer(int playerX, int playerY) {
 
 void Terrain::draw(QPainter &painter) {
     painter.drawPixmap(0, 0, terrainPixmap);
+    drawRocks(painter); // Draw the rocks
 }
 
 void Terrain::drawForeground(QPainter &painter, const QPixmap &foregroundImage) {
@@ -53,6 +82,11 @@ QColor Terrain::randomColor() {
     int blue = baseBlue + variation;
 
     return QColor(red, green, blue);
+}
+
+QColor Terrain::randomGrayColor() {
+    int grayValue = QRandomGenerator::global()->bounded(120, 150);
+    return QColor(grayValue, grayValue, grayValue);
 }
 
 void Terrain::mineTiles(int centerX, int centerY, int radius) {
@@ -78,7 +112,7 @@ void Terrain::placeTiles(int centerX, int centerY, int radius, int playerX, int 
     QImage terrainImage = terrainPixmap.toImage();
 
     for (int y = -radius; y <= radius; ++y) {
-        for (int x = -radius; x <= radius; ++x) {
+        for (int x = -radius; y <= radius; ++x) {
             if (x * x + y * y <= radius * radius) {
                 int tileX = (centerX / TILE_SIZE) + x;
                 int tileY = (centerY / TILE_SIZE) + y;
@@ -111,6 +145,15 @@ bool Terrain::isTileSolid(int x, int y) {
     return false;
 }
 
+bool Terrain::checkCollision(int x, int y) {
+    for (const RockTile &rockTile : rocks) {
+        if (rockTile.rect.contains(x, y)) {
+            return true;
+        }
+    }
+    return isTileSolid(x, y);
+}
+
 int Terrain::getWidth() const {
     return width;
 }
@@ -122,4 +165,3 @@ int Terrain::getHeight() const {
 QPixmap Terrain::getItsPixmap() {
     return this->terrainPixmap;
 }
-
