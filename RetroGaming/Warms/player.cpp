@@ -168,6 +168,19 @@ void Player::setItsLives(int lives) {
     itsLives = lives;
 }
 
+QPointF Player::getItsCenter() {
+    return QPointF(this->x+(this->WIDTH/2), this->y+(this->HEIGHT/2));
+}
+
+
+int Player::getItsWeaponIndex() const {
+    return this->weaponIndex;
+}
+
+void Player::setItsWeapondIndex(int weaponIndex) {
+    this->weaponIndex = weaponIndex;
+}
+
 void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {
     this->isActuallyDead = this->isDead(damage);
     if (this->isActuallyDead) {
@@ -256,3 +269,4 @@ void Player::respawn(Player &ennemi, Terrain &terrain) {
     this->setPosition(newSpawnCoord.x(), newSpawnCoord.y());
     this->itsLife = 100;
 }
+

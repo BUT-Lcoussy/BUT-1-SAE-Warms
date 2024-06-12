@@ -26,6 +26,7 @@ public:
     ~GameWidget();
 
     void victory(Player winner);
+    void changeWeapon();
 
 protected:
     void paintEvent(QPaintEvent *event) override;
@@ -40,7 +41,13 @@ protected:
 private:
     void updateGame();
     void checkCollisions();
-    void changeWeapon(int weaponIndex);
+    void changeWeapon(Player player);
+
+    QRect viseurPlayer1;
+    QRect viseurPlayer2;
+
+    QLineF trajectoryViseur1;
+    QLineF trajectoryViseur2;
 
     bool isPress;
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
@@ -48,24 +55,32 @@ private:
     bool onGround;
     click clicked;
 
+    double rightJoystickX, rightJoystickY;
+    double L2, R2;
     int mouseX, mouseY;
 
     GamepadHandler *gamepadHandler;
 
     QPixmap foregroundImage;
     QPixmap backgroundImage;
-    QPixmap pickaxeImage;
-    QPixmap revolverImage;
+    QPixmap pickaxeImage1;
+    QPixmap pickaxeImage2;
+    QPixmap revolverImage1;
+    QPixmap revolverImage2;
 
     Player player;
     Player dummy;
     Terrain terrain;
 
-    QElapsedTimer mineCooldownTimer;
+    Weapon *player1CurrentWeapon;
+    Pickaxe player1Pickaxe;
+    Revolver player1Revolver;
 
-    Weapon *currentWeapon;
-    Pickaxe pickaxe;
-    Revolver revolver;
+    Weapon *player2CurrentWeapon;
+    Pickaxe player2Pickaxe;
+    Revolver player2Revolver;
+
+    QElapsedTimer mineCooldownTimer;
 
     UI *ui;
 
@@ -78,10 +93,20 @@ private slots:
     void onButtonLeftChanged(bool pressed);
     void onButtonRightChanged(bool pressed);
     void onButtonUpChanged(bool pressed);
+    void onButtonDownChanged(bool pressed);
+    void onAxisLeftXChanged(double value);
+    void onAxisLeftYChanged(double value);
     void onAxisRightXChanged(double value);
     void onAxisRightYChanged(double value);
     void onButtonAChanged(bool pressed);
     void onButtonBChanged(bool pressed);
+    void onButtonXChanged(bool pressed);
+    void onButtonYChanged(bool pressed);
+    void onButtonL1Changed(bool pressed);
+    void onButtonR1Changed(bool pressed);
+    void onButtonL2Changed(double value);
+    void onButtonR2Changed(double value);
+
 };
 
 #endif // GAMEWIDGET_H
