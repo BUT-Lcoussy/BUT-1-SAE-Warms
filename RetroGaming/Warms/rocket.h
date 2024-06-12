@@ -12,8 +12,8 @@ class Rocket : public Weapon {
 public:
     Rocket();
 
-    void useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) override;
-    void useRightClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) override {}
+    void useLeftClick(Terrain &terrain, qreal viseurX, qreal viseurY, Player &shooter, Player &target) override;
+    void useRightClick(Terrain &terrain, qreal viseurX, qreal viseurY, Player &shooter, Player &target) override {}
     void updateBullets(Terrain &terrain, Player &player, Player &dummy);
     void drawBullets(QPainter &painter);
 

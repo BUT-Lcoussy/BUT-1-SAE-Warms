@@ -44,7 +44,7 @@ GameWidget::GameWidget(QWidget *parent)
     //       QPixmap(":/images/images/player_right.png"), 100),
     player1CurrentWeapon(&player1Pickaxe),
     player2CurrentWeapon(&player2Pickaxe),
-    gamepadHandler(new GamepadHandler(this))
+    gamepadHandler(new GamepadHandler(this)),
     terrain(0, 0),
     water(new Water(0, 0)),
     powers(new Powers(0, 0)),
@@ -218,6 +218,8 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     painter.drawPixmap(weapon2X, weapon2Y, weaponImage2);
     painter.drawRect(viseurPlayer1);
     painter.drawRect(viseurPlayer2);
+    painter.fillRect(viseurPlayer1, Qt::red);
+    painter.fillRect(viseurPlayer2, Qt::red);
 }
 
 void GameWidget::updateGame() {
@@ -234,9 +236,6 @@ void GameWidget::updateGame() {
         dummy.moveRight(terrain);
     }
 
-    player.applyGravity(HEIGHT, terrain);
-    dummy.applyGravity(HEIGHT, terrain);
-    
     trajectoryViseur1.setP1(player.getItsCenter());
     trajectoryViseur1.setP2(QPointF(mouseX, mouseY));
     trajectoryViseur1.setLength(player.WIDTH*1.5);
@@ -247,6 +246,9 @@ void GameWidget::updateGame() {
     trajectoryViseur2.setLength(dummy.WIDTH*1.5);
     viseurPlayer2.setRect(trajectoryViseur2.p2().x()-2, trajectoryViseur2.p2().y()-2, 4, 4);
 
+    player.applyGravity(HEIGHT, terrain);
+    dummy.applyGravity(HEIGHT, terrain);
+    
     if (this->L2 > 0.75) {
         player2CurrentWeapon->useLeftClick(this->terrain, this->trajectoryViseur2.p2().x(), this->trajectoryViseur2.p2().y(), dummy, player);
     }
@@ -300,10 +302,6 @@ void GameWidget::updateGame() {
     ui->updatePlayerInfo(player, dummy);
 }
 
-
-void GameWidget::victory(Player winner) {
-    // Logique de victoire
-}
 void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = true; break;
@@ -311,7 +309,7 @@ void GameWidget::keyPressEvent(QKeyEvent *event) {
     case Qt::Key_Z: upPressed = true; player.jump(); break;
     case Qt::Key_A:
         player.setItsWeapondIndex(player.getItsWeaponIndex()+1);
-        if (player.getItsWeaponIndex()> 2) {
+        if (player.getItsWeaponIndex()> 4) {
             player.setItsWeapondIndex(player.getItsWeaponIndex()-1);
         }
         changeWeapon();
@@ -415,7 +413,7 @@ void GameWidget::onButtonRightChanged(bool pressed) {}
 void GameWidget::onButtonUpChanged(bool pressed) {
     if (pressed) {
         dummy.setItsWeapondIndex(dummy.getItsWeaponIndex()+1);
-        if (dummy.getItsWeaponIndex() > 2) {
+        if (dummy.getItsWeaponIndex() > 4) {
             dummy.setItsWeapondIndex(dummy.getItsWeaponIndex()-1);
         }
         changeWeapon();

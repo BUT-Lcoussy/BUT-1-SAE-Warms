@@ -6,6 +6,7 @@
 #include <QElapsedTimer>
 #include <QPainter>
 #include <QVector>
+#include <QDebug>
 
 class Weapon {
 public:

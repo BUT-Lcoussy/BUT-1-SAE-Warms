@@ -7,12 +7,12 @@ Rifle::Rifle() {
     shootCooldownTimer.start();
 }
 
-void Rifle::useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) {
+void Rifle::useLeftClick(Terrain &terrain, qreal viseurX, qreal viseurY, Player &shooter, Player &target) {
     if (shootCooldownTimer.elapsed() >= bulletCooldown) {
         int shooterX = shooter.getX() + Player::WIDTH / 2;
         int shooterY = shooter.getY() + Player::HEIGHT / 2;
 
-        QVector2D direction(mouseX - shooterX, mouseY - shooterY);
+        QVector2D direction(viseurX - shooterX, viseurY - shooterY);
         direction.normalize();
         direction *= bulletSpeed;
 
@@ -21,6 +21,6 @@ void Rifle::useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shoot
         bullets.append(bullet);
 
         shootCooldownTimer.restart();
-        qDebug() << "Shooting bullet at:" << mouseX << mouseY;
+        qDebug() << "Shooting bullet at:" << viseurX << viseurY;
     }
 }

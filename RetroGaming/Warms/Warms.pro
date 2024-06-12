@@ -1,4 +1,4 @@
-QT       += core gui
+QT       += core gui gamepad
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -11,6 +11,7 @@ CONFIG += c++17
 SOURCES += \
     game.cpp \
     gamewidget.cpp \
+    gamepadhandler.cpp \
     main.cpp \
     gui.cpp \
     menu.cpp \
@@ -29,6 +30,7 @@ SOURCES += \
 HEADERS += \
     game.h \
     gamewidget.h \
+    gamepadhandler.h \
     gui.h \
     menu.h \
     pickaxe.h \

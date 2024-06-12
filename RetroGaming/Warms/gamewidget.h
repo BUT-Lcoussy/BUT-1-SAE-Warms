@@ -9,6 +9,7 @@
 #include <QMouseEvent>
 #include <QPixmap>
 #include "player.h"
+#include "gamepadhandler.h"
 #include "powers.h"
 #include "terrain.h"
 #include "weapon.h"
@@ -46,6 +47,8 @@ private:
     void updateGame();
     void checkCollisions();
     void changeWeapon(Player player);
+
+    GamepadHandler *gamepadHandler;
 
     QRect viseurPlayer1;
     QRect viseurPlayer2;
