@@ -18,6 +18,8 @@
 #include "water.h"
 #include "rifle.h"
 #include "rocket.h"
+#include "counter.h"
+
 
 enum click {LEFT, RIGHT};
 
@@ -29,6 +31,7 @@ public:
     ~GameWidget();
 
     void victory(Player winner);
+    void setPlayerNames(const QString &player1Name, const QString &player2Name);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
@@ -50,6 +53,8 @@ private:
     bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed;
     bool onGround;
     click clicked;
+    Counter counter;
+
 
     int mouseX, mouseY;
 

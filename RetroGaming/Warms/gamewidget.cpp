@@ -6,7 +6,9 @@
 #include <future>
 #include <qscreen.h>
 
+
 #include <QApplication>
+
 GameWidget::GameWidget(QWidget *parent)
     : QWidget(parent),
     leftPressed(false),
@@ -70,6 +72,14 @@ GameWidget::GameWidget(QWidget *parent)
     water->initialize();
     powers->initialize();
     startTimer(TIMER_INTERVAL);
+
+    // Set up UI layout
+    ui->setGeometry(0, 0, WIDTH, HEIGHT);
+    ui->raise();
+}
+
+void GameWidget::victory(Player winner) {
+    // Logique de victoire
 }
 
 void GameWidget::paintEvent(QPaintEvent *event) {
@@ -78,6 +88,8 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     painter.drawPixmap(0, 0, width(), height(), backgroundImage);
 
     terrain.draw(painter);
+    counter.draw(painter); // Dessiner le compteur de FPS
+
 
     if (!player.isActuallyDead) {
         player.draw(painter);
@@ -159,7 +171,9 @@ void GameWidget::updateGame() {
     player.applyGravity(HEIGHT, terrain);
     dummy.applyGravity(HEIGHT, terrain);
 
-    revolver.updateBullets(terrain, player, dummy); // Update bullets
+    revolver.updateBullets(terrain, player, dummy);
+    rifle.updateBullets(terrain, player, dummy);
+    rocket.updateBullets(terrain, player, dummy);// Update bullets
 
     water->update(); // Update water
     powers->update(); // Update powers
@@ -197,12 +211,12 @@ void GameWidget::updateGame() {
         this->victory(dummy);
     }
     ui->updatePlayerInfo(player, dummy);
+    counter.update(); // Mettre à jour le compteur de FPS
+
 }
 
 
-void GameWidget::victory(Player winner) {
-    // Logique de victoire
-}
+
 void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = true; break;
@@ -254,13 +268,7 @@ void GameWidget::mouseMoveEvent(QMouseEvent *event) {
     mouseX = event->x();
     mouseY = event->y();
 
-    //this->player.setItsHorizontalSpeed(5);
-
     if (isPress) {
-        // if (currentWeapon == &pickaxe) {
-        //     this->player.setItsHorizontalSpeed(2.5);
-        // }
-
         if (clicked == LEFT) {
             currentWeapon->useLeftClick(terrain, mouseX, mouseY, player, dummy);
         } else if (clicked == RIGHT) {
@@ -273,12 +281,10 @@ void GameWidget::mouseReleaseEvent(QMouseEvent *event) {
     isPress = false;
 }
 
-
 void GameWidget::timerEvent(QTimerEvent *event) {
     updateGame();
     update();
 }
-
 
 void GameWidget::changeWeapon(int weaponIndex) {
     switch (weaponIndex) {
@@ -299,6 +305,10 @@ void GameWidget::changeWeapon(int weaponIndex) {
         qDebug() << "Selected rocket";
         break;
     }
+}
+
+void GameWidget::setPlayerNames(const QString &player1Name, const QString &player2Name) {
+    ui->setPlayerNames(player1Name, player2Name);
 }
 
 GameWidget::~GameWidget() {

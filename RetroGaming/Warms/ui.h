@@ -14,6 +14,7 @@ public:
     explicit UI(QWidget *parent = nullptr);
 
     void updatePlayerInfo(const Player &player, const Player &dummy);
+    void setPlayerNames(const QString &player1Name, const QString &player2Name);
 
 private:
     QLabel *playerLifeLabel;
