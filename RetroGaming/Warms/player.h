@@ -48,8 +48,8 @@ public:
     void setItsVictory(bool victory);
     void setItsHorizontalSpeed(double newSpeed);
 
-    static const int WIDTH = 30;
-    static const int HEIGHT = 30;
+    static const int WIDTH = 27;
+    static const int HEIGHT = 27;
     bool isActuallyDead = false;
 
 private:

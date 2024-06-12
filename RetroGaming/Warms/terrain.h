@@ -6,6 +6,7 @@
 #include <QColor>
 #include <QVector>
 #include <QRect>
+#include <QSet>
 
 class Terrain {
 public:
@@ -18,7 +19,10 @@ public:
     void placeTiles(int centerX, int centerY, int radius, int playerX, int playerY, int playerWidth, int playerHeight, int enemyX, int enemyY);
     bool isTileSolid(int x, int y);
     bool checkCollision(int x, int y);
+    bool checkRockCollision(int x, int y);
     void generateRocks(int numberOfRocks);
+    void generateRockCluster(QPainter &rocksPainter, int startX, int startY, int clusterSize);
+
     void drawRocks(QPainter &painter);
 
     static const int TILE_SIZE = 10;
@@ -27,9 +31,18 @@ public:
     int getWidth() const;
     int getHeight() const;
 
+
 private:
     int width, height;
     QPixmap terrainPixmap;
+    QPixmap rocksPixmap; // Separate QPixmap for rocks
+
+    struct RockTile {
+        QRect rect;
+        QColor color;
+    };
+
+    QVector<RockTile> rocks; // Stores the positions and colors of rock tiles
 
     struct RockTile {
         QRect rect;

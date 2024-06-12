@@ -58,14 +58,13 @@ private:
 
     int mouseX, mouseY;
 
-
     QPixmap foregroundImage;
     QPixmap backgroundImage;
+    QPixmap backgroundPixmap; // Background cached pixmap
     QPixmap pickaxeImage;
     QPixmap revolverImage;
     QPixmap rifleImage;
     QPixmap rocketImage;
-
 
     Player player;
     Player dummy;
@@ -77,12 +76,10 @@ private:
     Water *water;
     Powers *powers;
 
-
     Pickaxe pickaxe;
     Revolver revolver;
     Rifle rifle;
     Rocket rocket;
-
 
     UI *ui;
 

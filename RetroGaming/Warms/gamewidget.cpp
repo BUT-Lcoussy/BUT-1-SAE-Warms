@@ -5,8 +5,6 @@
 #include <QDebug>
 #include <future>
 #include <qscreen.h>
-
-
 #include <QApplication>
 
 GameWidget::GameWidget(QWidget *parent)
@@ -35,7 +33,8 @@ GameWidget::GameWidget(QWidget *parent)
     currentWeapon(&pickaxe),
     water(new Water(0, 0)),
     powers(new Powers(0, 0)),
-    ui(new UI(this))
+    ui(new UI(this)),
+    backgroundPixmap(0, 0)
 {
 
     // Get screen size
@@ -58,6 +57,8 @@ GameWidget::GameWidget(QWidget *parent)
     }
     if (backgroundImage.isNull()) {
         qDebug() << "Failed to load background image";
+    } else {
+        backgroundPixmap = backgroundImage.scaled(WIDTH, HEIGHT);
     }
 
     setFixedSize(WIDTH, HEIGHT);
@@ -85,7 +86,7 @@ void GameWidget::victory(Player winner) {
 void GameWidget::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
 
-    painter.drawPixmap(0, 0, width(), height(), backgroundImage);
+    painter.drawPixmap(0, 0, backgroundPixmap);
 
     terrain.draw(painter);
     counter.draw(painter); // Dessiner le compteur de FPS
@@ -153,27 +154,33 @@ void GameWidget::paintEvent(QPaintEvent *event) {
 
     painter.drawPixmap(weaponX, weaponY, weaponImage);
 }
-
 void GameWidget::updateGame() {
+
+
     if (leftPressed) {
         player.moveLeft(terrain);
+
     }
     if (leftDummyPressed) {
         dummy.moveLeft(terrain);
+
     }
     if (rightPressed) {
         player.moveRight(terrain);
+
     }
     if (rightDummyPressed) {
         dummy.moveRight(terrain);
+
     }
 
-    player.applyGravity(HEIGHT, terrain);
-    dummy.applyGravity(HEIGHT, terrain);
+        player.applyGravity(HEIGHT, terrain);
+        dummy.applyGravity(HEIGHT, terrain);
+
 
     revolver.updateBullets(terrain, player, dummy);
     rifle.updateBullets(terrain, player, dummy);
-    rocket.updateBullets(terrain, player, dummy);// Update bullets
+    rocket.updateBullets(terrain, player, dummy); // Update bullets
 
     water->update(); // Update water
     powers->update(); // Update powers
@@ -214,7 +221,6 @@ void GameWidget::updateGame() {
     counter.update(); // Mettre à jour le compteur de FPS
 
 }
-
 
 
 void GameWidget::keyPressEvent(QKeyEvent *event) {

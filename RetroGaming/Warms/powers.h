@@ -47,7 +47,7 @@ private:
     QPixmap addShieldImage;
 
     static const int INITIAL_POWER_UPS = 2;
-    static const int SPAWN_INTERVAL = 300; // 30 seconds in milliseconds
+    static const int SPAWN_INTERVAL = 30000;
 };
 
 #endif // POWERS_H

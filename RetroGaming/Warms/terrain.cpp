@@ -3,72 +3,98 @@
 #include "terrain.h"
 
 Terrain::Terrain(int width, int height)
-    : width(width), height(height), terrainPixmap(width, height) {
+    : width(width), height(height), terrainPixmap(width, height), rocksPixmap(width, height) {
 }
 
 void Terrain::initialize() {
     terrainPixmap.fill(Qt::transparent);
-
     QPainter terrainPainter(&terrainPixmap);
     for (int y = 0; y < height; y += TILE_SIZE) {
         for (int x = 0; x < width; x += TILE_SIZE) {
             terrainPainter.fillRect(x, y, TILE_SIZE, TILE_SIZE, randomColor());
         }
     }
-    generateRocks(20); // Generate 20 rocks for example
+    generateRocks(15);
 }
 
 void Terrain::generateRocks(int numberOfRocks) {
+    rocksPixmap.fill(Qt::transparent);
+    QPainter rocksPainter(&rocksPixmap);
+
+    int player1StartX = width / 4;
+    int player1StartY = height / 2;
+    int player2StartX = 3 * width / 4;
+    int player2StartY = height / 2;
+
+
+    int safeZoneRadius = 100;
+
+
+    QRect player1SafeZone(player1StartX - safeZoneRadius, player1StartY - safeZoneRadius, safeZoneRadius * 2, safeZoneRadius * 2);
+    QRect player2SafeZone(player2StartX - safeZoneRadius, player2StartY - safeZoneRadius, safeZoneRadius * 2, safeZoneRadius * 2);
+
+
     for (int i = 0; i < numberOfRocks; ++i) {
-        int rockWidth = QRandomGenerator::global()->bounded(2, 5) * TILE_SIZE;
-        int rockHeight = QRandomGenerator::global()->bounded(2, 5) * TILE_SIZE;
+
+        int clusterSize = QRandomGenerator::global()->bounded(500, 1000);
+
+
         int rockX = QRandomGenerator::global()->bounded(0, width / TILE_SIZE) * TILE_SIZE;
         int rockY = QRandomGenerator::global()->bounded(0, height / TILE_SIZE) * TILE_SIZE;
 
-        for (int y = rockY; y < rockY + rockHeight; y += TILE_SIZE) {
-            for (int x = rockX; x < rockX + rockWidth; x += TILE_SIZE) {
-                RockTile rockTile;
-                rockTile.rect = QRect(x, y, TILE_SIZE, TILE_SIZE);
-                rockTile.color = randomGrayColor();
-                rocks.append(rockTile);
-            }
+
+        if (player1SafeZone.contains(rockX, rockY) || player2SafeZone.contains(rockX, rockY)) {
+            --i;
+            continue;
+        }
+
+
+        generateRockCluster(rocksPainter, rockX, rockY, clusterSize);
+    }
+}
+
+void Terrain::generateRockCluster(QPainter &rocksPainter, int startX, int startY, int clusterSize) {
+    QSet<QPoint> cluster;
+    cluster.insert(QPoint(startX, startY));
+
+
+    for (int i = 0; i < clusterSize; ++i) {
+        QPoint current = cluster.values().at(QRandomGenerator::global()->bounded(cluster.size()));
+        QPoint newPoint;
+
+        switch (QRandomGenerator::global()->bounded(4)) {
+        case 0: newPoint = QPoint(current.x() + TILE_SIZE, current.y()); break; // Right
+        case 1: newPoint = QPoint(current.x() - TILE_SIZE, current.y()); break; // Left
+        case 2: newPoint = QPoint(current.x(), current.y() + TILE_SIZE); break; // Down
+        case 3: newPoint = QPoint(current.x(), current.y() - TILE_SIZE); break; // Up
+        }
+
+
+        if (newPoint.x() >= 0 && newPoint.x() < width && newPoint.y() >= 0 && newPoint.y() < height) {
+            cluster.insert(newPoint);
         }
     }
-}
 
-void Terrain::drawRocks(QPainter &painter) {
-    painter.setPen(Qt::NoPen); // Enlever les contours
 
-    for (const RockTile &rockTile : rocks) {
-        painter.setBrush(rockTile.color);
-        painter.drawRect(rockTile.rect);
+    for (const QPoint &point : cluster) {
+        QRect rockRect(point.x(), point.y(), TILE_SIZE, TILE_SIZE);
+        RockTile rockTile;
+        rockTile.rect = rockRect;
+        rockTile.color = randomGrayColor();
+        rocks.append(rockTile);
+        rocksPainter.fillRect(rockRect, rockTile.color);
     }
 }
 
-void Terrain::clearAreaForPlayer(int playerX, int playerY) {
-    QPainter painter(&terrainPixmap);
-    painter.setCompositionMode(QPainter::CompositionMode_Clear);
 
-    int startX = playerX / TILE_SIZE;
-    int startY = playerY / TILE_SIZE;
-
-    for (int y = startY - 1; y <= startY + 3; ++y) {
-        for (int x = startX - 1; x <= startX + 3; ++x) {
-            if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE)
-            {
-                painter.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
-            }
-        }
-    }
-}
 
 void Terrain::draw(QPainter &painter) {
     painter.drawPixmap(0, 0, terrainPixmap);
-    drawRocks(painter); // Draw the rocks
+    painter.drawPixmap(0, 0, rocksPixmap); // Draw the rocks
 }
 
 void Terrain::drawForeground(QPainter &painter, const QPixmap &foregroundImage) {
-    // Méthode de dessin de premier plan
+    // Foreground drawing method
 }
 
 QColor Terrain::randomColor() {
@@ -93,13 +119,16 @@ void Terrain::mineTiles(int centerX, int centerY, int radius) {
     QPainter painter(&terrainPixmap);
     painter.setCompositionMode(QPainter::CompositionMode_Clear);
 
-    for (int y = -radius; y <= radius; ++y) {
-        for (int x = -radius; x <= radius; ++x) {
-            if (x * x + y * y <= radius * radius) {
-                int tileX = (centerX / TILE_SIZE) + x;
-                int tileY = (centerY / TILE_SIZE) + y;
-                if (tileX >= 0 && tileX < width / TILE_SIZE && tileY >= 0 && tileY < height / TILE_SIZE) {
-                    painter.fillRect(tileX * TILE_SIZE, tileY * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
+    int startX = centerX / TILE_SIZE - radius;
+    int startY = centerY / TILE_SIZE - radius;
+    int endX = centerX / TILE_SIZE + radius;
+    int endY = centerY / TILE_SIZE + radius;
+
+    for (int y = startY; y <= endY; ++y) {
+        for (int x = startX; x <= endX; ++x) {
+            if ((x - centerX / TILE_SIZE) * (x - centerX / TILE_SIZE) + (y - centerY / TILE_SIZE) * (y - centerY / TILE_SIZE) <= radius * radius) {
+                if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE) {
+                    painter.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
                 }
             }
         }
@@ -111,23 +140,23 @@ void Terrain::placeTiles(int centerX, int centerY, int radius, int playerX, int 
     painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
     QImage terrainImage = terrainPixmap.toImage();
 
-    for (int y = -radius; y <= radius; ++y) {
-        for (int x = -radius; y <= radius; ++x) {
-            if (x * x + y * y <= radius * radius) {
-                int tileX = (centerX / TILE_SIZE) + x;
-                int tileY = (centerY / TILE_SIZE) + y;
-                int tilePosX = tileX * TILE_SIZE;
-                int tilePosY = tileY * TILE_SIZE;
+    int startX = centerX / TILE_SIZE - radius;
+    int startY = centerY / TILE_SIZE - radius;
+    int endX = centerX / TILE_SIZE + radius;
+    int endY = centerY / TILE_SIZE + radius;
 
-                if (tileX >= 0 && tileX < width / TILE_SIZE && tileY >= 0 && tileY < height / TILE_SIZE) {
-                    if (terrainImage.pixelColor(tilePosX, tilePosY).alpha() == 0) {
-                        // Vérifiez si la tuile est à l'intérieur du joueur ou de l'ennemi
-                        if (!(tilePosX + TILE_SIZE > playerX && tilePosX < playerX + playerWidth &&
-                              tilePosY + TILE_SIZE > playerY && tilePosY < playerY + playerHeight) &&
-                            !(tilePosX + TILE_SIZE > enemyX && tilePosX < enemyX + playerWidth &&
-                              tilePosY + TILE_SIZE > enemyY && tilePosY < enemyY + playerHeight)) {
-                            painter.fillRect(tilePosX, tilePosY, TILE_SIZE, TILE_SIZE, randomColor());
-                        }
+    for (int y = startY; y <= endY; ++y) {
+        for (int x = startX; x <= endX; ++x) {
+            int tilePosX = x * TILE_SIZE;
+            int tilePosY = y * TILE_SIZE;
+
+            if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE) {
+                if (terrainImage.pixelColor(tilePosX, tilePosY).alpha() == 0) {
+                    if (!(tilePosX + TILE_SIZE > playerX && tilePosX < playerX + playerWidth &&
+                          tilePosY + TILE_SIZE > playerY && tilePosY < playerY + playerHeight) &&
+                        !(tilePosX + TILE_SIZE > enemyX && tilePosX < enemyX + playerWidth &&
+                          tilePosY + TILE_SIZE > enemyY && tilePosY < enemyY + playerHeight)) {
+                        painter.fillRect(tilePosX, tilePosY, TILE_SIZE, TILE_SIZE, randomColor());
                     }
                 }
             }
@@ -146,12 +175,16 @@ bool Terrain::isTileSolid(int x, int y) {
 }
 
 bool Terrain::checkCollision(int x, int y) {
+    return isTileSolid(x, y) || checkRockCollision(x, y);
+}
+
+bool Terrain::checkRockCollision(int x, int y) {
     for (const RockTile &rockTile : rocks) {
         if (rockTile.rect.contains(x, y)) {
             return true;
         }
     }
-    return isTileSolid(x, y);
+    return false;
 }
 
 int Terrain::getWidth() const {
@@ -164,4 +197,22 @@ int Terrain::getHeight() const {
 
 QPixmap Terrain::getItsPixmap() {
     return this->terrainPixmap;
+}
+
+void Terrain::clearAreaForPlayer(int playerX, int playerY) {
+    QPainter painter(&terrainPixmap);
+    painter.setCompositionMode(QPainter::CompositionMode_Clear);
+
+    int startX = playerX / TILE_SIZE - 1;
+    int startY = playerY / TILE_SIZE - 1;
+    int endX = playerX / TILE_SIZE + 3;
+    int endY = playerY / TILE_SIZE + 3;
+
+    for (int y = startY; y <= endY; ++y) {
+        for (int x = startX; x <= endX; ++x) {
+            if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE) {
+                painter.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
+            }
+        }
+    }
 }

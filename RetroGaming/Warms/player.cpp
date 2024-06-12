@@ -67,13 +67,19 @@ void Player::applyGravity(int groundHeight, Terrain &terrain) {
 }
 
 bool Player::checkTerrainCollision(int newX, int newY, Terrain &terrain) {
-    for (int i = 0; i < WIDTH; ++i) {
-        for (int j = 0; j < HEIGHT; ++j) {
-            if (terrain.checkCollision(newX + i, newY + j)) {
+    int left = newX / Terrain::TILE_SIZE;
+    int right = (newX + WIDTH - 1) / Terrain::TILE_SIZE; // Ajustement pour inclure le bord droit
+    int top = newY / Terrain::TILE_SIZE;
+    int bottom = (newY + HEIGHT - 1) / Terrain::TILE_SIZE; // Ajustement pour inclure le bord inférieur
+
+    for (int x = left; x <= right; ++x) {
+        for (int y = top; y <= bottom; ++y) {
+            if (terrain.checkCollision(x * Terrain::TILE_SIZE, y * Terrain::TILE_SIZE)) {
                 return true;
             }
         }
     }
+
     return false;
 }
 
@@ -214,7 +220,6 @@ void Player::die(Player &ennemi) {
 //     this->setPosition(newSpawnCoord.x(), newSpawnCoord.y());
 //     this->itsLife = 100;
 // }
-
 void Player::respawn(Player &ennemi, Terrain &terrain, Water &water) {
     int width = terrain.getWidth();
     int height = terrain.getHeight();
@@ -255,7 +260,7 @@ void Player::respawn(Player &ennemi, Terrain &terrain, Water &water) {
         newX = QRandomGenerator::global()->bounded(xMin, xMax);
         newY = QRandomGenerator::global()->bounded(yMin, yMax);
 
-        if (!water.isPlayerInWater(newX, newY, Player::WIDTH, Player::HEIGHT)) {
+        if (!terrain.checkCollision(newX, newY) && !water.isPlayerInWater(newX, newY, Player::WIDTH, Player::HEIGHT)) {
             validPosition = true;
         }
 
@@ -273,3 +278,5 @@ void Player::respawn(Player &ennemi, Terrain &terrain, Water &water) {
     this->setPosition(newSpawnCoord.x(), newSpawnCoord.y());
     this->itsLife = 100;
 }
+
+
