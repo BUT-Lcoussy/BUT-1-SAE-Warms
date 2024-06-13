@@ -26,28 +26,22 @@ void Terrain::generateRocks(int numberOfRocks) {
     int player2StartX = 3 * width / 4;
     int player2StartY = height / 2;
 
-
     int safeZoneRadius = 100;
-
 
     QRect player1SafeZone(player1StartX - safeZoneRadius, player1StartY - safeZoneRadius, safeZoneRadius * 2, safeZoneRadius * 2);
     QRect player2SafeZone(player2StartX - safeZoneRadius, player2StartY - safeZoneRadius, safeZoneRadius * 2, safeZoneRadius * 2);
-
 
     for (int i = 0; i < numberOfRocks; ++i) {
 
         int clusterSize = QRandomGenerator::global()->bounded(500, 1000);
 
-
         int rockX = QRandomGenerator::global()->bounded(0, width / TILE_SIZE) * TILE_SIZE;
         int rockY = QRandomGenerator::global()->bounded(0, height / TILE_SIZE) * TILE_SIZE;
-
 
         if (player1SafeZone.contains(rockX, rockY) || player2SafeZone.contains(rockX, rockY)) {
             --i;
             continue;
         }
-
 
         generateRockCluster(rocksPainter, rockX, rockY, clusterSize);
     }
@@ -59,11 +53,9 @@ inline uint qHash(const QPoint &key, uint seed = 0) {
 
 void Terrain::generateRockCluster(QPainter &rocksPainter, int startX, int startY, int clusterSize) {
     QSet<QPoint> cluster;
-    // QSet<QPoint>::iterator it;
     QPoint pos(startX, startY);
 
     cluster.insert(pos);
-
 
     for (int i = 0; i < clusterSize; ++i) {
         QPoint current = cluster.values().at(QRandomGenerator::global()->bounded(cluster.size()));
@@ -76,12 +68,10 @@ void Terrain::generateRockCluster(QPainter &rocksPainter, int startX, int startY
         case 3: newPoint = QPoint(current.x(), current.y() - TILE_SIZE); break; // Up
         }
 
-
         if (newPoint.x() >= 0 && newPoint.x() < width && newPoint.y() >= 0 && newPoint.y() < height) {
             cluster.insert(newPoint);
         }
     }
-
 
     for (const QPoint &point : cluster) {
         QRect rockRect(point.x(), point.y(), TILE_SIZE, TILE_SIZE);
@@ -93,11 +83,10 @@ void Terrain::generateRockCluster(QPainter &rocksPainter, int startX, int startY
     }
 }
 
-
-
 void Terrain::draw(QPainter &painter) {
     painter.drawPixmap(0, 0, terrainPixmap);
     painter.drawPixmap(0, 0, rocksPixmap); // Draw the rocks
+    drawDebris(painter); // Draw the debris
 }
 
 void Terrain::drawForeground(QPainter &painter, const QPixmap &foregroundImage) {
@@ -126,6 +115,8 @@ void Terrain::mineTiles(int centerX, int centerY, int radius) {
     QPainter painter(&terrainPixmap);
     painter.setCompositionMode(QPainter::CompositionMode_Clear);
 
+    QImage terrainImage = terrainPixmap.toImage();
+
     int startX = centerX / TILE_SIZE - radius;
     int startY = centerY / TILE_SIZE - radius;
     int endX = centerX / TILE_SIZE + radius;
@@ -135,7 +126,25 @@ void Terrain::mineTiles(int centerX, int centerY, int radius) {
         for (int x = startX; x <= endX; ++x) {
             if ((x - centerX / TILE_SIZE) * (x - centerX / TILE_SIZE) + (y - centerY / TILE_SIZE) * (y - centerY / TILE_SIZE) <= radius * radius) {
                 if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE) {
+                    QColor tileColor = terrainImage.pixelColor(x * TILE_SIZE, y * TILE_SIZE);
                     painter.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
+
+                    // Ajouter des débris
+                    if (tileColor.alpha() > 0) {
+                        Debris debris;
+                        debris.rect = QRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                        debris.velocity = QPointF(QRandomGenerator::global()->bounded(-5, 5), QRandomGenerator::global()->bounded(-5, 5));
+                        debris.timer.start();
+                        debris.color = tileColor;
+
+                        // S'assurer que les débris ne se trouvent pas à l'intérieur des rochers
+                        while (checkRockCollision(debris.rect.left(), debris.rect.top())) {
+                            debris.rect.moveLeft(debris.rect.left() + QRandomGenerator::global()->bounded(-5, 5));
+                            debris.rect.moveTop(debris.rect.top() + QRandomGenerator::global()->bounded(-5, 5));
+                        }
+
+                        debrisList.append(debris);
+                    }
                 }
             }
         }
@@ -172,7 +181,6 @@ void Terrain::placeTiles(int centerX, int centerY, int radius, int playerX, int 
         }
     }
 }
-
 
 bool Terrain::isTileSolid(int x, int y) {
     QImage terrainImage = terrainPixmap.toImage();
@@ -229,6 +237,37 @@ void Terrain::clearAreaForPlayer(int playerX, int playerY) {
             if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE) {
                 painter.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, Qt::transparent);
             }
+        }
+    }
+}
+
+void Terrain::updateDebris() {
+    for (Debris &debris : debrisList) {
+        if (debris.timer.elapsed() > 2000) {
+            continue; // Skip if the debris has lived for more than 2 seconds
+        }
+        if (!checkCollision(debris.rect.left() + debris.velocity.x(), debris.rect.top() + debris.velocity.y())) {
+            debris.rect.moveLeft(debris.rect.left() + debris.velocity.x());
+            debris.rect.moveTop(debris.rect.top() + debris.velocity.y());
+            debris.velocity.ry() += 0.5; // Gravity effect
+        } else {
+            // Si collision, on arrête le mouvement
+            debris.velocity = QPointF(0, 0);
+        }
+    }
+
+    // Remove debris that are out of bounds or have lived for more than 2 seconds
+    debrisList.erase(std::remove_if(debrisList.begin(), debrisList.end(), [this](const Debris &debris) {
+                         return debris.rect.top() > height || debris.timer.elapsed() > 2000;
+                     }), debrisList.end());
+}
+
+void Terrain::drawDebris(QPainter &painter) {
+    for (const Debris &debris : debrisList) {
+        if (debris.timer.elapsed() <= 2000) {
+            painter.setBrush(debris.color); // Use the color of the original tile
+            painter.setPen(Qt::NoPen); // No border
+            painter.drawRect(debris.rect);
         }
     }
 }
