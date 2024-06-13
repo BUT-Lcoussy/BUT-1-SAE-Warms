@@ -190,7 +190,7 @@ QRect* Player::getItsViseur() {
     return &itsViseur;
 }
 
-void Player::setItsViseur() {
+void Player::setItsViseur() {}
 
 int Player::getRocketAmmo() const {
     return rocketAmmo;

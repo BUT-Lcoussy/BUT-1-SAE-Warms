@@ -9,12 +9,12 @@ Rocket::Rocket() {
     shootCooldownTimer.start();
 }
 
-void Rocket::useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) {
+void Rocket::useLeftClick(Terrain &terrain, qreal viseurX, qreal viseurY, Player &shooter, Player &target) {
     if (shooter.getRocketAmmo() > 0 && shootCooldownTimer.elapsed() >= BULLET_COOLDOWN) {
         double shooterX = shooter.getX() + Player::WIDTH / 2;
         double shooterY = shooter.getY() + Player::HEIGHT / 2;
 
-        QVector2D direction(mouseX - shooterX, mouseY - shooterY);
+        QVector2D direction(viseurX - shooterX, viseurY - shooterY);
         direction.normalize();
         direction *= BULLET_SPEED;
 
@@ -25,7 +25,7 @@ void Rocket::useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shoo
         shooter.useRocket(); // Decrease rocket ammo by 1
 
         shootCooldownTimer.restart();
-        qDebug() << "Shooting bullet at:" << mouseX << mouseY;
+        qDebug() << "Shooting bullet at:" << viseurX << viseurY;
     }
 }
 
