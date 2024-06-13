@@ -1,6 +1,7 @@
 #include <QApplication>
 #include "menu.h"
 #include "gamewidget.h"
+#include "salon.h"
 
 int main(int argc, char *argv[])
 {
@@ -8,14 +9,20 @@ int main(int argc, char *argv[])
 
     Menu menu;
     GameWidget game;
-
+    Salon salon;
 
     QObject::connect(&menu, &Menu::playClicked, [&]() {
         menu.hide();
-        game.show();
+        salon.show();
     });
 
     QObject::connect(&menu, &Menu::exitClicked, &app, &QApplication::quit);
+
+    QObject::connect(&salon, &Salon::startGame, [&game, &salon](const QString &player1Name, const QString &player2Name) {
+        salon.hide();
+        game.setPlayerNames(player1Name, player2Name);
+        game.showFullScreen();
+    });
 
     menu.show();
 

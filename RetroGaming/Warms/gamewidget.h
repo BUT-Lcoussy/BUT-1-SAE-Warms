@@ -10,11 +10,17 @@
 #include <QPixmap>
 #include "grapplinghook.h"
 #include "player.h"
+#include "powers.h"
 #include "terrain.h"
 #include "weapon.h"
 #include "pickaxe.h"
 #include "revolver.h"
 #include "ui.h"
+#include "water.h"
+#include "rifle.h"
+#include "rocket.h"
+#include "counter.h"
+
 
 enum click {LEFT, RIGHT};
 
@@ -26,6 +32,7 @@ public:
     ~GameWidget();
 
     void victory(Player winner);
+    void setPlayerNames(const QString &player1Name, const QString &player2Name);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
@@ -47,14 +54,18 @@ private:
     bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed, eDummyPressed, eDummyReleased;
     bool onGround;
     click clicked;
+    Counter counter;
+
 
     int mouseX, mouseY;
-    bool toto;
 
     QPixmap foregroundImage;
     QPixmap backgroundImage;
+    QPixmap backgroundPixmap; // Background cached pixmap
     QPixmap pickaxeImage;
     QPixmap revolverImage;
+    QPixmap rifleImage;
+    QPixmap rocketImage;
 
     Player player;
     Player dummy;
@@ -63,15 +74,20 @@ private:
     QElapsedTimer mineCooldownTimer;
 
     Weapon *currentWeapon;
+    Water *water;
+    Powers *powers;
+
     Pickaxe pickaxe;
     Revolver revolver;
+    Rifle rifle;
+    Rocket rocket;
 
     GrapplingHook grapplingHook;
 
     UI *ui;
 
-    static const int WIDTH = 1500;
-    static const int HEIGHT = 800;
+    int WIDTH;
+    int HEIGHT;
     static const int TILE_SIZE = 10;
     static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
 };

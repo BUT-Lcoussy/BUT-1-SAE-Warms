@@ -4,6 +4,10 @@
 #include <QPixmap>
 #include <QPainter>
 #include <QColor>
+#include <QVector>
+#include <QRect>
+#include <QSet>
+#include <QPair>
 
 class Terrain {
 public:
@@ -17,21 +21,35 @@ public:
     bool isTileSolid(int x, int y);
     bool checkCollision(int x, int y);
     QRect getTile(int x, int y);
+    bool checkRockCollision(int x, int y);
+    void generateRocks(int numberOfRocks);
+    void generateRockCluster(QPainter &rocksPainter, int startX, int startY, int clusterSize);
 
-
+    void drawRocks(QPainter &painter);
 
     static const int TILE_SIZE = 10;
-
 
     QPixmap getItsPixmap();
     int getWidth() const;
     int getHeight() const;
 
+
 private:
     int width, height;
     QPixmap terrainPixmap;
+    QPixmap rocksPixmap; // Separate QPixmap for rocks
+
+    struct RockTile {
+        QRect rect;
+        QColor color;
+    };
+
+    QVector<RockTile> rocks; // Stores the positions and colors of rock tiles
+
+
 
     QColor randomColor();
+    QColor randomGrayColor();
 };
 
 #endif // TERRAIN_H
