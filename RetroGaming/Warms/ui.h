@@ -5,6 +5,7 @@
 #include <QLabel>
 #include <QProgressBar>
 #include <QVBoxLayout>
+#include <QHBoxLayout>
 #include "player.h"
 
 class UI : public QWidget {
@@ -19,13 +20,15 @@ public:
 private:
     QLabel *playerLifeLabel;
     QProgressBar *playerHealthBar;
+    QProgressBar *playerShieldBar;
     QLabel *playerLivesLabel;
-    QVBoxLayout *playerLayout;
+    QLabel *playerRocketLabel;
 
     QLabel *dummyLifeLabel;
     QProgressBar *dummyHealthBar;
+    QProgressBar *dummyShieldBar;
     QLabel *dummyLivesLabel;
-    QVBoxLayout *dummyLayout;
+    QLabel *dummyRocketLabel;
 };
 
 #endif // UI_H

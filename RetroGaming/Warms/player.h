@@ -34,26 +34,31 @@ public:
     void setVerticalSpeed(int speed);
 
     int getItsLife() const;
+    int getItsShield() const;
     int getItsKills() const;
     int getItsDeath() const;
     int getItsLives() const;
     bool getItsVictory() const;
     bool isFacingRight() const;
 
+    int getRocketAmmo() const;
+    void setRocketAmmo(int ammo);
+    void useRocket();
 
     void setItsLife(int life);
+    void setItsShield(int shield);
     void setItsKills(int nbKills);
     void setItsDeath(int nbDeath);
     void setItsLives(int nbLives);
     void setItsVictory(bool victory);
     void setItsHorizontalSpeed(double newSpeed);
 
-    static const int WIDTH = 27;
-    static const int HEIGHT = 27;
+    static const int WIDTH = 30;
+    static const int HEIGHT = 30;
     bool isActuallyDead = false;
 
 private:
-    int itsLife, itsKills, itsDeath, itsLives;
+    int itsLife, itsShield, itsKills, itsDeath, itsLives, rocketAmmo;
     int x, y;
     double itsHorizontalSpeed = 10;
     int verticalSpeed;
@@ -66,6 +71,7 @@ private:
     static const int TILE_SIZE = 10;
     static const int GRAVITY = 1;
     static const int JUMP_STRENGTH = 15;
+    static const int MAX_ROCKET_AMMO = 5;
 };
 
 #endif // PLAYER_H

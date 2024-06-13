@@ -8,7 +8,7 @@ Rocket::Rocket() {
 }
 
 void Rocket::useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) {
-    if (shootCooldownTimer.elapsed() >= BULLET_COOLDOWN) {
+    if (shooter.getRocketAmmo() > 0 && shootCooldownTimer.elapsed() >= BULLET_COOLDOWN) {
         int shooterX = shooter.getX() + Player::WIDTH / 2;
         int shooterY = shooter.getY() + Player::HEIGHT / 2;
 
@@ -20,11 +20,12 @@ void Rocket::useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shoo
         bullet.timer.start();
         bullets.append(bullet);
 
+        shooter.useRocket(); // Decrease rocket ammo by 1
+
         shootCooldownTimer.restart();
         qDebug() << "Shooting bullet at:" << mouseX << mouseY;
     }
 }
-
 
 void Rocket::updateBullets(Terrain &terrain, Player &player, Player &dummy) {
     for (Bullet &bullet : bullets) {
