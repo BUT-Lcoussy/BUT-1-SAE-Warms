@@ -238,7 +238,6 @@ void Player::die(Player &ennemi) {
         ennemi.itsVictory = true;
     }
 }
-
 void Player::respawn(Player &ennemi, Terrain &terrain, Water &water) {
     int width = terrain.getWidth();
     int height = terrain.getHeight();
@@ -279,7 +278,7 @@ void Player::respawn(Player &ennemi, Terrain &terrain, Water &water) {
         newX = QRandomGenerator::global()->bounded(xMin, xMax);
         newY = QRandomGenerator::global()->bounded(yMin, yMax);
 
-        if (!water.isPlayerInWater(newX, newY, Player::WIDTH, Player::HEIGHT)) {
+        if (!terrain.checkRockCollision(newX, newY) && !water.isPlayerInWater(newX, newY, Player::WIDTH, Player::HEIGHT)) {
             validPosition = true;
         }
 
@@ -299,3 +298,4 @@ void Player::respawn(Player &ennemi, Terrain &terrain, Water &water) {
     this->itsShield = 0;
     this->rocketAmmo = MAX_ROCKET_AMMO;
 }
+

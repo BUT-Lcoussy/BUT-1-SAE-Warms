@@ -211,6 +211,7 @@ bool Terrain::checkRockCollision(int x, int y) {
     return false;
 }
 
+
 int Terrain::getWidth() const {
     return width;
 }

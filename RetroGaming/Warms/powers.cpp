@@ -28,7 +28,6 @@ void Powers::draw(QPainter &painter) {
         painter.drawPixmap(powerUp.x, powerUp.y, powerUp.image);
     }
 }
-
 void Powers::spawnPowerUp() {
     const int MAX_ATTEMPTS = 100;
     int attempts = 0;
@@ -49,7 +48,7 @@ void Powers::spawnPowerUp() {
         }
 
         if (validPosition) {
-            if (x < 100 || x > width - 100 || y < 100 || y > height - 100) {
+            if (terrain->checkRockCollision(x, y) || x < 100 || x > width - 100 || y < 100 || y > height - 100) {
                 validPosition = false;
             }
         }
@@ -84,6 +83,7 @@ void Powers::spawnPowerUp() {
         terrain->mineTiles(x + image.width() / 2, y + image.height() / 2, 6);
     }
 }
+
 
 bool Powers::checkCollision(int playerX, int playerY, int playerWidth, int playerHeight, PowerUp &powerUp) {
     return !(playerX > powerUp.x + powerUp.image.width() ||
