@@ -7,6 +7,7 @@
 #include <QKeyEvent>
 #include <QRect>
 #include "terrain.h"
+#include "grapplinghook.h"
 #include <vector>
 
 class Player {
@@ -27,11 +28,6 @@ public:
     void die(Player &ennemi);
     void respawn(Player &ennemi, Terrain &terrain);
 
-    std::vector<QRect> createRect(Terrain &terrain, QRect originalRect);
-    std::vector<QRect> useGrapplingHook(Terrain &terrain, int xArrive, int yArrive);
-    std::vector<QRect> updateGrapplingHook(Terrain &terrain, QRect actualGrapplingHook);
-    void updatePositionGrapplingHook(Terrain &terrain);
-
     int getX() const;
     int getY() const;
     void setPosition(int x, int y);
@@ -46,6 +42,9 @@ public:
     bool getItsVictory() const;
     bool isFacingRight() const;
     bool getIsGrapplingHookUses() const;
+    QPointF getItsCenter() const;
+    QLineF* getTrajectoryViseur();
+    QRect* getItsViseur();
 
     void setItsLife(int life);
     void setItsKills(int nbKills);
@@ -54,15 +53,18 @@ public:
     void setItsVictory(bool victory);
     void setItsHorizontalSpeed(double newSpeed);
     void setIsGrapplingHookUses(bool use);
+    void setItsViseur();
 
     static const int WIDTH = 30;
     static const int HEIGHT = 30;
     bool isActuallyDead = false;
 
 private:
-    QLineF grapplingTrajectory;
+    QLineF trajectoryViseur;
+
+    QRect itsViseur;
+
     QPoint itsCenter;
-    bool isGrapplingHookUses = false;
     int itsLife, itsKills, itsDeath, itsLives;
     int x, y;
     double itsHorizontalSpeed = 10;

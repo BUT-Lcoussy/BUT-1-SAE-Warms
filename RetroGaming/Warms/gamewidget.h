@@ -8,6 +8,7 @@
 #include <QElapsedTimer>
 #include <QMouseEvent>
 #include <QPixmap>
+#include "grapplinghook.h"
 #include "player.h"
 #include "terrain.h"
 #include "weapon.h"
@@ -32,7 +33,7 @@ protected:
     void keyReleaseEvent(QKeyEvent *event) override;
     void timerEvent(QTimerEvent *event) override;
 
-    void mouseReleaseEvent(QMouseEvent * event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
 
@@ -42,20 +43,13 @@ private:
     void changeWeapon(int weaponIndex);
 
     bool isPress;
-    bool leftPressed, rightPressed, upPressed, downPressed, spacePressed, ePressed;
-    bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed, eDummyPressed;
+    bool leftPressed, rightPressed, upPressed, downPressed, spacePressed, ePressed, eReleased;
+    bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed, eDummyPressed, eDummyReleased;
     bool onGround;
     click clicked;
 
-    QRect viseurPlayer1;
-    QRect viseurPlayer2;
-
-    QLineF trajectoryViseur1;
-    QLineF trajectoryViseur2;
-
     int mouseX, mouseY;
-
-    std::vector<QRect> listGrapplingHook;
+    bool toto;
 
     QPixmap foregroundImage;
     QPixmap backgroundImage;
@@ -71,6 +65,8 @@ private:
     Weapon *currentWeapon;
     Pickaxe pickaxe;
     Revolver revolver;
+
+    GrapplingHook grapplingHook;
 
     UI *ui;
 

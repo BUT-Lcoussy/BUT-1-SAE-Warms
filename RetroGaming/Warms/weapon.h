@@ -8,8 +8,8 @@
 
 class Weapon {
 public:
-    virtual void useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &player, Player &dummy) = 0;
-    virtual void useRightClick(Terrain &terrain, int mouseX, int mouseY, Player &player, Player &dummy) = 0;
+    virtual void useLeftClick(Terrain &terrain, qreal viseurX, qreal viseurY, Player &player, Player &dummy) = 0;
+    virtual void useRightClick(Terrain &terrain, qreal viseurX, qreal viseurY, Player &player, Player &dummy) = 0;
 };
 
 #endif // WEAPON_H

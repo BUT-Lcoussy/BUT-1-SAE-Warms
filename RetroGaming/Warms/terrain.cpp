@@ -111,6 +111,13 @@ bool Terrain::isTileSolid(int x, int y) {
     return false;
 }
 
+QRect Terrain::getTile(int x, int y) {
+    int tileX = x / TILE_SIZE;
+    int tileY = y / TILE_SIZE;
+    return QRect(tileX*TILE_SIZE, tileY*TILE_SIZE, TILE_SIZE, TILE_SIZE);
+}
+
+
 int Terrain::getWidth() const {
     return width;
 }

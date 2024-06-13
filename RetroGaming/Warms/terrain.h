@@ -16,6 +16,7 @@ public:
     void placeTiles(int centerX, int centerY, int radius, int playerX, int playerY, int playerWidth, int playerHeight, int enemyX, int enemyY);
     bool isTileSolid(int x, int y);
     bool checkCollision(int x, int y);
+    QRect getTile(int x, int y);
 
 
 

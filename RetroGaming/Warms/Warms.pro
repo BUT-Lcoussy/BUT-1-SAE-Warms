@@ -11,6 +11,7 @@ CONFIG += c++17
 SOURCES += \
     game.cpp \
     gamewidget.cpp \
+    grapplinghook.cpp \
     main.cpp \
     gui.cpp \
     menu.cpp \
@@ -24,6 +25,7 @@ SOURCES += \
 HEADERS += \
     game.h \
     gamewidget.h \
+    grapplinghook.h \
     gui.h \
     menu.h \
     pickaxe.h \
