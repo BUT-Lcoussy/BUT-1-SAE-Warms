@@ -15,7 +15,6 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
             std::cout << "Failed to load player images" << std::endl;
         }
     }
-    this->itsCenter = QPoint(this->x+(30/2), this->y+(30/2));
 }
 
 // --------------------------------------- déplacement --------------------------------------- //
@@ -204,6 +203,14 @@ void Player::useRocket() {
     if (rocketAmmo > 0) {
         rocketAmmo--;
     }
+}
+
+int Player::getItsWeaponIndex() const {
+    return this->weaponIndex;
+}
+
+void Player::setItsWeapondIndex(int weaponIndex) {
+    this->weaponIndex = weaponIndex;
 }
 
 void Player::takingDamage(int damage, Player &ennemi, Terrain &terrain) {

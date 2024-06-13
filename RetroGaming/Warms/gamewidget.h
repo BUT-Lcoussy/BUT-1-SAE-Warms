@@ -10,6 +10,7 @@
 #include <QPixmap>
 #include "grapplinghook.h"
 #include "player.h"
+#include "gamepadhandler.h"
 #include "powers.h"
 #include "terrain.h"
 #include "weapon.h"
@@ -47,7 +48,11 @@ protected:
 private:
     void updateGame();
     void checkCollisions();
-    void changeWeapon(int weaponIndex);
+    void changeWeapon();
+
+    GamepadHandler *gamepadHandler;
+
+
 
     bool isPress;
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed, ePressed, eReleased;
@@ -57,15 +62,22 @@ private:
     Counter counter;
 
 
+    double rightJoystickX, rightJoystickY;
+    double L2, R2;
     int mouseX, mouseY;
 
     QPixmap foregroundImage;
     QPixmap backgroundImage;
     QPixmap backgroundPixmap; // Background cached pixmap
-    QPixmap pickaxeImage;
-    QPixmap revolverImage;
-    QPixmap rifleImage;
-    QPixmap rocketImage;
+
+    QPixmap playerPickaxeImage;
+    QPixmap dummyPickaxeImage;
+    QPixmap playerRevolverImage;
+    QPixmap dummyRevolverImage;
+    QPixmap playerRifleImage;
+    QPixmap dummyRifleImage;
+    QPixmap playerRocketImage;
+    QPixmap dummyRocketImage;
 
     Player player;
     Player dummy;
@@ -73,16 +85,22 @@ private:
 
     QElapsedTimer mineCooldownTimer;
 
-    Weapon *currentWeapon;
     Water *water;
     Powers *powers;
 
-    Pickaxe pickaxe;
-    Revolver revolver;
-    Rifle rifle;
-    Rocket rocket;
+    Weapon *playerCurrentWeapon;
+    Pickaxe playerPickaxe;
+    Revolver playerRevolver;
+    Rifle playerRifle;
+    Rocket playerRocket;
 
-    GrapplingHook grapplingHook;
+    Weapon *dummyCurrentWeapon;
+    Pickaxe dummyPickaxe;
+    Revolver dummyRevolver;
+    Rifle dummyRifle;
+    Rocket dummyRocket;
+
+    GrapplingHook playerGrapplingHook;
 
     UI *ui;
 
@@ -90,6 +108,24 @@ private:
     int HEIGHT;
     static const int TILE_SIZE = 10;
     static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
+
+private slots:
+    void onButtonLeftChanged(bool pressed);
+    void onButtonRightChanged(bool pressed);
+    void onButtonUpChanged(bool pressed);
+    void onButtonDownChanged(bool pressed);
+    void onAxisLeftXChanged(double value);
+    void onAxisLeftYChanged(double value);
+    void onAxisRightXChanged(double value);
+    void onAxisRightYChanged(double value);
+    void onButtonAChanged(bool pressed);
+    void onButtonBChanged(bool pressed);
+    void onButtonXChanged(bool pressed);
+    void onButtonYChanged(bool pressed);
+    void onButtonL1Changed(bool pressed);
+    void onButtonR1Changed(bool pressed);
+    void onButtonL2Changed(double value);
+    void onButtonR2Changed(double value);
 };
 
 #endif // GAMEWIDGET_H

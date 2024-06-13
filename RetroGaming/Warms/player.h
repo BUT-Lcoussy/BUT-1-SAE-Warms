@@ -46,6 +46,7 @@ public:
     QPointF getItsCenter() const;
     QLineF* getTrajectoryViseur();
     QRect* getItsViseur();
+    int getItsWeaponIndex() const;
 
     int getRocketAmmo() const;
     void setRocketAmmo(int ammo);
@@ -59,6 +60,8 @@ public:
     void setItsVictory(bool victory);
     void setItsHorizontalSpeed(double newSpeed);
     void setIsGrapplingHookUses(bool use);
+    void setItsWeapondIndex(int weaponIndex);
+
     void setItsViseur();
 
     static const int WIDTH = 30;
@@ -66,6 +69,8 @@ public:
     bool isActuallyDead = false;
 
 private:
+    int weaponIndex = 1;
+
     QLineF trajectoryViseur;
 
     QRect itsViseur;

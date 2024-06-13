@@ -1,4 +1,4 @@
-QT       += core gui
+QT       += core gui gamepad
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -12,6 +12,7 @@ SOURCES += \
     counter.cpp \
     game.cpp \
     gamewidget.cpp \
+    gamepadhandler.cpp \
     grapplinghook.cpp \
     main.cpp \
     gui.cpp \
@@ -32,6 +33,7 @@ HEADERS += \
     counter.h \
     game.h \
     gamewidget.h \
+    gamepadhandler.h \
     grapplinghook.h \
     gui.h \
     menu.h \

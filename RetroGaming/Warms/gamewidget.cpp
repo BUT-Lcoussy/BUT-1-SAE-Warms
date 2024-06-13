@@ -19,23 +19,45 @@ GameWidget::GameWidget(QWidget *parent)
     mouseY(0),
     foregroundImage(":/images/images/foreground.png"),
     backgroundImage(":/images/images/background.png"),
-    pickaxeImage(":/images/images/pickaxe.png"),
-    revolverImage(":/images/images/revolver.png"),
-    rifleImage(":/images/images/rifleViolet.png"),
-    rocketImage(":/images/images/bazookaViolet.png"),
+    playerPickaxeImage(":/images/images/pickaxe.png"),
+    dummyPickaxeImage(":/images/images/pickaxe.png"),
+    playerRevolverImage(":/images/images/revolver.png"),
+    dummyRevolverImage(":/images/images/revolver.png"),
+    playerRifleImage(":/images/images/rifleViolet.png"),
+    dummyRifleImage(":/images/images/rifleViolet.png"),
+    playerRocketImage(":/images/images/bazookaViolet.png"),
+    dummyRocketImage(":/images/images/bazookaViolet.png"),
     player(0, 0,
            QPixmap(":/images/images/player_left.png"),
            QPixmap(":/images/images/player_right.png"), 100),
     dummy(0, 0,
           QPixmap(":/images/images/enemy_left.png"),
           QPixmap(":/images/images/enemy_right.png"), 100),
+    playerCurrentWeapon(&playerPickaxe),
+    dummyCurrentWeapon(&dummyPickaxe),
+    gamepadHandler(new GamepadHandler(this)),
     terrain(0, 0),
-    currentWeapon(&pickaxe),
     ui(new UI(this)),
-    grapplingHook(),
+    playerGrapplingHook(),
     water(new Water(0, 0)),
     powers(new Powers(0, 0))
 {
+    connect(gamepadHandler, &GamepadHandler::buttonLeftChanged, this, &GameWidget::onButtonLeftChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonRightChanged, this, &GameWidget::onButtonLeftChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonUpChanged, this, &GameWidget::onButtonUpChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonDownChanged, this, &GameWidget::onButtonDownChanged);
+    connect(gamepadHandler, &GamepadHandler::axisLeftXChanged, this, &GameWidget::onAxisLeftXChanged);
+    connect(gamepadHandler, &GamepadHandler::axisLeftYChanged, this, &GameWidget::onAxisLeftYChanged);
+    connect(gamepadHandler, &GamepadHandler::axisRightXChanged, this, &GameWidget::onAxisRightXChanged);
+    connect(gamepadHandler, &GamepadHandler::axisRightYChanged, this, &GameWidget::onAxisRightYChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonAChanged, this, &GameWidget::onButtonAChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonBChanged, this, &GameWidget::onButtonBChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonXChanged, this, &GameWidget::onButtonXChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonYChanged, this, &GameWidget::onButtonYChanged);
+    connect(gamepadHandler, &GamepadHandler::buttonR1Changed, this, &GameWidget::onButtonR1Changed);
+    connect(gamepadHandler, &GamepadHandler::buttonR2Changed, this, &GameWidget::onButtonR2Changed);
+    connect(gamepadHandler, &GamepadHandler::buttonL1Changed, this, &GameWidget::onButtonL1Changed);
+    connect(gamepadHandler, &GamepadHandler::buttonL2Changed, this, &GameWidget::onButtonL2Changed);
     // Get screen size
     QScreen *screen = QGuiApplication::primaryScreen();
     QSize screenSize = screen->size();
@@ -88,7 +110,7 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     terrain.draw(painter);
 
     painter.setBrush(Qt::black);
-    grapplingHook.draw(painter);
+    playerGrapplingHook.draw(painter);
 
     if (!player.isActuallyDead) {
         player.draw(painter);
@@ -108,108 +130,177 @@ void GameWidget::paintEvent(QPaintEvent *event) {
         dummy.isActuallyDead = false;
     }
 
-    revolver.drawBullets(painter);
-    rifle.drawBullets(painter);
-    rocket.drawBullets(painter);// Draw bullets
+    playerRevolver.drawBullets(painter); // Draw bullets
+    dummyRevolver.drawBullets(painter); // Draw bullets
+    playerRifle.drawBullets(painter);
+    dummyRifle.drawBullets(painter);
+    playerRocket.drawBullets(painter);// Draw bullets
+    dummyRocket.drawBullets(painter);// Draw bullets
 
     water->draw(painter); // Draw water
-    powers->draw(painter); // Draw powers
+    powers->draw(painter); // Draw powers    
 
     // Draw the current weapon in front of the player
-    int weaponX, weaponY;
+    int weapon1X, weapon1Y;
     if (player.isFacingRight()) {
-        weaponX = player.getX() + Player::WIDTH - 10;
+        weapon1X = player.getX() + Player::WIDTH -10;
     } else {
-        weaponX = player.getX() - pickaxeImage.width() + 10;
+        weapon1X = player.getX() - playerPickaxeImage.width() +10;
     }
-    weaponY = player.getY() + (Player::HEIGHT / 2);
+    weapon1Y = player.getY() + (Player::HEIGHT / 2);
 
-    QPixmap weaponImage;
-    if (currentWeapon == &pickaxe) {
-        weaponImage = pickaxeImage;
+    int weapon2X, weapon2Y;
+    if (dummy.isFacingRight()) {
+        weapon2X = dummy.getX() + Player::WIDTH -10;
+    } else {
+        weapon2X = dummy.getX() - dummyPickaxeImage.width() +10;
+    }
+    weapon2Y = dummy.getY() + (Player::HEIGHT / 2);
+
+    QPixmap weaponImage1;
+    if (playerCurrentWeapon == &playerPickaxe) {
+        weaponImage1 = playerPickaxeImage;
         this->player.setItsHorizontalSpeed(2.5);
     }
-    else if (currentWeapon == &revolver) {
-        weaponImage = revolverImage;
+    else if (playerCurrentWeapon == &playerRevolver) {
+        weaponImage1 = playerRevolverImage;
         this->player.setItsHorizontalSpeed(3.5);
     }
-    else if (currentWeapon == &rifle) {
-        weaponImage = rifleImage;
+    else if (playerCurrentWeapon == &playerRifle) {
+        weaponImage1 = playerRifleImage;
         this->player.setItsHorizontalSpeed(3.5);
     }
     else {
         this->player.setItsHorizontalSpeed(3.5);
-        if (currentWeapon == &rocket) {
-            weaponImage = rocketImage;
+        if (playerCurrentWeapon == &playerRocket) {
+            weaponImage1 = playerRocketImage;
         }
     }
 
     if (!player.isFacingRight()) {
         QTransform transform;
         transform.scale(-1, 1);
-        weaponImage = weaponImage.transformed(transform);
+        weaponImage1 = weaponImage1.transformed(transform);
     }
 
-    painter.drawPixmap(weaponX, weaponY, weaponImage);
+    QPixmap weaponImage2;
+    if (dummyCurrentWeapon == &dummyPickaxe) {
+        weaponImage2 = dummyPickaxeImage;
+        this->dummy.setItsHorizontalSpeed(2.5);
+    }
+    else if (dummyCurrentWeapon == &dummyRevolver) {
+        weaponImage2 = dummyRevolverImage;
+        this->dummy.setItsHorizontalSpeed(3.5);
+    }
+    else if (dummyCurrentWeapon == &dummyRifle) {
+        weaponImage2 = dummyRifleImage;
+        this->dummy.setItsHorizontalSpeed(3.5);
+    }
+    else {
+        this->player.setItsHorizontalSpeed(3.5);
+        if (dummyCurrentWeapon == &dummyRocket) {
+            weaponImage2 = dummyRocketImage;
+        }
+    }
 
-    painter.setBrush(Qt::yellow);
+    if (!dummy.isFacingRight()) {
+        QTransform transform;
+        transform.scale(-1, 1);
+        weaponImage2 = weaponImage2.transformed(transform);
+    }
+
+    painter.drawPixmap(weapon1X, weapon1Y, weaponImage1);
+    painter.drawPixmap(weapon2X, weapon2Y, weaponImage2);
     painter.drawRect(*player.getItsViseur());
+    painter.drawRect(*dummy.getItsViseur());
+    painter.fillRect(*player.getItsViseur(), Qt::red);
+    painter.fillRect(*dummy.getItsViseur(), Qt::red);
 }
 
 void GameWidget::updateGame() {
-    if (grapplingHook.isThrowed()) {
+    if (playerGrapplingHook.isThrowed()) {
         if (isPress && clicked == LEFT) {
-            grapplingHook.endGrapplingHook();
+            playerGrapplingHook.endGrapplingHook();
         } else {
             if (ePressed) {
-                grapplingHook.updateGrapplingHook(terrain, player);
+                playerGrapplingHook.updateGrapplingHook(terrain, player);
             } else {
-                grapplingHook.endGrapplingHook();
+                playerGrapplingHook.endGrapplingHook();
             }
         }
     } else {
         if (ePressed) {
-            grapplingHook.startGrapplingHook(player);
+            playerGrapplingHook.startGrapplingHook(player);
         }
     }
-    if (!grapplingHook.isThrowed())
-    {
+/*     if (dummyGrapplingHook.isThrowed()) {
+        if (isPress && clicked == LEFT) {
+            playerGrapplingHook.endGrapplingHook();
+        } else {
+            if (ePressed) {
+                playerGrapplingHook.updateGrapplingHook(terrain, player);
+            } else {
+                playerGrapplingHook.endGrapplingHook();
+            }
+        }
+    } else {
+        if (ePressed) {
+            playerGrapplingHook.startGrapplingHook(player);
+        }
+    }*/
+    if (!playerGrapplingHook.isThrowed()) {
         if (leftPressed) {
             player.moveLeft(terrain);
         }
-        if (leftDummyPressed) {
-            dummy.moveLeft(terrain);
-        }
         if (rightPressed) {
             player.moveRight(terrain);
-        }
-        if (rightDummyPressed) {
-            dummy.moveRight(terrain);
         }
         if (upPressed) {
             player.jump();
             upPressed = false;
         }
-        if (upDummyPressed) {
-            dummy.jump();
-            upDummyPressed = false;
-        }
     }
+    if (leftDummyPressed) {
+        dummy.moveLeft(terrain);
+    }
+    if (rightDummyPressed) {
+        dummy.moveRight(terrain);
+    }
+    if (upDummyPressed) {
+        dummy.jump();
+        upDummyPressed = false;
+    }
+
     player.getTrajectoryViseur()->setP1(player.getItsCenter());
     player.getTrajectoryViseur()->setP2(QPointF(mouseX, mouseY));
     player.getTrajectoryViseur()->setLength(player.WIDTH*1.5);
     player.getItsViseur()->setRect(player.getTrajectoryViseur()->p2().x()-2, player.getTrajectoryViseur()->p2().y()-2, 4, 4);
+    dummy.getTrajectoryViseur()->setP1(dummy.getItsCenter());
+    dummy.getTrajectoryViseur()->setP2(QPointF(rightJoystickX, rightJoystickY) += dummy.getTrajectoryViseur()->p1());
+    dummy.getTrajectoryViseur()->setLength(dummy.WIDTH*1.5);
+    dummy.getItsViseur()->setRect(dummy.getTrajectoryViseur()->p2().x()-2, dummy.getTrajectoryViseur()->p2().y()-2, 4, 4);
 
-    grapplingHook.updateGrapplingHook(terrain, player);
+    playerGrapplingHook.updateGrapplingHook(terrain, player);
 
-    if (!grapplingHook.isHooked()) {
+    if (!playerGrapplingHook.isHooked()) {
         player.applyGravity(HEIGHT, terrain);
     }
     dummy.applyGravity(HEIGHT, terrain);
 
-    revolver.updateBullets(terrain, player, dummy);
-    rifle.updateBullets(terrain, player, dummy);
-    rocket.updateBullets(terrain, player, dummy);// Update bullets
+    if (this->L2 > 0.75) {
+        dummyCurrentWeapon->useLeftClick(this->terrain, dummy.getTrajectoryViseur()->p2().x(), dummy.getTrajectoryViseur()->p2().y(), dummy, player);
+    }
+
+    if (this->R2 > 0.75) {
+        dummyCurrentWeapon->useRightClick(this->terrain, dummy.getTrajectoryViseur()->p2().x(), dummy.getTrajectoryViseur()->p2().y(), dummy, player);
+    }
+
+    playerRevolver.updateBullets(terrain, player, dummy); // Update bullets
+    dummyRevolver.updateBullets(terrain, player, dummy); // Update bullets
+    playerRifle.updateBullets(terrain, player, dummy);
+    dummyRifle.updateBullets(terrain, player, dummy);
+    playerRocket.updateBullets(terrain, player, dummy);// Update bullets
+    dummyRocket.updateBullets(terrain, player, dummy);// Update bullets
 
     water->update(); // Update water
     powers->update(); // Update powers
@@ -254,34 +345,46 @@ void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = true; break;
     case Qt::Key_D: rightPressed = true; break;
-    case Qt::Key_Z: upPressed = true; break;
-    case Qt::Key_1: changeWeapon(1); break;
-    case Qt::Key_2: changeWeapon(2); break;
-    case Qt::Key_3: changeWeapon(3); break;
-    case Qt::Key_4: changeWeapon(4); break;
+    case Qt::Key_Z: upPressed = true; player.jump(); break;
+    case Qt::Key_R:
+        player.setItsWeapondIndex(player.getItsWeaponIndex()+1);
+        if (player.getItsWeaponIndex()> 4) {
+            player.setItsWeapondIndex(player.getItsWeaponIndex()-1);
+        }
+        changeWeapon();
+        break;
+    case Qt::Key_F:
+        player.setItsWeapondIndex(player.getItsWeaponIndex()-1);
+        if (player.getItsWeaponIndex()< 1) {
+            player.setItsWeapondIndex(player.getItsWeaponIndex()+1);
+        }
+        changeWeapon();
+        break;
     case Qt::Key_E: ePressed = true; break;
     case Qt::Key_Space: spacePressed = true; qDebug() << "key space pressed"; break;
     }
-    switch (event->key()) {
+/*     switch (event->key()) {
     case Qt::Key_Left: leftDummyPressed = true; break;
     case Qt::Key_Right: rightDummyPressed = true; break;
     case Qt::Key_Up: upPressed = true; break;
     case Qt::Key_Space: spaceDummyPressed = true; qDebug() << "key space pressed"; break;
-    }
+    }*/
 }
 
 void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = false; break;
     case Qt::Key_D: rightPressed = false; break;
+    case Qt::Key_Z: upPressed = false; break;
     case Qt::Key_Space: spacePressed = false; break;
     case Qt::Key_E: ePressed = false; break;
     }
-    switch (event->key()) {
+/*     switch (event->key()) {
     case Qt::Key_Left: leftDummyPressed = false; break;
     case Qt::Key_Right: rightDummyPressed = false; break;
     case Qt::Key_Space: spaceDummyPressed = false; break;
     }
+ */
 }
 
 void GameWidget::mousePressEvent(QMouseEvent *event) {
@@ -291,10 +394,10 @@ void GameWidget::mousePressEvent(QMouseEvent *event) {
     QPointF tempTrajectoryViseur = player.getTrajectoryViseur()->p2();
     if (event->button() == Qt::LeftButton) {
         clicked = LEFT;
-        currentWeapon->useLeftClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
+        playerCurrentWeapon->useLeftClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
     } else if (event->button() == Qt::RightButton) {
         clicked = RIGHT;
-        currentWeapon->useRightClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
+        playerCurrentWeapon->useRightClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
     }
 }
 
@@ -304,9 +407,9 @@ void GameWidget::mouseMoveEvent(QMouseEvent *event) {
     QPointF tempTrajectoryViseur = player.getTrajectoryViseur()->p2();
     if (isPress) {
         if (clicked == LEFT) {
-            currentWeapon->useLeftClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
+            playerCurrentWeapon->useLeftClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
         } else if (clicked == RIGHT) {
-            currentWeapon->useRightClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
+            playerCurrentWeapon->useRightClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
         }
     }
 }
@@ -320,25 +423,114 @@ void GameWidget::timerEvent(QTimerEvent *event) {
     update();
 }
 
-void GameWidget::changeWeapon(int weaponIndex) {
-    switch (weaponIndex) {
+void GameWidget::changeWeapon() {
+    switch (player.getItsWeaponIndex()) {
     case 1:
-        currentWeapon = &pickaxe;
+        playerCurrentWeapon = &playerPickaxe;
         qDebug() << "Selected pickaxe";
         break;
     case 2:
-        currentWeapon = &revolver;
+        playerCurrentWeapon = &playerRevolver;
         qDebug() << "Selected revolver";
         break;
     case 3:
-        currentWeapon = &rifle;
+        playerCurrentWeapon = &playerRifle;
         qDebug() << "Selected rifle";
         break;
     case 4:
-        currentWeapon = &rocket;
+        playerCurrentWeapon = &playerRocket;
         qDebug() << "Selected rocket";
         break;
     }
+    switch (dummy.getItsWeaponIndex()) {
+    case 1:
+        dummyCurrentWeapon = &dummyPickaxe;
+        qDebug() << "Selected pickaxe";
+        break;
+    case 2:
+        dummyCurrentWeapon = &dummyRevolver;
+        qDebug() << "Selected revolver";
+        break;
+    case 3:
+        dummyCurrentWeapon = &dummyRifle;
+        qDebug() << "Selected rifle";
+        break;
+    case 4:
+        dummyCurrentWeapon = &dummyRocket;
+        qDebug() << "Selected rocket";
+        break;
+    }
+}
+
+void GameWidget::onButtonLeftChanged(bool pressed) {}
+void GameWidget::onButtonRightChanged(bool pressed) {}
+void GameWidget::onButtonUpChanged(bool pressed) {
+    if (pressed) {
+        dummy.setItsWeapondIndex(dummy.getItsWeaponIndex()+1);
+        if (dummy.getItsWeaponIndex() > 4) {
+            dummy.setItsWeapondIndex(dummy.getItsWeaponIndex()-1);
+        }
+        changeWeapon();
+    }
+}
+void GameWidget::onButtonDownChanged(bool pressed) {
+    if (pressed) {
+        dummy.setItsWeapondIndex(dummy.getItsWeaponIndex()-1);
+        if (dummy.getItsWeaponIndex() < 1) {
+            dummy.setItsWeapondIndex(dummy.getItsWeaponIndex()+1);
+        }
+        changeWeapon();
+    }
+}
+void GameWidget::onAxisLeftXChanged(double value) {
+    if (value < -0.5) {
+        leftDummyPressed = true;
+    } else {
+        leftDummyPressed = false;
+    }
+    if (value > 0.5) {
+        rightDummyPressed = true;
+    } else {
+        rightDummyPressed = false;
+    }
+}
+void GameWidget::onAxisLeftYChanged(double value) {
+    // if (value < -0.5) {
+    //     dummy.jump();
+    // }
+}
+void GameWidget::onAxisRightXChanged(double value) {
+    this->rightJoystickX = value;
+}
+void GameWidget::onAxisRightYChanged(double value) {
+    this->rightJoystickY = value;
+}
+void GameWidget::onButtonAChanged(bool pressed) {
+}
+void GameWidget::onButtonBChanged(bool pressed) {
+
+}
+void GameWidget::onButtonXChanged(bool pressed) {
+}
+void GameWidget::onButtonYChanged(bool pressed) {
+
+}
+
+void GameWidget::onButtonL1Changed(bool pressed) {
+    if (pressed) {
+        dummy.jump();
+    }
+}
+
+void GameWidget::onButtonR1Changed(bool pressed) {
+}
+
+void GameWidget::onButtonL2Changed(double value) {
+    this->R2 = value;
+}
+
+void GameWidget::onButtonR2Changed(double value) {
+    this->L2 = value;
 }
 
 void GameWidget::setPlayerNames(const QString &player1Name, const QString &player2Name) {
