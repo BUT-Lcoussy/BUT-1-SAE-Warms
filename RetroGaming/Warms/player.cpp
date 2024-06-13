@@ -15,6 +15,7 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
             std::cout << "Failed to load player images" << std::endl;
         }
     }
+    this->itsCenter = QPoint(this->x+(30/2), this->y+(30/2));
 }
 
 // --------------------------------------- déplacement --------------------------------------- //
@@ -176,6 +177,20 @@ int Player::getItsLives() const {
 void Player::setItsLives(int lives) {
     itsLives = lives;
 }
+
+QPointF Player::getItsCenter() const {
+    return QPointF(this->x+(this->WIDTH/2), this->y+(this->HEIGHT/2));
+}
+
+QLineF* Player::getTrajectoryViseur() {
+    return &trajectoryViseur;
+}
+
+QRect* Player::getItsViseur() {
+    return &itsViseur;
+}
+
+void Player::setItsViseur() {
 
 int Player::getRocketAmmo() const {
     return rocketAmmo;

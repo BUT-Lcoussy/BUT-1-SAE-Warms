@@ -5,7 +5,6 @@
 #include <QDebug>
 #include <future>
 #include <qscreen.h>
-
 #include <QApplication>
 
 GameWidget::GameWidget(QWidget *parent)
@@ -32,9 +31,10 @@ GameWidget::GameWidget(QWidget *parent)
           QPixmap(":/images/images/enemy_right.png"), 100),
     terrain(0, 0),
     currentWeapon(&pickaxe),
+    ui(new UI(this)),
+    grapplingHook(),
     water(new Water(0, 0)),
-    powers(new Powers(0, 0)),
-    ui(new UI(this))
+    powers(new Powers(0, 0))
 {
     // Get screen size
     QScreen *screen = QGuiApplication::primaryScreen();
@@ -86,6 +86,9 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     painter.drawPixmap(0, 0, width(), height(), backgroundImage);
 
     terrain.draw(painter);
+
+    painter.setBrush(Qt::black);
+    grapplingHook.draw(painter);
 
     if (!player.isActuallyDead) {
         player.draw(painter);
@@ -148,23 +151,60 @@ void GameWidget::paintEvent(QPaintEvent *event) {
     }
 
     painter.drawPixmap(weaponX, weaponY, weaponImage);
+
+    painter.setBrush(Qt::yellow);
+    painter.drawRect(*player.getItsViseur());
 }
 
 void GameWidget::updateGame() {
-    if (leftPressed) {
-        player.moveLeft(terrain);
+    if (grapplingHook.isThrowed()) {
+        if (isPress && clicked == LEFT) {
+            grapplingHook.endGrapplingHook();
+        } else {
+            if (ePressed) {
+                grapplingHook.updateGrapplingHook(terrain, player);
+            } else {
+                grapplingHook.endGrapplingHook();
+            }
+        }
+    } else {
+        if (ePressed) {
+            grapplingHook.startGrapplingHook(player);
+        }
     }
-    if (leftDummyPressed) {
-        dummy.moveLeft(terrain);
+    if (!grapplingHook.isThrowed())
+    {
+        if (leftPressed) {
+            player.moveLeft(terrain);
+        }
+        if (leftDummyPressed) {
+            dummy.moveLeft(terrain);
+        }
+        if (rightPressed) {
+            player.moveRight(terrain);
+        }
+        if (rightDummyPressed) {
+            dummy.moveRight(terrain);
+        }
+        if (upPressed) {
+            player.jump();
+            upPressed = false;
+        }
+        if (upDummyPressed) {
+            dummy.jump();
+            upDummyPressed = false;
+        }
     }
-    if (rightPressed) {
-        player.moveRight(terrain);
-    }
-    if (rightDummyPressed) {
-        dummy.moveRight(terrain);
-    }
+    player.getTrajectoryViseur()->setP1(player.getItsCenter());
+    player.getTrajectoryViseur()->setP2(QPointF(mouseX, mouseY));
+    player.getTrajectoryViseur()->setLength(player.WIDTH*1.5);
+    player.getItsViseur()->setRect(player.getTrajectoryViseur()->p2().x()-2, player.getTrajectoryViseur()->p2().y()-2, 4, 4);
 
-    player.applyGravity(HEIGHT, terrain);
+    grapplingHook.updateGrapplingHook(terrain, player);
+
+    if (!grapplingHook.isHooked()) {
+        player.applyGravity(HEIGHT, terrain);
+    }
     dummy.applyGravity(HEIGHT, terrain);
 
     revolver.updateBullets(terrain, player, dummy);
@@ -214,17 +254,18 @@ void GameWidget::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = true; break;
     case Qt::Key_D: rightPressed = true; break;
-    case Qt::Key_Z: upPressed = true; player.jump(); break;
+    case Qt::Key_Z: upPressed = true; break;
     case Qt::Key_1: changeWeapon(1); break;
     case Qt::Key_2: changeWeapon(2); break;
     case Qt::Key_3: changeWeapon(3); break;
     case Qt::Key_4: changeWeapon(4); break;
+    case Qt::Key_E: ePressed = true; break;
     case Qt::Key_Space: spacePressed = true; qDebug() << "key space pressed"; break;
     }
     switch (event->key()) {
     case Qt::Key_Left: leftDummyPressed = true; break;
     case Qt::Key_Right: rightDummyPressed = true; break;
-    case Qt::Key_Up: upDummyPressed = true; dummy.jump(); break;
+    case Qt::Key_Up: upPressed = true; break;
     case Qt::Key_Space: spaceDummyPressed = true; qDebug() << "key space pressed"; break;
     }
 }
@@ -233,13 +274,12 @@ void GameWidget::keyReleaseEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Q: leftPressed = false; break;
     case Qt::Key_D: rightPressed = false; break;
-    case Qt::Key_Z: upPressed = false; break;
     case Qt::Key_Space: spacePressed = false; break;
+    case Qt::Key_E: ePressed = false; break;
     }
     switch (event->key()) {
     case Qt::Key_Left: leftDummyPressed = false; break;
     case Qt::Key_Right: rightDummyPressed = false; break;
-    case Qt::Key_Up: upDummyPressed = false; break;
     case Qt::Key_Space: spaceDummyPressed = false; break;
     }
 }
@@ -248,24 +288,25 @@ void GameWidget::mousePressEvent(QMouseEvent *event) {
     isPress = true;
     mouseX = event->x();
     mouseY = event->y();
+    QPointF tempTrajectoryViseur = player.getTrajectoryViseur()->p2();
     if (event->button() == Qt::LeftButton) {
         clicked = LEFT;
-        currentWeapon->useLeftClick(terrain, mouseX, mouseY, player, dummy);
+        currentWeapon->useLeftClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
     } else if (event->button() == Qt::RightButton) {
         clicked = RIGHT;
-        currentWeapon->useRightClick(terrain, mouseX, mouseY, player, dummy);
+        currentWeapon->useRightClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
     }
 }
 
 void GameWidget::mouseMoveEvent(QMouseEvent *event) {
     mouseX = event->x();
     mouseY = event->y();
-
+    QPointF tempTrajectoryViseur = player.getTrajectoryViseur()->p2();
     if (isPress) {
         if (clicked == LEFT) {
-            currentWeapon->useLeftClick(terrain, mouseX, mouseY, player, dummy);
+            currentWeapon->useLeftClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
         } else if (clicked == RIGHT) {
-            currentWeapon->useRightClick(terrain, mouseX, mouseY, player, dummy);
+            currentWeapon->useRightClick(terrain, tempTrajectoryViseur.x(), tempTrajectoryViseur.y(), player, dummy);
         }
     }
 }

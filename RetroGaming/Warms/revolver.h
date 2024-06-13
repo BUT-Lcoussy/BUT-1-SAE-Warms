@@ -7,8 +7,8 @@ class Revolver : public Weapon {
 public:
     Revolver();
 
-    void useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) override;
-    void useRightClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) override {}
+    void useLeftClick(Terrain &terrain, int viseurX, int viseurY, Player &shooter, Player &target) override;
+    void useRightClick(Terrain &terrain, int viseurX, int viseurY, Player &shooter, Player &target) override {}
 };
 
 #endif // REVOLVER_H

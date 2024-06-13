@@ -12,6 +12,7 @@ SOURCES += \
     counter.cpp \
     game.cpp \
     gamewidget.cpp \
+    grapplinghook.cpp \
     main.cpp \
     gui.cpp \
     menu.cpp \
@@ -31,6 +32,7 @@ HEADERS += \
     counter.h \
     game.h \
     gamewidget.h \
+    grapplinghook.h \
     gui.h \
     menu.h \
     pickaxe.h \

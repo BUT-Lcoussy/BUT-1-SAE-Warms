@@ -8,6 +8,7 @@
 #include <QElapsedTimer>
 #include <QMouseEvent>
 #include <QPixmap>
+#include "grapplinghook.h"
 #include "player.h"
 #include "powers.h"
 #include "terrain.h"
@@ -39,7 +40,7 @@ protected:
     void keyReleaseEvent(QKeyEvent *event) override;
     void timerEvent(QTimerEvent *event) override;
 
-    void mouseReleaseEvent(QMouseEvent * event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
 
@@ -49,8 +50,8 @@ private:
     void changeWeapon(int weaponIndex);
 
     bool isPress;
-    bool leftPressed, rightPressed, upPressed, downPressed, spacePressed;
-    bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed;
+    bool leftPressed, rightPressed, upPressed, downPressed, spacePressed, ePressed, eReleased;
+    bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed, eDummyPressed, eDummyReleased;
     bool onGround;
     click clicked;
     Counter counter;
@@ -80,6 +81,8 @@ private:
     Revolver revolver;
     Rifle rifle;
     Rocket rocket;
+
+    GrapplingHook grapplingHook;
 
     UI *ui;
 

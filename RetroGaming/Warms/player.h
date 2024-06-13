@@ -5,7 +5,9 @@
 #include <QElapsedTimer>
 #include <QVector>
 #include <QKeyEvent>
+#include <QRect>
 #include "terrain.h"
+#include "grapplinghook.h"
 #include "water.h"
 
 class Player {
@@ -40,6 +42,10 @@ public:
     int getItsLives() const;
     bool getItsVictory() const;
     bool isFacingRight() const;
+    bool getIsGrapplingHookUses() const;
+    QPointF getItsCenter() const;
+    QLineF* getTrajectoryViseur();
+    QRect* getItsViseur();
 
     int getRocketAmmo() const;
     void setRocketAmmo(int ammo);
@@ -52,12 +58,20 @@ public:
     void setItsLives(int nbLives);
     void setItsVictory(bool victory);
     void setItsHorizontalSpeed(double newSpeed);
+    void setIsGrapplingHookUses(bool use);
+    void setItsViseur();
 
     static const int WIDTH = 30;
     static const int HEIGHT = 30;
     bool isActuallyDead = false;
 
 private:
+    QLineF trajectoryViseur;
+
+    QRect itsViseur;
+
+    QPoint itsCenter;
+
     int itsLife, itsShield, itsKills, itsDeath, itsLives, rocketAmmo;
     int x, y;
     double itsHorizontalSpeed = 10;
