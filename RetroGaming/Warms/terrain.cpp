@@ -151,18 +151,21 @@ void Terrain::placeTiles(int centerX, int centerY, int radius, int playerX, int 
             int tilePosY = y * TILE_SIZE;
 
             if (x >= 0 && x < width / TILE_SIZE && y >= 0 && y < height / TILE_SIZE) {
-                if (terrainImage.pixelColor(tilePosX, tilePosY).alpha() == 0) {
-                    if (!(tilePosX + TILE_SIZE > playerX && tilePosX < playerX + playerWidth &&
-                          tilePosY + TILE_SIZE > playerY && tilePosY < playerY + playerHeight) &&
-                        !(tilePosX + TILE_SIZE > enemyX && tilePosX < enemyX + playerWidth &&
-                          tilePosY + TILE_SIZE > enemyY && tilePosY < enemyY + playerHeight)) {
-                        painter.fillRect(tilePosX, tilePosY, TILE_SIZE, TILE_SIZE, randomColor());
+                if ((x - centerX / TILE_SIZE) * (x - centerX / TILE_SIZE) + (y - centerY / TILE_SIZE) * (y - centerY / TILE_SIZE) <= radius * radius) {
+                    if (terrainImage.pixelColor(tilePosX, tilePosY).alpha() == 0) {
+                        if (!(tilePosX + TILE_SIZE > playerX && tilePosX < playerX + playerWidth &&
+                              tilePosY + TILE_SIZE > playerY && tilePosY < playerY + playerHeight) &&
+                            !(tilePosX + TILE_SIZE > enemyX && tilePosX < enemyX + playerWidth &&
+                              tilePosY + TILE_SIZE > enemyY && tilePosY < enemyY + playerHeight)) {
+                            painter.fillRect(tilePosX, tilePosY, TILE_SIZE, TILE_SIZE, randomColor());
+                        }
                     }
                 }
             }
         }
     }
 }
+
 
 bool Terrain::isTileSolid(int x, int y) {
     QImage terrainImage = terrainPixmap.toImage();
