@@ -286,7 +286,7 @@ void Player::respawn(Player &ennemi, Terrain &terrain, Water &water) {
         newX = QRandomGenerator::global()->bounded(xMin, xMax);
         newY = QRandomGenerator::global()->bounded(yMin, yMax);
 
-        if (!water.isPlayerInWater(newX, newY, Player::WIDTH, Player::HEIGHT)) {
+        if (!terrain.checkRockCollision(newX, newY) && !water.isPlayerInWater(newX, newY, Player::WIDTH, Player::HEIGHT)) {
             validPosition = true;
         }
 

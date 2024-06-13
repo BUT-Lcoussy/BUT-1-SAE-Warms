@@ -37,7 +37,7 @@ void Rocket::updateBullets(Terrain &terrain, Player &player, Player &dummy) {
             bullet.dy += GRAVITY; // Appliquer la gravité ajustée à la balle
 
             // Vérifiez les collisions avec le terrain
-            if (terrain.isTileSolid(bullet.x, bullet.y)) {
+            if (terrain.checkCollision(bullet.x, bullet.y)) {
                 terrain.mineTiles(bullet.x, bullet.y, 8);
                 bullet.active = false;
                 qDebug() << "Bullet hit terrain at:" << bullet.x << bullet.y;

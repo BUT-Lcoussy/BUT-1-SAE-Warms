@@ -49,7 +49,7 @@ void Powers::spawnPowerUp() {
         }
 
         if (validPosition) {
-            if (x < 100 || x > width - 100 || y < 100 || y > height - 100) {
+            if (terrain->checkRockCollision(x, y) || x < 100 || x > width - 100 || y < 100 || y > height - 100) {
                 validPosition = false;
             }
         }

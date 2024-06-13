@@ -8,6 +8,8 @@
 #include <QRect>
 #include <QSet>
 #include <QPair>
+#include <QElapsedTimer>
+
 
 class Terrain {
 public:
@@ -25,7 +27,8 @@ public:
     void generateRocks(int numberOfRocks);
     void generateRockCluster(QPainter &rocksPainter, int startX, int startY, int clusterSize);
 
-    void drawRocks(QPainter &painter);
+    void updateDebris();
+    void drawDebris(QPainter &painter);
 
     static const int TILE_SIZE = 10;
 
@@ -44,7 +47,15 @@ private:
         QColor color;
     };
 
+    struct Debris {
+        QRect rect;
+        QPointF velocity;
+        QElapsedTimer timer;
+        QColor color;
+    };
+
     QVector<RockTile> rocks; // Stores the positions and colors of rock tiles
+    QVector<Debris> debrisList; // Stores the debris particles
 
 
 

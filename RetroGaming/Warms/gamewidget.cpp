@@ -304,6 +304,8 @@ void GameWidget::updateGame() {
 
     water->update(); // Update water
     powers->update(); // Update powers
+    terrain.updateDebris(); // Update debris
+
 
     // Check for power-up collisions
     QList<PowerUp> &powerUps = powers->getPowerUps();

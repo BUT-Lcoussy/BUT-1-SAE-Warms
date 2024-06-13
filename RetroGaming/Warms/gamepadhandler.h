@@ -3,7 +3,6 @@
 
 #include <QObject>
 #include <QGamepad>
-
 class GamepadHandler : public QObject {
     Q_OBJECT
 
