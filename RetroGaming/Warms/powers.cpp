@@ -97,8 +97,11 @@ void Powers::applyPowerUp(PowerUpType type, Player &player) {
         player.setItsLife(std::min(player.getItsLife() + 25, 100));
     } else if (type == Health100) {
         player.setItsLife(100);
+    } else if (type == AddShield) {
+        player.setItsShield(std::min(player.getItsShield() + 25, 100)); // Ensure shield does not exceed 100
+    } else if (type == MaxAmmo) {
+        player.setRocketAmmo(5); // Refill rocket ammo to maximum
     }
-    // Ajoutez des actions pour MaxAmmo et AddShield ici plus tard
 }
 
 QList<PowerUp>& Powers::getPowerUps() {

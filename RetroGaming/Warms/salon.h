@@ -4,6 +4,8 @@
 #include <QWidget>
 #include <QLineEdit>
 #include <QPushButton>
+#include <Qlabel>
+#include <QVBoxLayout>
 
 class Salon : public QWidget {
     Q_OBJECT
@@ -21,6 +23,11 @@ private:
     QLineEdit *player1NameEdit;
     QLineEdit *player2NameEdit;
     QPushButton *startButton;
+
+    QLabel *titleLabel;
+    QVBoxLayout *layout;
+
+    void setupUI();
 };
 
 #endif // SALON_H

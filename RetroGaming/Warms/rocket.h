@@ -19,8 +19,8 @@ public:
 
 private:
     struct Bullet {
-        int x, y;
-        int dx, dy;
+        double x, y;
+        double dx, dy;
         bool active;
         QElapsedTimer timer;
         Player* shooter;
@@ -33,6 +33,8 @@ private:
 
     static const int BULLET_SPEED = 10;
     static const int BULLET_COOLDOWN = 3000;
+    static const double GRAVITY;
+
 };
 
 #endif // ROCKET_H

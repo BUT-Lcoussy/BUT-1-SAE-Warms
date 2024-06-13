@@ -3,34 +3,38 @@
 #include <QDebug>
 #include <QVector2D>
 
+const double Rocket::GRAVITY = 0.025; // Constante de gravité ajustée
+
 Rocket::Rocket() {
     shootCooldownTimer.start();
 }
 
 void Rocket::useLeftClick(Terrain &terrain, int mouseX, int mouseY, Player &shooter, Player &target) {
-    if (shootCooldownTimer.elapsed() >= BULLET_COOLDOWN) {
-        int shooterX = shooter.getX() + Player::WIDTH / 2;
-        int shooterY = shooter.getY() + Player::HEIGHT / 2;
+    if (shooter.getRocketAmmo() > 0 && shootCooldownTimer.elapsed() >= BULLET_COOLDOWN) {
+        double shooterX = shooter.getX() + Player::WIDTH / 2;
+        double shooterY = shooter.getY() + Player::HEIGHT / 2;
 
         QVector2D direction(mouseX - shooterX, mouseY - shooterY);
         direction.normalize();
         direction *= BULLET_SPEED;
 
-        Bullet bullet = {shooterX, shooterY, static_cast<int>(direction.x()), static_cast<int>(direction.y()), true, QElapsedTimer(), &shooter};
+        Bullet bullet = {shooterX, shooterY, (direction.x()), (direction.y()), true, QElapsedTimer(), &shooter};
         bullet.timer.start();
         bullets.append(bullet);
+
+        shooter.useRocket(); // Decrease rocket ammo by 1
 
         shootCooldownTimer.restart();
         qDebug() << "Shooting bullet at:" << mouseX << mouseY;
     }
 }
 
-
 void Rocket::updateBullets(Terrain &terrain, Player &player, Player &dummy) {
     for (Bullet &bullet : bullets) {
         if (bullet.active) {
             bullet.x += bullet.dx;
             bullet.y += bullet.dy;
+            bullet.dy += GRAVITY; // Appliquer la gravité ajustée à la balle
 
             // Vérifiez les collisions avec le terrain
             if (terrain.isTileSolid(bullet.x, bullet.y)) {
