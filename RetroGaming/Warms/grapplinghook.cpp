@@ -13,7 +13,7 @@ void GrapplingHook::startGrapplingHook(Player &player)
     trajectory = *player.getTrajectoryViseur();
 }
 
-inline uint qHash(const QRect & r)
+inline uint qHashRect(const QRect & r)
 {
     return qHash(r.left()) + qHash(r.top()) + qHash(r.width()) + qHash(r.bottom());
 }
@@ -25,7 +25,7 @@ inline std::vector<QRect> getTiles(QLineF trajectory, Terrain &terrain) {
     int length = iter.length();
     while (length > 0) {
         iter.setLength(length);
-        if (qHash(terrain.getTile(iter.x2(), iter.y2())) != qHash(currentTile)) {
+        if (qHashRect(terrain.getTile(iter.x2(), iter.y2())) != qHashRect(currentTile)) {
             list.push_back(currentTile);
         }
         length--;
@@ -57,7 +57,7 @@ void GrapplingHook::updateGrapplingHook(Terrain &terrain, Player &player)
                 // this->trajectory.setPoints(this->starterPoint, this->hookPoint);
                 break;
             } else {
-                if (qHash(terrain.getTile(checkerCollide.x2(), checkerCollide.y2())) != qHash(currentTile)) {
+                if (qHashRect(terrain.getTile(checkerCollide.x2(), checkerCollide.y2())) != qHashRect(currentTile)) {
                     listQRectToDraw.push_back(currentTile);
                 }
                 currentTile = terrain.getTile(checkerCollide.x2(), checkerCollide.y2());
