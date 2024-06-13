@@ -18,7 +18,6 @@ Player::Player(int startX, int startY, const QPixmap& imageLeft, const QPixmap& 
 }
 
 // --------------------------------------- déplacement --------------------------------------- //
-
 void Player::moveLeft(Terrain &terrain) {
     int newX = x - 4;
     facingRight = false;
@@ -66,13 +65,19 @@ void Player::applyGravity(int groundHeight, Terrain &terrain) {
 }
 
 bool Player::checkTerrainCollision(int newX, int newY, Terrain &terrain) {
-    for (int i = 0; i < WIDTH; ++i) {
-        for (int j = 0; j < HEIGHT; ++j) {
-            if (terrain.isTileSolid(newX + i, newY + j)) {
+    int left = newX / Terrain::TILE_SIZE;
+    int right = (newX + WIDTH - 1) / Terrain::TILE_SIZE;
+    int top = newY / Terrain::TILE_SIZE;
+    int bottom = (newY + HEIGHT - 1) / Terrain::TILE_SIZE;
+
+    for (int x = left; x <= right; ++x) {
+        for (int y = top; y <= bottom; ++y) {
+            if (terrain.checkCollision(x * Terrain::TILE_SIZE, y * Terrain::TILE_SIZE)) {
                 return true;
             }
         }
     }
+
     return false;
 }
 
