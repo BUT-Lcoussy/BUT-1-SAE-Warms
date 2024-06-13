@@ -53,9 +53,16 @@ void Terrain::generateRocks(int numberOfRocks) {
     }
 }
 
+inline uint qHash(const QPoint &key, uint seed = 0) {
+    return qHash(key.x(), seed) ^ qHash(key.y(), seed);
+}
+
 void Terrain::generateRockCluster(QPainter &rocksPainter, int startX, int startY, int clusterSize) {
     QSet<QPoint> cluster;
-    cluster.insert(QPoint(startX, startY));
+    // QSet<QPoint>::iterator it;
+    QPoint pos(startX, startY);
+
+    cluster.insert(pos);
 
 
     for (int i = 0; i < clusterSize; ++i) {

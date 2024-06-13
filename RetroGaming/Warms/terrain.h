@@ -7,6 +7,7 @@
 #include <QVector>
 #include <QRect>
 #include <QSet>
+#include <QPair>
 
 class Terrain {
 public:
