@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include "gamewidget.h"
+#include <QFontDatabase>
 
 class Game : public QWidget {
     Q_OBJECT
@@ -10,6 +11,9 @@ class Game : public QWidget {
 public:
     Game(QWidget *parent = nullptr);
     ~Game();
+    // QLabel * victory();
+
+
 
 private:
     GameWidget *gameWidget;

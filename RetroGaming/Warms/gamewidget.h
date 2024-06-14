@@ -32,8 +32,13 @@ public:
     GameWidget(QWidget *parent = nullptr);
     ~GameWidget();
 
-    void victory(Player winner);
     void setPlayerNames(const QString &player1Name, const QString &player2Name);
+
+    Player getPlayer();
+    Player getDummy();
+    bool getIsTimerRunning();
+    void setIsTimerRunning(bool value);
+    int getTimer();
 
 protected:
     void paintEvent(QPaintEvent *event) override;
@@ -46,13 +51,14 @@ protected:
     void mouseMoveEvent(QMouseEvent *event) override;
 
 private:
+
     void updateGame();
     void checkCollisions();
     void changeWeapon();
 
     GamepadHandler *gamepadHandler;
 
-
+    bool isTimerRunning;
 
     bool isPress;
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed, ePressed, eReleased;
@@ -61,6 +67,7 @@ private:
     click clicked;
     Counter counter;
 
+    int timer;
 
     double rightJoystickX, rightJoystickY;
     double L2, R2;
@@ -101,6 +108,7 @@ private:
     Rocket dummyRocket;
 
     GrapplingHook playerGrapplingHook;
+    GrapplingHook dummyGrapplingHook;
 
     UI *ui;
 

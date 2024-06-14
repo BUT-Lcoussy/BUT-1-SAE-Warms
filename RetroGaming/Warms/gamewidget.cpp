@@ -6,6 +6,7 @@
 #include <future>
 #include <qscreen.h>
 #include <QApplication>
+#include <QFontDatabase>
 
 GameWidget::GameWidget(QWidget *parent)
     : QWidget(parent),
@@ -39,8 +40,10 @@ GameWidget::GameWidget(QWidget *parent)
     terrain(0, 0),
     ui(new UI(this)),
     playerGrapplingHook(),
+    dummyGrapplingHook(),
     water(new Water(0, 0)),
-    powers(new Powers(0, 0))
+    powers(new Powers(0, 0)),
+    isTimerRunning(false) // Initialize the flag
 {
     connect(gamepadHandler, &GamepadHandler::buttonLeftChanged, this, &GameWidget::onButtonLeftChanged);
     connect(gamepadHandler, &GamepadHandler::buttonRightChanged, this, &GameWidget::onButtonLeftChanged);
@@ -91,15 +94,12 @@ GameWidget::GameWidget(QWidget *parent)
     mineCooldownTimer.start();
     water->initialize();
     powers->initialize();
-    startTimer(TIMER_INTERVAL);
+    timer = startTimer(TIMER_INTERVAL);
+    isTimerRunning = true;
 
     // Set up UI layout
     ui->setGeometry(0, 0, WIDTH, HEIGHT);
     ui->raise();
-}
-
-void GameWidget::victory(Player winner) {
-    // Logique de victoire
 }
 
 void GameWidget::paintEvent(QPaintEvent *event) {
@@ -111,6 +111,7 @@ void GameWidget::paintEvent(QPaintEvent *event) {
 
     painter.setBrush(Qt::black);
     playerGrapplingHook.draw(painter);
+    dummyGrapplingHook.draw(painter);
 
     if (!player.isActuallyDead) {
         player.draw(painter);
@@ -233,6 +234,7 @@ void GameWidget::updateGame() {
             playerGrapplingHook.startGrapplingHook(player);
         }
     }
+
 /*     if (dummyGrapplingHook.isThrowed()) {
         if (isPress && clicked == LEFT) {
             playerGrapplingHook.endGrapplingHook();
@@ -334,11 +336,6 @@ void GameWidget::updateGame() {
         }
     }
 
-    if (player.getItsVictory()) {
-        this->victory(player);
-    } else if (dummy.getItsVictory()) {
-        this->victory(dummy);
-    }
     ui->updatePlayerInfo(player, dummy);
 }
 
@@ -525,6 +522,21 @@ void GameWidget::onButtonL1Changed(bool pressed) {
 }
 
 void GameWidget::onButtonR1Changed(bool pressed) {
+    if (dummyGrapplingHook.isThrowed()) {
+        if (pressed && this->R2 > 0.75) {
+            playerGrapplingHook.endGrapplingHook();
+        } else {
+            if (pressed) {
+                playerGrapplingHook.updateGrapplingHook(terrain, player);
+            } else {
+                playerGrapplingHook.endGrapplingHook();
+            }
+        }
+    } else {
+        if (pressed) {
+            playerGrapplingHook.startGrapplingHook(player);
+        }
+    }
 }
 
 void GameWidget::onButtonL2Changed(double value) {
@@ -538,6 +550,12 @@ void GameWidget::onButtonR2Changed(double value) {
 void GameWidget::setPlayerNames(const QString &player1Name, const QString &player2Name) {
     ui->setPlayerNames(player1Name, player2Name);
 }
+
+Player GameWidget::getPlayer() {return player;}
+Player GameWidget::getDummy() {return dummy;}
+bool GameWidget::getIsTimerRunning() {return isTimerRunning;}
+void GameWidget::setIsTimerRunning(bool value) {isTimerRunning = value;}
+int GameWidget::getTimer() {return timer;}
 
 GameWidget::~GameWidget() {
     delete water;
