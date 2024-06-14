@@ -31,7 +31,13 @@
 ### Souris
 - **Viser :** Déplacez la souris pour viser.
 - **Tirer :** Cliquez avec le bouton gauche de la souris pour tirer avec l'arme sélectionnée.
--**Reposer du terrain :** Cliquez avec le bouton droit de la souris pour reposer avec la pioche équipé.
+- **Reposer du terrain :** Cliquez avec le bouton droit de la souris pour reposer avec la pioche équipé.
+
+### Manette
+- **Viser :** joystick droit.
+- **Tirer :** Gâchette de droite (RT)
+- **Reposer du terrain :** Gâchette gauche (LT) pour reposer avec la pioche équipé.
+- **Changement d'arme :** Roue des armes avec la croix directionelle vers le haut ou le bas pour le changement d'arme
 
 ## Objectifs du Jeu
 
