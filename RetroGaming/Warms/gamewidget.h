@@ -22,100 +22,187 @@
 #include "rocket.h"
 #include "counter.h"
 
+/**
+ * @enum click
+ * @brief Enumeration for mouse click types.
+ */
+enum click { LEFT, RIGHT };
 
-enum click {LEFT, RIGHT};
-
+/**
+ * @class GameWidget
+ * @brief A class representing the main game widget.
+ */
 class GameWidget : public QWidget {
     Q_OBJECT
 
 public:
+    /**
+     * @brief Constructs a GameWidget object.
+     * @param parent The parent widget, default is nullptr.
+     */
     GameWidget(QWidget *parent = nullptr);
+
+    /**
+     * @brief Destructs the GameWidget object.
+     */
     ~GameWidget();
 
+    /**
+     * @brief Sets the names of the players.
+     * @param player1Name Name of player 1.
+     * @param player2Name Name of player 2.
+     */
     void setPlayerNames(const QString &player1Name, const QString &player2Name);
 
+    /**
+     * @brief Gets the player object.
+     * @return The player object.
+     */
     Player getPlayer();
+
+    /**
+     * @brief Gets the dummy player object.
+     * @return The dummy player object.
+     */
     Player getDummy();
+
+    /**
+     * @brief Checks if the timer is running.
+     * @return True if the timer is running, otherwise false.
+     */
     bool getIsTimerRunning();
+
+    /**
+     * @brief Sets the timer running state.
+     * @param value The new state of the timer.
+     */
     void setIsTimerRunning(bool value);
+
+    /**
+     * @brief Gets the timer value.
+     * @return The timer value.
+     */
     int getTimer();
 
 protected:
+    /**
+     * @brief Handles the paint event to render the game.
+     * @param event The paint event.
+     */
     void paintEvent(QPaintEvent *event) override;
+
+    /**
+     * @brief Handles the key press event.
+     * @param event The key event.
+     */
     void keyPressEvent(QKeyEvent *event) override;
+
+    /**
+     * @brief Handles the key release event.
+     * @param event The key event.
+     */
     void keyReleaseEvent(QKeyEvent *event) override;
+
+    /**
+     * @brief Handles the timer event.
+     * @param event The timer event.
+     */
     void timerEvent(QTimerEvent *event) override;
 
+    /**
+     * @brief Handles the mouse release event.
+     * @param event The mouse event.
+     */
     void mouseReleaseEvent(QMouseEvent *event) override;
+
+    /**
+     * @brief Handles the mouse press event.
+     * @param event The mouse event.
+     */
     void mousePressEvent(QMouseEvent *event) override;
+
+    /**
+     * @brief Handles the mouse move event.
+     * @param event The mouse event.
+     */
     void mouseMoveEvent(QMouseEvent *event) override;
 
 private:
-
+    /**
+     * @brief Updates the game state.
+     */
     void updateGame();
+
+    /**
+     * @brief Checks for collisions in the game.
+     */
     void checkCollisions();
+
+    /**
+     * @brief Changes the current weapon.
+     */
     void changeWeapon();
 
-    GamepadHandler *gamepadHandler;
+    GamepadHandler *gamepadHandler; /**< Handler for gamepad input. */
 
-    bool isTimerRunning;
+    bool isTimerRunning; /**< Indicates if the timer is running. */
 
-    bool isPress;
+    bool isPress; /**< Indicates if the mouse button is pressed. */
     bool leftPressed, rightPressed, upPressed, downPressed, spacePressed, ePressed, eReleased;
     bool leftDummyPressed, rightDummyPressed, upDummyPressed, downDummyPressed, spaceDummyPressed, eDummyPressed, eDummyReleased;
-    bool onGround;
-    click clicked;
-    Counter counter;
+    bool onGround; /**< Indicates if the player is on the ground. */
+    click clicked; /**< The type of mouse click. */
+    Counter counter; /**< FPS counter. */
 
-    int timer;
+    int timer; /**< Game timer. */
 
-    double rightJoystickX, rightJoystickY;
-    double L2, R2;
-    int mouseX, mouseY;
+    double rightJoystickX, rightJoystickY; /**< Right joystick coordinates. */
+    double L2, R2; /**< Trigger values. */
+    int mouseX, mouseY; /**< Mouse coordinates. */
 
-    QPixmap foregroundImage;
-    QPixmap backgroundImage;
-    QPixmap backgroundPixmap; // Background cached pixmap
+    QPixmap foregroundImage; /**< Foreground image. */
+    QPixmap backgroundImage; /**< Background image. */
+    QPixmap backgroundPixmap; /**< Cached background pixmap. */
 
-    QPixmap playerPickaxeImage;
-    QPixmap dummyPickaxeImage;
-    QPixmap playerRevolverImage;
-    QPixmap dummyRevolverImage;
-    QPixmap playerRifleImage;
-    QPixmap dummyRifleImage;
-    QPixmap playerRocketImage;
-    QPixmap dummyRocketImage;
+    QPixmap playerPickaxeImage; /**< Player pickaxe image. */
+    QPixmap dummyPickaxeImage; /**< Dummy pickaxe image. */
+    QPixmap playerRevolverImage; /**< Player revolver image. */
+    QPixmap dummyRevolverImage; /**< Dummy revolver image. */
+    QPixmap playerRifleImage; /**< Player rifle image. */
+    QPixmap dummyRifleImage; /**< Dummy rifle image. */
+    QPixmap playerRocketImage; /**< Player rocket image. */
+    QPixmap dummyRocketImage; /**< Dummy rocket image. */
 
-    Player player;
-    Player dummy;
-    Terrain terrain;
+    Player player; /**< Player object. */
+    Player dummy; /**< Dummy player object. */
+    Terrain terrain; /**< Terrain object. */
 
-    QElapsedTimer mineCooldownTimer;
+    QElapsedTimer mineCooldownTimer; /**< Timer for mine cooldown. */
 
-    Water *water;
-    Powers *powers;
+    Water *water; /**< Water object. */
+    Powers *powers; /**< Powers object. */
 
-    Weapon *playerCurrentWeapon;
-    Pickaxe playerPickaxe;
-    Revolver playerRevolver;
-    Rifle playerRifle;
-    Rocket playerRocket;
+    Weapon *playerCurrentWeapon; /**< Current weapon of the player. */
+    Pickaxe playerPickaxe; /**< Player pickaxe object. */
+    Revolver playerRevolver; /**< Player revolver object. */
+    Rifle playerRifle; /**< Player rifle object. */
+    Rocket playerRocket; /**< Player rocket object. */
 
-    Weapon *dummyCurrentWeapon;
-    Pickaxe dummyPickaxe;
-    Revolver dummyRevolver;
-    Rifle dummyRifle;
-    Rocket dummyRocket;
+    Weapon *dummyCurrentWeapon; /**< Current weapon of the dummy. */
+    Pickaxe dummyPickaxe; /**< Dummy pickaxe object. */
+    Revolver dummyRevolver; /**< Dummy revolver object. */
+    Rifle dummyRifle; /**< Dummy rifle object. */
+    Rocket dummyRocket; /**< Dummy rocket object. */
 
-    GrapplingHook playerGrapplingHook;
-    GrapplingHook dummyGrapplingHook;
+    GrapplingHook playerGrapplingHook; /**< Player grappling hook object. */
+    GrapplingHook dummyGrapplingHook; /**< Dummy grappling hook object. */
 
-    UI *ui;
+    UI *ui; /**< UI object. */
 
-    int WIDTH;
-    int HEIGHT;
-    static const int TILE_SIZE = 10;
-    static const int TIMER_INTERVAL = 16; // Approximately 60 FPS
+    int WIDTH; /**< Game width. */
+    int HEIGHT; /**< Game height. */
+    static const int TILE_SIZE = 10; /**< Size of each tile. */
+    static const int TIMER_INTERVAL = 16; /**< Timer interval for 60 FPS. */
 
 private slots:
     void onButtonLeftChanged(bool pressed);
