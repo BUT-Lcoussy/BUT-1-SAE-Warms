@@ -16,7 +16,7 @@
 ## Game Controls
 
 ### Keyboard
-- **Movement:** Use the `A` and `D` keys to move your character left and right.
+- **Movement:** press 'R' and 'F' to cycle trhough weapons.
 - **Jump:** Press the `W` key to jump.
 - **Use Pickaxe:** Press the `1` key to equip and use the pickaxe to destroy the terrain.
 - **Use Weapons:** Select a weapon with the number keys `2`, `3`, `4`, etc., and press the `Left Mouse Button` to fire.
