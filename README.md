@@ -38,6 +38,8 @@
 - **Tirer :** Gâchette de droite (RT)
 - **Reposer du terrain :** Gâchette gauche (LT) pour reposer avec la pioche équipé.
 - **Changement d'arme :** Roue des armes avec la croix directionelle vers le haut ou le bas pour le changement d'arme
+- **Saut :** Bouton au dessus de la gachette gauche (LB)
+- **Grappin :** 
 
 ## Objectifs du Jeu
 
