@@ -6,15 +6,15 @@ Game::Game(QWidget *parent)
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(gameWidget);
 
-    // if (gameWidget->getPlayer().getItsVictory() || gameWidget->getDummy().getItsVictory()) {
-    //     layout->addWidget(victory());
-    //     setLayout(layout);
-    //     if (gameWidget->getIsTimerRunning()) {
-    //         killTimer(gameWidget->getTimer());
-    //         gameWidget->setIsTimerRunning(false); // Update the flag
-    //         qDebug() << "Timer successfully killed.";
-    //     }
-    // }
+    if (gameWidget->getPlayer().getItsVictory() || gameWidget->getDummy().getItsVictory()) {
+        // layout->addWidget(victory());
+        // setLayout(layout);
+        if (gameWidget->getIsTimerRunning()) {
+            killTimer(gameWidget->getTimer());
+            gameWidget->setIsTimerRunning(false); // Update the flag
+            qDebug() << "Timer successfully killed.";
+        }
+    }
     setLayout(layout);
 }
 

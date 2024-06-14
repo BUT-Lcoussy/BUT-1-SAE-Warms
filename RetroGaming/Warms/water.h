@@ -58,19 +58,19 @@ public:
     static int getDAMAGE_AMOUNT();
 
 private:
-    int width; /**< The width of the game area. */
-    int height; /**< The height of the game area. */
-    int waterLevel; /**< The current water level. */
-    QElapsedTimer timer; /**< Timer for the water level. */
-    QElapsedTimer damageTimers[2]; /**< Timers for applying damage to players. */
-    QPixmap waterPixmap; /**< Pixmap representing the water. */
+    int width;
+    int height;
+    int waterLevel;
+    QElapsedTimer timer;
+    QElapsedTimer damageTimers[2];
+    QPixmap waterPixmap;
 
-    static const int TILE_SIZE = 5; /**< Size of each water tile. */
-    static const int INITIAL_DELAY = 1000; /**< Initial delay before water rises, in milliseconds. */
-    static const int WATER_RISE_INTERVAL = 500; /**< Interval at which the water rises, in milliseconds. */
-    static const int WATER_RISE_AMOUNT = 1; /**< Amount the water rises at each interval, in tiles. */
-    static const int DAMAGE_INTERVAL = 500; /**< Interval at which damage is applied, in milliseconds. */
-    static const int DAMAGE_AMOUNT = 5; /**< Amount of damage caused by the water. */
+    static const int TILE_SIZE = 5;
+    static const int INITIAL_DELAY = 20000; // Milliseconds (10 seconds)
+    static const int WATER_RISE_INTERVAL = 500; // Milliseconds
+    static const int WATER_RISE_AMOUNT = 1; // Tiles
+    static const int DAMAGE_INTERVAL = 500; // Milliseconds (1 second)
+    static const int DAMAGE_AMOUNT = 5;
 };
 
 #endif // WATER_H
