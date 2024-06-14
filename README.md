@@ -8,7 +8,6 @@
 
 1. **Download the Game**
    - Download the game from the provided link.
-   - Ensure you have the necessary runtime environment to run the executable file.
 
 2. **Running the Game**
    - Extract the downloaded files if necessary.
