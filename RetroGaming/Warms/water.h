@@ -28,7 +28,7 @@ private:
     QPixmap waterPixmap;
 
     static const int TILE_SIZE = 5;
-    static const int INITIAL_DELAY = 1000; // Milliseconds (10 seconds)
+    static const int INITIAL_DELAY = 20000; // Milliseconds (10 seconds)
     static const int WATER_RISE_INTERVAL = 500; // Milliseconds
     static const int WATER_RISE_AMOUNT = 1; // Tiles
     static const int DAMAGE_INTERVAL = 500; // Milliseconds (1 second)
